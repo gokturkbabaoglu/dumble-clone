@@ -17,6 +17,7 @@ FIXED = {'J1', 'RV4', 'RV1', 'RV2', 'RV3', 'J2', 'D2', 'MH1', 'MH2', 'MH3', 'MH4
 TM = pcbnew.ToMM
 W_GND = float(os.environ.get('W_GND', '0.35'))
 K_CROSS = float(os.environ.get('K_CROSS', '10'))
+NET_W = {kv.split('=')[0]: float(kv.split('=')[1]) for kv in os.environ.get('NET_W', '').split(';') if '=' in kv}
 ROT_FIXED = {'TB1', 'TB2'}  # klemens tel ağzı özgün yönde kalsın
 K_THRU = float(os.environ.get('K_THRU', '6'))
 
@@ -111,7 +112,7 @@ def cost(parts):
     E = []
     total = 0.0
     for n, pl in bynet.items():
-        w = W_GND if n == 'GND' else 1.0
+        w = W_GND if n == 'GND' else NET_W.get(n, 1.0)
         for i, j in mst(pl):
             a, c = pl[i], pl[j]
             L = math.hypot(a[0] - c[0], a[1] - c[1])

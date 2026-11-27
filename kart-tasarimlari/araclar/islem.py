@@ -63,6 +63,11 @@ def cmd_al(d, ses):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from yonlendir import GND_STUBS, STUB_W
     for (ref, num, dx, dy) in GND_STUBS:
+        sj = os.path.join(os.path.dirname(os.path.abspath(ses)), 'sap_%s_%s.json' % (ref, num))
+        if os.path.exists(sj):
+            _, _, dx, dy = json.load(open(sj))
+        if math.hypot(dx, dy) < 1.0:
+            continue
         fp = b.FindFootprintByReference(ref)
         for pd in (fp.Pads() if fp else []):
             if pd.GetNumber() == num:

@@ -46,7 +46,7 @@ def main(d, note):
     L.append('- Şema ve parça listesi değişmedi: `amfi_yeni.kicad_sch` kaynaktan aynen kopyalandı; DRC şema eşliği 0.')
     L.append('- Boşluk ≥ 0,8 mm (genişletmede önce ≥ 1,0 mm denendi), kenar ≥ 1 mm, halka ≥ 0,35 mm (`amfi_yeni.kicad_dru`).')
     L.append('- İzler 1,5 mm ile yönlendirildi, sonra sığan yerde genişletildi: besleme/hoparlör ağları için hedef 3,0 mm, diğerleri 2,5 mm; sığmayan yerlerde daha ince kalır (gerçek değerler: `inceleme/ag_iz_genislikleri.tsv`).')
-    L.append('- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince şerit 1,5 mm, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı 2 mm genişliğinde sabit GND saplaması: sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.')
+    L.append('- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince şerit 1,5 mm, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı sabit GND saplaması (yönlendirmede 2 mm ayrılır, sonra genişletilebilir): sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.')
     L.append('- Teller üst yüzde (F.Cu) çizili; parça gövdeleri üst yüzde yasak bölge (tel/geçiş giremez).\n')
     L.append('## Bilinçli DRC istisnaları\n')
     L.append('- J1/J2 ön panel jak pedleri kart kenarına 1 mm\'den yakın (jak gövdesi panele dayanıyor; fiziksel zorunluluk).')
@@ -76,10 +76,55 @@ def main(d, note):
     L.append('- **Q1 BF245B (TO-92) — DİKKAT, bacak sırası:** şema sembolü G-S-D (1=G, 2=S, 3=D); kartta pedlerin yanında **G / S / D** yazar. BF245\'in bacak sırası üreticiye göre değişir (NXP/Philips BF245A/B/C: düz yüz önde 1=D, 2=S, 3=G). Takmadan önce elinizdeki parçanın veri sayfasına bakın ve **D bacağını D pedine, G bacağını G pedine** takın; gerekirse transistörü 180° çevirin. S her zaman ortadaki (2,54 mm geriye bükülen) bacaktır. Üçgen dizilim, ped Ø2,5 mm.')
     L.append('- **Küçük elektrolitikler (Ø5 / Ø6,3):** bacak aralığı 3,5 mm (bacaklar hafifçe açılır). Ayak izi adları şemayla eşleşsin diye eski adlarıyla duruyor.')
     L.append('- DIP-8, 3296W trimer ve LED: 2,54 mm aralıkta ped 1,74 mm (aradaki boşluk tam 0,8 mm).\n')
-    L.append('## Atlama telleri (üstten bakış, mm)\n')
-    L.append('| # | Ağ | Uç 1 (x, y) | Uç 2 (x, y) | Uzunluk |\n|---|---|---|---|---|')
-    for i, (n, a, b, l) in enumerate(st['teller'], 1):
-        L.append(f'| W{i} | {n} | {a[0]:.1f}, {a[1]:.1f} | {b[0]:.1f}, {b[1]:.1f} | {l} mm |')
+    L.append('## Atlama telleri (fiziksel tel bazında, üstten bakış, mm)\n')
+    L.append('Her satır tek parça zil telidir. Uçlar geçiş deliği ya da (ortak delikli) ped; aradaki noktalar büküm noktasıdır (delik yok).\n')
+    L.append('| # | Ağ | Uç 1 | Büküm noktaları | Uç 2 | Uzunluk | Not |\n|---|---|---|---|---|---|---|')
+    segs = st['teller']
+    adj = {}
+    kk = lambda n, q: (n, round(q[0], 2), round(q[1], 2))
+    for i2, (n, a, b2, l) in enumerate(segs):
+        adj.setdefault(kk(n, a), []).append(i2); adj.setdefault(kk(n, b2), []).append(i2)
+    seen = set(); wires = []
+    for i2 in range(len(segs)):
+        if i2 in seen:
+            continue
+        comp = []; stack = [i2]; seen.add(i2)
+        while stack:
+            k2 = stack.pop(); comp.append(k2)
+            n, a, b2, l = segs[k2]
+            for q in (a, b2):
+                for m in adj[kk(n, q)]:
+                    if m not in seen:
+                        seen.add(m); stack.append(m)
+        n = segs[comp[0]][0]
+        deg = {}
+        for k2 in comp:
+            for q in (segs[k2][1], segs[k2][2]):
+                deg[kk(n, q)] = deg.get(kk(n, q), 0) + 1
+        ends = [q for q, c in deg.items() if c == 1]
+        bends = [q for q, c in deg.items() if c == 2]
+        # uçtan uca sırala
+        order = []
+        if ends:
+            cur = ends[0]; prev = None; used = set()
+            order.append(cur)
+            while True:
+                nxt = None
+                for k2 in adj[cur]:
+                    if k2 in used or k2 not in comp:
+                        continue
+                    used.add(k2); a, b2 = kk(n, segs[k2][1]), kk(n, segs[k2][2]); nxt = b2 if a == cur else a; break
+                if nxt is None:
+                    break
+                order.append(nxt); cur = nxt
+        length = sum(segs[k2][3] for k2 in comp)
+        wires.append((n, order, length))
+    gnd_note = 'ZORUNLU: GND adalarını birleştirir' 
+    for i2, (n, order, length) in enumerate(sorted(wires, key=lambda w: -w[2]), 1):
+        f2 = lambda q: f'{q[1]:.1f}, {q[2]:.1f}'
+        e1 = f2(order[0]) if order else '-'; e2 = f2(order[-1]) if order else '-'
+        bk = '; '.join(f2(q) for q in order[1:-1]) or '—'
+        L.append(f'| T{i2} | {n} | {e1} | {bk} | {e2} | {length:.1f} | {gnd_note if n == "GND" else ""} |')
     L.append('')
     L.append('## Dosyalar\n')
     L.append('- `amfi_yeni.kicad_pro` — KiCad 10 projesi (şema + kart + `amfi_yeni.pretty`)')

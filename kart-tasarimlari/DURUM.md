@@ -45,3 +45,9 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 - v1 yayınlandı + bağımsız inceleme: KRİTİK (Q1 bacak sırası), ortak delik 0,8 mm kalmış, hoparlör yolu telde, V12 dolambaçlı.
 - v2: Q1 G/S/D yazıları + README uyarısı, ortak delikler gerçekten 1,2 mm, R29 üstündeki delik kaldırıldı, dallanan tel yok, teller 222→196 mm (12 fiziksel tel). DRC 0/0/0. İnceleme çalışıyor.
 - Yeni araçlar: kopru.py (hedefli tel), iyilestir.py (tel kısaltma), islem buda/ortakdelik.
+
+## 10:15
+- v2 inceleme: DÜZELTME GEREK (kritik yok). Ana bulgu: U2.3 (güç katı GND) adası ana GND'ye yalnız 2 telle bağlı; hoparlör ve V12 yolları hâlâ zayıf.
+- Denenen: V12'yi söküp bakırla yeniden bağlama (V12 132 mm, ince kısım 95→56 mm) ama U2.3 adası ayrı kalıyor (C21 giriş ağı + C25 yolu da duvar). gndkopru.py (sinyal izini kısa telle köprüleyip GND'yi birleştirme) U2.3 için aday bulamadı.
+- Araçlar: etiket.py (Q1 G/S/D dışarıda), README fiziksel tel tablosu + zorunlu GND tel notu, GND saplaması yerleşime göre boylanıyor.
+- Çalışan: GND ağırlıklı yeni yerleşim + yönlendirme (h15_*).

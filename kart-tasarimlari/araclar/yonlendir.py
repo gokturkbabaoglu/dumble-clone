@@ -9,7 +9,7 @@ Kullanım:
 - Pedler yalnız alt yüzde (B.Cu): ev kartında delikler kaplamasız.
 - Üst yüz (F.Cu) = atlama teli; TOP_COST ile pahalı yapılır.
 """
-import os, re, subprocess, sys, concurrent.futures as cf
+import json, math, os, re, subprocess, sys, concurrent.futures as cf
 
 FR_JAVA = os.path.expanduser('~/.local/share/freerouting/jre25/bin/java')
 FR_JAR = os.path.expanduser('~/.local/share/freerouting/freerouting-2.6.0.jar')
@@ -59,6 +59,25 @@ def export(d):
         for pd in fp.Pads():
             if pd.GetNumber() == num:
                 x, y = pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y)
+                # boyu: başka ağın pedine (yarıçap + 0,8 + iz/2) yaklaşmadan en çok |d|
+                full = math.hypot(dx, dy); ux, uy = dx / full, dy / full
+                Lok = 0.0
+                for k in range(int(full * 2) + 1):
+                    L = k / 2.0; px, py = x + ux * L, y + uy * L
+                    bad = False
+                    for op in b.GetPads():
+                        if op.GetNetname() == pd.GetNetname():
+                            continue
+                        bb = op.GetBoundingBox()
+                        ex = max(pcbnew.ToMM(bb.GetLeft()) - px, 0, px - pcbnew.ToMM(bb.GetRight()))
+                        ey = max(pcbnew.ToMM(bb.GetTop()) - py, 0, py - pcbnew.ToMM(bb.GetBottom()))
+                        if math.hypot(ex, ey) < 0.8 + STUB_W / 2 + 0.1:
+                            bad = True; break
+                    if bad:
+                        break
+                    Lok = L
+                dx, dy = ux * Lok, uy * Lok
+                json.dump([ref, num, dx, dy], open(os.path.join(rd, 'sap_%s_%s.json' % (ref, num)), 'w'))
                 hw = STUB_W / 2
                 xa, xb = sorted((x - hw, x + dx + hw)) if dx else (x - hw, x + hw)
                 ya, yb = sorted((y, y + dy)) if dy else (y - hw, y + hw)

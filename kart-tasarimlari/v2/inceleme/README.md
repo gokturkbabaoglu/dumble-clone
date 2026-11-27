@@ -22,7 +22,7 @@ v2 — v1 inceleme raporuna göre düzeltmeler: (1) Q1 pedlerinin yanına G/S/D 
 - Şema ve parça listesi değişmedi: `amfi_yeni.kicad_sch` kaynaktan aynen kopyalandı; DRC şema eşliği 0.
 - Boşluk ≥ 0,8 mm (genişletmede önce ≥ 1,0 mm denendi), kenar ≥ 1 mm, halka ≥ 0,35 mm (`amfi_yeni.kicad_dru`).
 - İzler 1,5 mm ile yönlendirildi, sonra sığan yerde genişletildi: besleme/hoparlör ağları için hedef 3,0 mm, diğerleri 2,5 mm; sığmayan yerlerde daha ince kalır (gerçek değerler: `inceleme/ag_iz_genislikleri.tsv`).
-- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince şerit 1,5 mm, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı 2 mm genişliğinde sabit GND saplaması: sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.
+- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince şerit 1,5 mm, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı sabit GND saplaması (yönlendirmede 2 mm ayrılır, sonra genişletilebilir): sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.
 - Teller üst yüzde (F.Cu) çizili; parça gövdeleri üst yüzde yasak bölge (tel/geçiş giremez).
 
 ## Bilinçli DRC istisnaları
@@ -43,29 +43,24 @@ v2 — v1 inceleme raporuna göre düzeltmeler: (1) Q1 pedlerinin yanına G/S/D 
 - **Küçük elektrolitikler (Ø5 / Ø6,3):** bacak aralığı 3,5 mm (bacaklar hafifçe açılır). Ayak izi adları şemayla eşleşsin diye eski adlarıyla duruyor.
 - DIP-8, 3296W trimer ve LED: 2,54 mm aralıkta ped 1,74 mm (aradaki boşluk tam 0,8 mm).
 
-## Atlama telleri (üstten bakış, mm)
+## Atlama telleri (fiziksel tel bazında, üstten bakış, mm)
 
-| # | Ağ | Uç 1 (x, y) | Uç 2 (x, y) | Uzunluk |
-|---|---|---|---|---|
-| W1 | GND | 149.5, 38.8 | 153.7, 44.2 | 6.9 mm |
-| W2 | GND | 165.9, 58.2 | 162.0, 64.0 | 7.0 mm |
-| W3 | GND | 58.0, 74.0 | 64.0, 78.0 | 7.2 mm |
-| W4 | Net-(U2--) | 178.0, 40.0 | 178.0, 36.0 | 4.0 mm |
-| W5 | Net-(U2--) | 181.5, 43.5 | 178.0, 40.0 | 5.0 mm |
-| W6 | Net-(C25-Pad1) | 181.5, 53.7 | 183.7, 92.1 | 38.5 mm |
-| W7 | Net-(C25-Pad1) | 184.8, 47.9 | 185.1, 53.7 | 5.8 mm |
-| W8 | Net-(C25-Pad1) | 193.5, 39.1 | 184.8, 47.9 | 12.4 mm |
-| W9 | Net-(R19-Pad2) | 123.1, 104.2 | 123.3, 86.9 | 17.4 mm |
-| W10 | Net-(R19-Pad2) | 131.8, 106.6 | 123.1, 104.2 | 9.0 mm |
-| W11 | Net-(P2-Pin_1) | 84.7, 110.5 | 80.8, 99.8 | 11.4 mm |
-| W12 | Net-(C10-Pad2) | 78.5, 102.4 | 80.2, 108.3 | 6.1 mm |
-| W13 | Net-(R13-Pad2) | 98.2, 102.4 | 99.9, 83.7 | 18.8 mm |
-| W14 | Net-(J2-PadS) | 166.0, 117.5 | 159.5, 111.5 | 8.8 mm |
-| W15 | Net-(TB2-Pin_1) | 210.1, 112.5 | 210.1, 107.5 | 5.0 mm |
-| W16 | Net-(TB2-Pin_1) | 208.0, 105.4 | 204.7, 105.4 | 3.3 mm |
-| W17 | Net-(TB2-Pin_1) | 205.3, 117.3 | 210.1, 112.5 | 6.8 mm |
-| W18 | Net-(TB2-Pin_1) | 210.1, 107.5 | 208.0, 105.4 | 3.0 mm |
-| W19 | Net-(TB2-Pin_1) | 185.8, 117.3 | 205.3, 117.3 | 19.5 mm |
+Her satır tek parça zil telidir. Uçlar geçiş deliği ya da (ortak delikli) ped; aradaki noktalar büküm noktasıdır (delik yok).
+
+| # | Ağ | Uç 1 | Büküm noktaları | Uç 2 | Uzunluk | Not |
+|---|---|---|---|---|---|---|
+| T1 | Net-(C25-Pad1) | 181.5, 53.7 | — | 183.7, 92.1 | 38.5 |  |
+| T2 | Net-(TB2-Pin_1) | 204.7, 105.3 | 208.0, 105.3; 210.1, 107.5; 210.1, 112.5; 205.3, 117.3 | 185.8, 117.3 | 37.6 |  |
+| T3 | Net-(R19-Pad2) | 123.3, 86.9 | 123.1, 104.2 | 131.8, 106.6 | 26.4 |  |
+| T4 | Net-(R13-Pad2) | 98.2, 102.4 | — | 99.9, 83.7 | 18.8 |  |
+| T5 | Net-(C25-Pad1) | 185.1, 53.7 | 184.8, 47.9 | 193.5, 39.1 | 18.2 |  |
+| T6 | Net-(P2-Pin_1) | 84.7, 110.5 | — | 80.8, 99.8 | 11.4 |  |
+| T7 | Net-(U2--) | 177.9, 36.0 | 177.9, 40.0 | 181.5, 43.5 | 9.0 |  |
+| T8 | Net-(J2-PadS) | 166.0, 117.5 | — | 159.5, 111.5 | 8.8 |  |
+| T9 | GND | 58.0, 74.0 | — | 64.0, 78.0 | 7.2 | ZORUNLU: GND adalarını birleştirir |
+| T10 | GND | 165.9, 58.2 | — | 162.0, 64.0 | 7.0 | ZORUNLU: GND adalarını birleştirir |
+| T11 | GND | 149.6, 38.8 | — | 153.8, 44.2 | 6.9 | ZORUNLU: GND adalarını birleştirir |
+| T12 | Net-(C10-Pad2) | 78.5, 102.4 | — | 80.2, 108.3 | 6.1 |  |
 
 ## Dosyalar
 

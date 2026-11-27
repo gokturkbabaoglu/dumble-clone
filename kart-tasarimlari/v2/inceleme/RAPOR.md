@@ -1,0 +1,62 @@
+# Bağımsız PCB inceleme raporu: kart v2 (v6 serisi), 12 V gitar amfisi, tek yüz
+
+## 1. Özet ve karar
+
+Kart şemaya uyuyor. `netlist.net` dosyasındaki 51 ağın hepsini `pedler.tsv` ile tek tek karşılaştırdım; her ped doğru ağda. Pin eşlemeleri ve kutuplar doğru. DRC'de bakır ihlali, bağlantısız eleman ve şema farkı yok. Önceki rapordaki maddelerden üçü gerçekten düzeltilmiş: delik büyütme, havada dallanan tel ve R29.1'e binen geçiş deliği. Q1 için yalnız montaj notu eklenmiş. Hoparlör yolu ve V12 yolu hiç değişmemiş; README de bunu kabul ediyor.
+
+**Yeni ve önemli bir bulgu var: GND kaplaması 4 ayrı adaya bölünmüş.** TDA2003'ün GND pini (U2.3), C1 2200 µF'ın eksi ucu, C23, C6 ve R24 aynı adada. Bu ada kartın geri kalan GND'sine bakırla bağlı değil, yalnız iki atlama teliyle (W1, W2) bağlı. LM386'nın pin 2'si de (−IN, GND'ye bağlı) ayrı bir adada ve tek tel W3'e bağlı.
+
+**Karar: DÜZELTME GEREK.** Kritik bir elektrik hatası bulmadım. Ancak güç katının GND dönüşü, hoparlör ve besleme yolları kullanıcının "kalın bakır, az ve kısa tel" kuralına uymuyor.
+
+## 2. Düzeltme kontrolü (önceki rapor, ONCEKI_RAPOR.md)
+
+| Önceki # | Konu | Durum | Kanıt |
+|---|---|---|---|
+| 1 | Q1 gate ile drain yer değiştiriyor | **Kısmen.** Şema ve ayak izi aynı kalmış (1=G, 3=D). README'ye uyarı eklenmiş, serigrafiye G/S/D yazılmış. Ama "G" harfi G ile D pedlerinin arasında duruyor (bkz. bulgu #4). Serigrafi kartın üstüne basılmıyor, yalnız yerleşim PDF'inde görünüyor. | `netlist.net` 2411 `Q_NJFET_GSD`; `pedler.tsv` 84–86; `README.md` 42; `.kicad_pcb` 30904, 31085–31117 |
+| 2 | Tel ve bacak aynı 0,8 mm deliği paylaşıyor | **Düzeltildi.** Parça pedinde biten tel uçları yalnız üç tane: R25.1 (W5), R25.2 (W6), R29.1 (W14). Üçünün deliği de 1,2 mm. Eski R19/R20/R13 uçları artık geçiş deliğine gidiyor. README'deki liste doğru. | `pedler.tsv` 121, 122, 129; `.kicad_pcb` 34150, 34198, 35510; geçiş delikleri 34509–34524, 34797–34812 |
+| 3 | Hoparlör akımı çoğunlukla telden geçiyor | **Düzeltilmedi** (README "v3 hedefi" diyor). U2.4'ten C25'e giden yolda 56,7 mm tel var, ayrıca J2.TN'den TB2'ye 37,6 mm tel. | `ag_iz_genislikleri.tsv` 27, 55 |
+| 4 | Geçiş deliği olmayan T-birleşimi | **Düzeltildi.** Hiçbir noktada üç tel parçası buluşmuyor. Kırılma noktalarında yalnız iki parça birleşiyor; yani bunlar tek telin bükümleri. | `istatistik.json` teller; `.kicad_pcb` 34142–34218, 35542–35577 |
+| 5 | V12 yolu dolambaçlı ve ince | **Düzeltilmedi.** Segmentler aynı (ayrıntı bulgu #3'te). | `.kicad_pcb` 34294–34474 |
+| 6 | Teller çok ve uzun | **Biraz iyileşmiş.** Toplam yaklaşık 196 mm, fiziksel olarak 12 tel. R19 zinciri 49 mm'den 26,4 mm'ye inmiş. | `istatistik.json`; `ag_iz_genislikleri.tsv` 47 |
+| 7 | Geçiş deliği R29.1 pedine biniyor | **Düzeltildi.** (160, 113)'te geçiş deliği yok, W14 doğrudan R29.1 pedine gidiyor. | via listesi `.kicad_pcb` 33396–35596 |
+| 8 | DIP-8, TR1 ve D2'de ped aralığı tam 0,8 mm | **Aynı** (bilinçli). | `pedler.tsv` 60–61, 165–175 |
+| 9–11 | Giriş yolu konumu, montaj delikleri, ERC | **Aynı**, NOT düzeyinde. | — |
+
+## 3. Bulgular
+
+| # | Önem | Bulgu | Kanıt | Öneri |
+|---|---|---|---|---|
+| 1 | **ÖNEMLİ** | **Güç katının GND'si, kartın geri kalan GND'sine yalnız iki atlama teliyle bağlı.** GND kaplaması 4 ayrı parçadan oluşuyor. 4. ada U2.3'ten başlıyor (185,8; 37,0). Sağda x=189,5'teki 3 mm V12 yolu ve C7+→C1+ arasındaki 1,6 mm çapraz V12 yolu, solda da C21 sinyal yolu bu adayı sınırlıyor. Adada U2.3, C1.2, C6.2, C23.2 ve R24.2 var. Adanın içindeki GND yollarının hiçbiri adanın dışına çıkmıyor. Dışarıya tek bağlantı W1 (6,9 mm; geçiş deliği 153,7/44,2 → 149,5/38,8 → C8.2) ve W2 (7,0 mm; 165,9/58,2 → 162/64). DRC'nin "bağlantısız yok" demesinin sebebi, telleri F.Cu izi olarak saymasıdır. Sonuçları: (a) hoparlör dönüş akımı, C1 dalgalanma akımı ve TDA2003'ün tüm GND akımı 2 tel ve 4 geçiş deliğinden geçiyor; (b) C7 (1000 µF) ve C2 (100 nF) TDA2003'ün besleme pinine yakın, ama eksi uçları başka bir adada. Bu yüzden U2.3'e dönüş yolları çok uzun ve TDA2003'ün salınım riski artıyor; (c) W1/W2'den biri lehimlenmezse ya da koparsa güç katının GND'si tek tele kalır, ikisi de yoksa tamamen boşta kalır. | `.kicad_pcb` 38496–38515 (GND kaplama), filled_polygon başlangıçları 38516 / 39404 / 39786 / 39896; 4. ada 39896–40052; ada içi GND yolları 33461, 33493, 33509, 33613, 33837 (U2.3 saplaması), 33854, 33966, 34102; teller 33373, 33381; (162, 64) geçiş deliğine hiçbir GND yolu bağlanmıyor (33396); sınırlayan V12 yolları 34382, 34422; `hepsi_ustten.png` | V12'yi D1.K'den sağ taraftan doğrudan C7+/U2.5'e götürün ve C1+→C7+ arasındaki 1,6 mm çaprazı kaldırın. Böylece U2.3, C1.2, C7.2, TB1.2 ve TB2.2 aynı bakır adada buluşabilir. Bu değişiklik bulgu #3'ü de çözer. En azından U2.3'ten C7.2'ye bakır bir GND bağlantısı kurun ve 100 nF'lık bir kondansatörü U2.5 ile U2.3'e yakın koyun. |
+| 2 | **ÖNEMLİ** | **Hoparlör yolu hâlâ büyük ölçüde telden geçiyor** (önceki #3). U2.4 → 2,5/2,2/1,8 mm bakır → geçiş deliği (193,5; 39,1) → W8+W7 (18,2 mm) → geçiş deliği (185,1; 53,7) → **1,5 mm** bakır → R25.2'deki ortak delik → W6 (38,5 mm) → geçiş deliği (183,7; 92,1) → C25. Hoparlör tarafında da J2.TN → W15–W19 (37,6 mm, 4 büküm) → TB2.1. Toplamda yaklaşık 94 mm tel ve 4 geçiş deliği var. Ayrıca W6, 1,2 mm'lik R25.2 deliğini R25 bacağıyla paylaşıyor; akım için kalın tel seçilirse ikisi delikten birlikte geçmez. | `.kicad_pcb` 34197–34290 (34277: 1,5 mm), 35542–35626; `ag_iz_genislikleri.tsv` 26–27, 54–55 | U2, R25, C25 ve R27'yi yan yana getirip çıkışı ≥ 2,5 mm bakırla yönlendirin. TB2'yi J2'ye yakın koyun. |
+| 3 | **ÖNEMLİ** | **V12 besleme yolu dolambaçlı ve ince** (önceki #5). D1.K'den C1+'ya giden yol x≈150'ye kadar sapıyor, yaklaşık 82 mm. Bu yolda 1,5 mm'lik segmentler var (34326, 34366, 34462, 34342, 34302, 34350, 34470, 34310) ve 1,6 mm'lik segmentler var (34438, 34374, 34414). C1+ ↔ C7+ bağlantısı 1,6 mm (34382), C2 ↔ V12 bağlantısı 1,6 mm (34358). TB1 → F1 yolu 2,0 mm (35238, 35246). README'deki "besleme hedefi 3,0 mm" çoğu yerde tutmuyor. | `.kicad_pcb` belirtilen satırlar; `ag_iz_genislikleri.tsv` 2 (/V12 en ince 1,50) | #1'deki öneriyle birlikte, D1.K'den C7/U2.5'e kısa ve ≥ 3 mm bir yol açın. |
+| 4 | KÜÇÜK | **Q1'in "G" yazısı yanlış okunabilir.** Ayak izi 90° döndürülmüş. G yazısı (49,5; 66,8)'de: G pedi (69,5) ile D pedinin (64,42) arasında ve D pedine daha yakın (kenarlar arası yaklaşık 0,4 mm, G pedine yaklaşık 0,7 mm). D yazısı (49,5; 61,7)'de: D pedi ile R6.1 (Q1-G ağı) arasında. Görselde G harfi pedlerin altında kalıp okunmuyor. Serigrafi zaten basılmadığı için bu işaretler yalnız yerleşim PDF'inde görünüyor. Gerçek BF245'te bacak sırası D-S-G olduğundan (önceki #1) yanlış takma riski sürüyor. | `.kicad_pcb` 30904, 31096–31117; `yerlesim_ustten.png` (Q1 çevresi) | En temiz çözüm: ayak izinde ped 1 ile ped 3'ün konumlarını değiştirmek. Şema değişmez, pin numaraları aynı kalır ve gerçek BF245 düz takılır. Yapılmayacaksa harfleri pedlerin dış tarafına taşıyın. |
+| 5 | KÜÇÜK | **LM386'nın −IN pini (U1.2) ve R7.2 ayrı bir GND adasında, yalnız W3'e bağlı.** 3. ada R8 yolunun iki yanına ve U1.1'in çevresine sarılıyor. İçinde U1.2, R7.2 ve (64, 78)'deki geçiş deliği var; dışarı çıkan bakır yol yok. W3 unutulursa LM386'nın −IN ve +IN referansı boşta kalır. README teli listeliyor ama zorunlu olduğunu belirtmiyor. | `.kicad_pcb` 39786–39894; GND yolları 33829, 33565, 33926; W3 33389 | U1.2'yi U1.4'e ya da ana kaplamaya bakırla bağlayın, olmuyorsa montaj notuna "W1–W3 zorunlu GND köprüleri" diye ekleyin. |
+| 6 | KÜÇÜK | **README'deki tel tablosu yanıltıcı.** 19 satır var ama fiziksel olarak 12 tel var. (177,95; 39,95), (184,8; 47,9), (123,1; 104,2) ve TB2 zincirindeki 4 nokta delik değil büküm noktası, ama tabloda "Uç" diye geçiyor. Ayrıca C25 teli için "53 mm" yazıyor, gerçek değer 56,7 mm. U2.3 saplaması için "2 mm" yazıyor, gerçek değer 2,5 mm. | `README.md` 5, 25, 46–68; `ag_iz_genislikleri.tsv` 27; `.kicad_pcb` 33837–33839 | Tabloyu fiziksel tel bazında yazın (uç deliği + büküm noktaları). |
+| 7 | KÜÇÜK | **Teller hâlâ çok ve uzun.** Toplam yaklaşık 196 mm. En uzunları W6 38,5 mm, W19 19,5 mm, W13 18,8 mm, W9 17,4 mm. Hiçbiri gövde üstünden ya da başka bir pedin üstünden geçmiyor, birbirini de kesmiyor (aşağıya bakın). | `istatistik.json` | #1–#2 için yapılacak yerleşim değişikliğinde azaltın. |
+| 8 | KÜÇÜK | **En dar halkalar:** J2 R/RN pedlerinde 0,40 mm (oval 2,4 mm, delik 1,6 mm), D2'de 0,42 mm, DIP-8 ve TR1'de 0,47 mm. Kural (≥ 0,35) sağlanıyor, ama elle delmede matkap kayarsa halka kopabilir. DIP-8, TR1 ve D2'de ped aralığı tam 0,8 mm. | `pedler.tsv` 60–61, 67–68, 165–175 | Bu pedleri küçük matkapla, merkez noktası vurarak delin. |
+| 9 | NOT | **Giriş katı ile güç katı arası iyi:** J1 → R5 → Q1 x 40–55'te, güç katı x > 150'de. Ancak TDA2003'ün giriş sinyali (C21-Pad1 ağı) 94 mm uzunluğunda ve kartı çapraz geçiyor. GND kaplamasının bölünmesinin bir nedeni de bu yol. | `ag_iz_genislikleri.tsv` 23 | Uğultu ya da salınım olursa önce bulgu #1'i düzeltin. |
+| 10 | NOT | **DRC'de yok sayılan kontroller:** `lib_footprint_mismatch` gerekçeli (değiştirilmiş ayak izi kopyaları). `track_not_centered_on_via` README'de gerekçelendirilmemiş; tel uçlarını kontrol ettim, hepsi geçiş deliği merkezinde. | `drc.json` 5–30 | Bilgi amaçlı. |
+| 11 | NOT | Montaj delikleri (MH1–MH5) hiçbir ağa bağlı değil. ERC'deki 122 kaydın hepsi `lib_symbol_issues`. | `pedler.tsv` 74–78; `erc.json` | Bilgi amaçlı. |
+
+## 4. Doğru bulunanlar
+
+- **Netlist ↔ ped:** 51 ağın tamamında her düğüm, `pedler.tsv`'de aynı ağda. GND'de 36 ped var, netlist'te de 36. J2.RN boşta. İstenen U1, U2, Q1, J1, J2, RV1–RV4, D1, D2, C1, C7, C25, TB1, TB2 ve F1 dahil, tüm parçaları kontrol ettim.
+- **LM386:** 1 = R8, 2 = GND, 3 = P2/RV1.2/R7 (+IN), 4 = GND, 5 = C14+/R9, 6 = /V2, 7 = C12+, 8 = C11−. DIP yerleşimi standart: 1–4 alt sırada, 5 numara 4'ün karşısında, saat yönünün tersine.
+- **TDA2003:** 1 = C22+, 2 = R25/R26, 3 = GND, 4 = C25+/R25/R27, 5 = /V12. Uygulama devresi standart: 220 Ω, 2,2 Ω + 470 µF, Zobel 1 Ω + 100 nF. Çapraz pedler arası boşluk yaklaşık 1,14 mm, aynı sıradakiler arası 1,0 mm.
+- **Q1:** Ayak izinde ped no ↔ ağ eşlemesi şemayla tutarlı (1 = G, 2 = S, 3 = D). Üçgen dizilim (0,0)/(2,54; −2,54)/(5,08; 0), ped aralığı 1,09 mm.
+- **Elektrolitikler:** C1, C3, C5, C7, C8, C9, C11, C12, C14, C22, C23, C25'te + ucu (ped 1, köşesi yuvarlatılmış kare) DC olarak yüksek tarafta. Küçük olanlarda bacak aralığı 3,5 mm.
+- **D1:** K = /V12, A = P5. **D2:** 1 = K → GND, 2 = A → R3 (ayak izi açıklaması "1=K").
+- **Besleme sırası:** TB1.1 → F1 → P4 … P5 → D1, şemaya uygun. P4 ve P5 yolları 3 mm.
+- **Teller:** 12 fiziksel telin (19 parça) her ucu aynı ağda bir geçiş deliğinde ya da pedde (21 geçiş deliği, 3 ortak delikli ped). Her teli 80 gövde yasak bölgesiyle (`govde_*`, F.Cu) tek tek karşılaştırdım. Hiçbiri gövdeye, başka bir pede ya da başka bir geçiş deliğine binmiyor; birbirini kesen tel yok. En yakın çift W11–W12: aralarında yaklaşık 3,5 mm var, geçiş delikleri arası 0,93 mm.
+- **DRC:** 208 ihlalin hepsi serigrafi (`silk_*`) türünde. `unconnected_items` ve `schematic_parity` boş.
+- **Kenar boşlukları:** En yakın bakır R24.1 (1,7 mm). İstisnalar J1/J2 (J2.S 0,2 mm) ve J2 R–RN arası (≈ 0,2 mm); ikisi de `.kicad_dru` dosyasında kurala bağlanmış.
+- **Ön panel sırası:** J1 (42) → RV4 (64) → RV1 (86) → P1/SW1 (112) → RV2 (129) → RV3 (153) → J2 (175) → D2 (190) → P4/P5. Kaynak: `yerlesim.csv`.
+- **Lazer dosyası:** SVG'de `scale(-1 1)` ile aynalanmış. PDF'te bakır beyaz, bakırsız alan siyah (negatif). Cetvel ile kart genişliği oranı yaklaşık 185,7 mm, doğru.
+
+## 5. Doğrulanamayanlar
+
+- **BF245B'nin gerçek bacak sırası:** Veri sayfası klasörde yok; bilinen NXP sırasına (D-S-G) dayandım.
+- **PJ-324M, jak ve soğutucu ölçüleri:** `parca-gorselleri/` klasörü bu dizinde yok. TDA2003 gövdesinin üst kenara yakınlığı ve soğutucunun sığması kontrol edilemedi.
+- **1. ada (ana kaplama) ile 2. ada (sağ şerit; TB1.2/C7.2) arasındaki bağlantının tam şekli:** y=77,16'daki 2,5 mm GND yolu ve x=192,4'teki 1,5 mm segment üzerinden olduğunu düşünüyorum, ama kaplamanın bu yolları ne kadar desteklediğini ölçmedim.
+- **`secim.json`:** Seçilen aday için "bağlantısız 2" yazıyor (C21-Pad1, RV2-Pad2). Son `drc.json` 0 diyor; aradaki düzeltme adımının kaydı yok (`calistir.log` boş).
+- **`06-teller-ustten.pdf`, `05-delik-haritası`, `.drl`, `sema.pdf`:** Açmadım. Şemanın değişmediğini yalnız `schematic_parity: []` ve netlist eşleşmesiyle doğruladım.
