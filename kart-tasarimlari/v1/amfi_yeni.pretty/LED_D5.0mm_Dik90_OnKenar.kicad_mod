@@ -1,0 +1,128 @@
+(footprint "LED_D5.0mm_Dik90_OnKenar"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "5 mm LED, bacaklar 90° bükülü, ön kenara dayalı; 1=K (kısa bacak), 2=A; 2,54 mm aralık | v6: Ped 1,74x3,2 mm (2,54 mm aralıkta 0,8 mm boşluk).")
+	(tags "amfi_yeni")
+	(property "Reference" "REF**"
+		(at 0 -8.8 0)
+		(layer "F.SilkS")
+		(uuid "0277adc9-5612-4fc1-bcad-66bfbc6ff200")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_D5.0mm_Dik90_OnKenar"
+		(at 0 1.5 0)
+		(layer "F.Fab")
+		(uuid "9d4b46e6-ba39-422a-ac6f-77f012ddc850")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4d65a7aa-a9df-4f20-ba99-90358131ccde")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "5 mm LED, bacaklar 90° bükülü, ön kenara dayalı; 1=K (kısa bacak), 2=A; 2,54 mm aralık"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "450f3a6f-b4e7-430c-ab5d-43e7f3d95e3c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -3 -3.5)
+		(end 3 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "f1720863-84c8-4eae-9021-f2a9e831a354")
+	)
+	(fp_rect
+		(start -3.25 -6.75)
+		(end 3.25 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f166a25a-7190-4b06-abd2-33f901600e63")
+	)
+	(fp_rect
+		(start -3 -3.5)
+		(end 3 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ebc26161-bb75-4939-a516-4b3cc5ceb049")
+	)
+	(fp_text user "A"
+		(at -1.27 -7.3 0)
+		(layer "F.SilkS")
+		(uuid "eae17276-970f-4d1e-88b6-59271655f027")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "K"
+		(at 1.27 -7.3 0)
+		(layer "F.SilkS")
+		(uuid "4f4e1768-f34f-42bd-819f-18aa0faee9fc")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole oval
+		(at 1.27 -5)
+		(size 1.74 3.2)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e0f38f91-cfbf-4bb4-9687-6ffae4f48408")
+	)
+	(pad "2" thru_hole oval
+		(at -1.27 -5)
+		(size 1.74 3.2)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e0ce7e55-c575-472a-a2d1-ad824ae3f452")
+	)
+	(embedded_fonts no)
+)

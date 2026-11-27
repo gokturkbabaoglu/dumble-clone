@@ -1,0 +1,42 @@
+# Kart v6 çalışma durumu (gece otomasyonu)
+
+Son güncelleme: 27 Kasım 2026 04:10
+
+## Kurallar (kullanıcıdan)
+- Şema ve alışveriş listesi DEĞİŞMEZ (şema dosyası kaynaktan aynen kopyalanır).
+- Tek yüz (B.Cu). İz ≥ 1,5 mm, tercihen 2 mm+. Boşluk ≥ 0,8 mm, tercihen 1 mm+. Pedler olabildiğince büyük.
+- Atlama telleri (zil teli): az, kısa, parça gövdesi üstünden geçmez.
+- Kart hiçbir kenarda 190 mm'yi geçmez; boyut olabildiğince korunur. Ön panel sırası ve X konumları sabit.
+- Lazerle boya yakma + asit: alt bakır negatif + aynalı çıktı.
+
+## Araçlar
+`araclar/`: kutuphane.py (büyük ped), kur.py (kart kurulumu), yonlendir.py (Freerouting),
+islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sürüm), cikti.py (baskı dosyaları), deney.py (yerleşim taraması).
+
+## İlerleme
+- [x] Kurulum (Freerouting 2.6.0 + Java 25 taşınabilir), kilit engeli
+- [x] Büyük padli kütüphane, kart kurulumu, şema eşliği 0
+- [x] Yerleşim taraması: derinlik artırmak tel sayısını azaltmıyor (×1,45 derinlikte bile ~25 geçiş)
+- [x] Yerleşim iyileştirici (yerles.py, tavlama): kesişme 50→17, ped üstü 72→19 (96 mm korunarak)
+- [x] Freerouting 2.6 hatası bulundu: 'necked retry' izleri 0,15 mm'ye indiriyordu -> router.neck_width_um=1500
+- [x] Freerouting üst yüz geçişleri uzun/kıvrık tel üretiyor -> yaklaşım değişti: yalnız alt yüz yönlendirme,
+      GND kaplama ile, kalan eksiklere kendi düz tel bulucum (islem.py tamamla)
+- [x] Yeni akış denendi (96/110/125 mm): 12-19 eksik + ~15 tel. Kök neden: yerleşimin kaçınılmaz kesişmeleri
+      (ör. RV2 orta ucu RV3'e giderken RV2'nin yan uçlarının ağlarını kesiyor). Alan büyütmek tek başına çözmüyor.
+- [x] Tel bulucu: yasak bölge = parça GÖVDESİ (F.Fab, bacak çizgileri hariç) +0,3 mm; tel ucu gövde dışındaki
+      parça pedine de girebilir (delik 1,2 mm'ye büyütülür, Osman'ın yöntemi)
+- [ ] Güçlü tavlama (kesişme ağırlığı 20, 60 bin tur, 9 koşu) -> en iyi yerleşimleri yönlendir
+- [ ] v1
+
+## 07:05
+- GND ada adayları hatası düzeltildi (adaylar artık adanın kendi dolgu parçasında); tel uçları kenardan ≥2 mm içeride.
+- tamamla hızlandırıldı (15+ dk -> ~1,5 dk): ızgara önbelleği, yakın çift araması, ağ başına süre sınırı.
+- En iyi: h8t_96_3 c40 (Freerouting üst yüzü tel olarak kullanıyor): 3 bağlantısız (J2 çevresi + 1 GND adası), 2 ped-ped boşluk (R19/R30), 2 tel yasak bölgede.
+- yerles.py: kutuya pedler dahil (ped-ped boşluk), TB1/TB2 dönüşü sabit (90°). Yeni tavlama sa9_* çalışıyor.
+
+## 10:30
+- tamamla: önce alt yüz bakır (düz / L / A* ızgara) dener, olmazsa tel. J2 ağları böyle bağlandı.
+- Tel–gövde mesafesi tel genişliğini hesaba katıyor (yasak bölge ihlali giderildi).
+- U2.3 (TDA2003 GND) sorunu: pin 1/5 arası 1 mm, V12 + tellerle çevrili kaplama adası. Çözüm: yönlendirmeden önce U2.3'ten aşağı 11 mm GND saplaması (DSN'de B.Cu yasak bölge, al'da iz). h11t_8L çalışıyor.
+- w60d (h9t_8L c60 + elle düzeltme): GND tamam, yalnız C25-Pad1 (U2.4 çıkışı) bağlantısız — yedek.
+- araclar/yayinla.sh: deney -> vN (çıktılar, README, inceleme paketi).

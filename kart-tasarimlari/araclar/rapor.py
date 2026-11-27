@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Sürüm README'si: rapor.py KLASOR "başlık / değişiklik notu" """
+import json, os, sys, datetime
+
+NAME = 'amfi_yeni'
+
+
+def main(d, note):
+    st = json.load(open(os.path.join(d, 'istatistik.json')))
+    drc = json.load(open(os.path.join(d, 'drc.json')))
+    v = drc['violations']
+    silk = [x for x in v if x['type'].startswith('silk')]
+    other = [x for x in v if not x['type'].startswith('silk')]
+    sec = json.load(open(os.path.join(d, 'secim.json'))) if os.path.exists(os.path.join(d, 'secim.json')) else {}
+    ver = os.path.basename(os.path.abspath(d))
+    L = []
+    L.append(f'# Kart {ver} — 12 V gitar amfisi, tek yüz (B.Cu)\n')
+    L.append(f'Üretim: {datetime.date.today().isoformat()} · Durum: **HOLD** (baskı denenmedi)\n')
+    L.append(note + '\n')
+    L.append('## Özet\n')
+    L.append('| Konu | Değer |\n|---|---|')
+    L.append(f'| Kart boyutu | {st["kart_mm"][0]} × {st["kart_mm"][1]} mm |')
+    L.append(f'| En ince alt iz | {st["en_ince_iz_mm"]} mm |')
+    dist = ', '.join(f'{k} mm: %{v}' for k, v in st['genislik_dagilimi_yuzde'].items())
+    L.append(f'| İz genişliği dağılımı (uzunluk) | {dist} |')
+    thick = sum(v for k, v in st['genislik_dagilimi_yuzde'].items() if float(k) >= 2.0)
+    L.append(f'| ≥ 2 mm iz oranı | %{thick:.1f} |')
+    L.append(f'| Atlama teli | {len(st["teller"])} tel, {st["gecis_deligi"]} tel deliği (Ø2,6 mm ped / 0,9 mm delik) |')
+    L.append(f'| DRC | {len(other)} ihlal, {len(drc["unconnected_items"])} bağlantısız, şema eşliği {len(drc["schematic_parity"])} |')
+    L.append(f'| Serigrafi uyarısı | {len(silk)} (baskıda serigrafi yok; yalnız yerleşim PDF\'ini etkiler) |')
+    if sec:
+        L.append(f'| Freerouting | seçilen üst yüz maliyeti {sec.get("secilen_cost")} ({len(sec.get("sonuclar", {}))} deneme) |')
+    L.append('')
+    L.append('## Kurallar (kullanıcı) ve uygulanışı\n')
+    L.append('- Şema ve parça listesi değişmedi: `amfi_yeni.kicad_sch` kaynaktan aynen kopyalandı; DRC şema eşliği 0.')
+    L.append('- Boşluk ≥ 0,8 mm (genişletmede önce ≥ 1,0 mm denendi), kenar ≥ 1 mm, halka ≥ 0,35 mm (`amfi_yeni.kicad_dru`).')
+    L.append('- İzler 1,5 mm ile yönlendirildi, sonra sığan yerde 2,0–2,5 mm (besleme/hoparlör 3,0 mm) yapıldı.')
+    L.append('- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince şerit 1,5 mm, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı 2 mm genişliğinde sabit GND saplaması: sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.')
+    L.append('- Teller üst yüzde (F.Cu) çizili; parça gövdeleri üst yüzde yasak bölge (tel/geçiş giremez).\n')
+    L.append('## Bilinçli DRC istisnaları\n')
+    L.append('- J1/J2 ön panel jak pedleri kart kenarına 1 mm\'den yakın (jak gövdesi panele dayanıyor; fiziksel zorunluluk).')
+    L.append('- J2 (PJ-324M) R–RN pedleri arası < 0,8 mm: RN boşta pin; köprü olsa da devre değişmez.')
+    L.append('- `lib_footprint_mismatch` yok sayıldı: bazı tel uçları parça pedinin deliğini paylaşıyor (delik 1,2 mm\'ye büyütüldü; tel ve bacak aynı delikte lehimlenir). Listesi aşağıda.\n')
+    shared = []
+    try:
+        import pcbnew
+        b = pcbnew.LoadBoard(os.path.join(d, NAME + '.kicad_pcb'))
+        lib = os.path.join(d, NAME + '.pretty')
+        for fp in b.GetFootprints():
+            ref = pcbnew.FootprintLoad(lib, str(fp.GetFPID().GetLibItemName()))
+            if ref is None:
+                continue
+            ld = {p.GetNumber(): p.GetDrillSize().x for p in ref.Pads()}
+            for p in fp.Pads():
+                if p.GetNumber() in ld and p.GetDrillSize().x != ld[p.GetNumber()]:
+                    shared.append(f'{fp.GetReference()}.{p.GetNumber()} ({pcbnew.ToMM(p.GetPosition().x):.1f}, {pcbnew.ToMM(p.GetPosition().y):.1f})')
+    except Exception as e:
+        shared = ['(okunamadı: %s)' % e]
+    if shared:
+        L.append('### Ortak delikli pedler (tel ucu + parça bacağı aynı delikte, delik 1,2 mm)\n')
+        for x in shared:
+            L.append(f'- {x}')
+        L.append('')
+    L.append('## Montaj notları (ayak izi geometrisi değişenler)\n')
+    L.append('- **Q1 BF245B (TO-92):** orta bacak 2,54 mm geriye (yuvarlak gövde tarafına) bükülür; üçgen dizilim, ped Ø2,5 mm.')
+    L.append('- **Küçük elektrolitikler (Ø5 / Ø6,3):** bacak aralığı 3,5 mm (bacaklar hafifçe açılır). Ayak izi adları şemayla eşleşsin diye eski adlarıyla duruyor.')
+    L.append('- DIP-8, 3296W trimer ve LED: 2,54 mm aralıkta ped 1,74 mm (aradaki boşluk tam 0,8 mm).\n')
+    L.append('## Atlama telleri (üstten bakış, mm)\n')
+    L.append('| # | Ağ | Uç 1 (x, y) | Uç 2 (x, y) | Uzunluk |\n|---|---|---|---|---|')
+    for i, (n, a, b, l) in enumerate(st['teller'], 1):
+        L.append(f'| W{i} | {n} | {a[0]:.1f}, {a[1]:.1f} | {b[0]:.1f}, {b[1]:.1f} | {l} mm |')
+    L.append('')
+    L.append('## Dosyalar\n')
+    L.append('- `amfi_yeni.kicad_pro` — KiCad 10 projesi (şema + kart + `amfi_yeni.pretty`)')
+    L.append('- `ev-baskisi/01-alt-bakir-LAZER-negatif-aynali.*` — **lazer için** (siyah = boyanın yakılacağı, bakırsız alan; aynalı). %100 ölçek, 50 mm cetveli kumpasla ölç.')
+    L.append('- `ev-baskisi/02`, `03` — pozitif kontrol çıktıları; `04` yerleşim; `05` delik haritası + `.drl`; `06` teller')
+    L.append('- `inceleme/RAPOR.md` — bağımsız Claude oturumunun manuel inceleme raporu')
+    L.append('- `onizleme.png` — kart önizlemesi')
+    open(os.path.join(d, 'README.md'), 'w').write('\n'.join(L) + '\n')
+    print('README yazıldı')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else '')
