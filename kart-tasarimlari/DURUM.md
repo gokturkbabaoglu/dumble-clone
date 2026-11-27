@@ -51,3 +51,11 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 - Denenen: V12'yi söküp bakırla yeniden bağlama (V12 132 mm, ince kısım 95→56 mm) ama U2.3 adası ayrı kalıyor (C21 giriş ağı + C25 yolu da duvar). gndkopru.py (sinyal izini kısa telle köprüleyip GND'yi birleştirme) U2.3 için aday bulamadı.
 - Araçlar: etiket.py (Q1 G/S/D dışarıda), README fiziksel tel tablosu + zorunlu GND tel notu, GND saplaması yerleşime göre boylanıyor.
 - Çalışan: GND ağırlıklı yeni yerleşim + yönlendirme (h15_*).
+
+## 10:50 — oturum sonu durumu
+- v1, v2, v3 commitli (DRC 0 ihlal / 0 bağlantısız / şema eşliği 0). v1 ve v2 bağımsız incelendi; v3 incelemesi kota nedeniyle ERTELENDİ (13:20'den sonra: `python3 araclar/inceleme.py calistir v3`).
+- En iyi sürüm: v3 (= v2 bakırı + Q1 etiketleri + düzgün README). Baskıya geçmeden önce açık konular:
+  1. U2.3 (TDA2003 GND) adası ana GND'ye yalnız T10/T11 telleriyle bağlı (zorunlu teller).
+  2. Hoparlör çıkışı ve J2.TN→TB2 büyük ölçüde telden; V12 yer yer 1,5–1,6 mm.
+  3. Q1 BF245B bacak sırasını parçanın veri sayfasından doğrula (pedlerde G/S/D yazıyor).
+- Sonraki adım (v4): güç katı (U2, C1, C7, C25, R25–R27, TB1/TB2, F1, D1) için elle/kısıtlı yerleşim; GND ağırlıklı yerleşim (deney/sa12_1, h15_1) GND'yi 2 adaya indirdi ama J2 ve F1–P4 bölgesi tıkalı.
