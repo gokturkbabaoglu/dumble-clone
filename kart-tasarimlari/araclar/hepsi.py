@@ -42,6 +42,7 @@ def finish(d, ses):
     sh(PY, os.path.join(A, 'islem.py'), 'genislet', d)
     sh(PY, os.path.join(A, 'islem.py'), 'kaplama', d)
     tm = sh(PY, os.path.join(A, 'islem.py'), 'tamamla', d)
+    sh(PY, os.path.join(A, 'islem.py'), 'buda', d)
     st = json.loads(sh(PY, os.path.join(A, 'islem.py'), 'istatistik', d).strip().splitlines()[-1])
     r = drc(d)
     r.update(st)

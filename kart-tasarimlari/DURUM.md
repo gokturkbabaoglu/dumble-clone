@@ -40,3 +40,8 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 - U2.3 (TDA2003 GND) sorunu: pin 1/5 arası 1 mm, V12 + tellerle çevrili kaplama adası. Çözüm: yönlendirmeden önce U2.3'ten aşağı 11 mm GND saplaması (DSN'de B.Cu yasak bölge, al'da iz). h11t_8L çalışıyor.
 - w60d (h9t_8L c60 + elle düzeltme): GND tamam, yalnız C25-Pad1 (U2.4 çıkışı) bağlantısız — yedek.
 - araclar/yayinla.sh: deney -> vN (çıktılar, README, inceleme paketi).
+
+## 09:55
+- v1 yayınlandı + bağımsız inceleme: KRİTİK (Q1 bacak sırası), ortak delik 0,8 mm kalmış, hoparlör yolu telde, V12 dolambaçlı.
+- v2: Q1 G/S/D yazıları + README uyarısı, ortak delikler gerçekten 1,2 mm, R29 üstündeki delik kaldırıldı, dallanan tel yok, teller 222→196 mm (12 fiziksel tel). DRC 0/0/0. İnceleme çalışıyor.
+- Yeni araçlar: kopru.py (hedefli tel), iyilestir.py (tel kısaltma), islem buda/ortakdelik.

@@ -490,13 +490,14 @@ def cmd_tamamla(d, skip_gnd=False):
     area_bb = [(bbox_pts(p), p) for p in areas]
     fpad_bb = [(bbox_pts(p), n2, p) for n2, p in fpads]
 
-    def line_ok(a, c, net, maxlen=50):
+    def line_ok(a, c, net, maxlen=50, ends=None):
         if math.dist(a, c) > maxlen:
             return False
+        ends = (a, c) if ends is None else ends
         for q in (a, c):
             if q[0] < edge[0] + 2.0 or q[1] < edge[1] + 2.0 or q[0] > edge[2] - 2.0 or q[1] > edge[3] - 2.0:
                 return False
-        own = lambda poly: point_in_poly(a[0], a[1], poly) or point_in_poly(c[0], c[1], poly)
+        own = lambda poly: any(point_in_poly(e[0], e[1], poly) for e in ends)
         lb = bbox_pts([a, c], 2.0)
         for bb_, poly in area_bb:
             if bbox_overlap(lb, bb_) and seg_poly(a, c, poly) < 0.3 + JUMPER_W / 2:
@@ -720,7 +721,7 @@ def cmd_tamamla(d, skip_gnd=False):
                                 Lt = math.dist(a[0], m) + math.dist(m, bb[0])
                                 if Lt > 40 or (found and Lt >= found[0]):
                                     continue
-                                if line_ok(a[0], m, net) and line_ok(m, bb[0], net):
+                                if line_ok(a[0], m, net, ends=(a[0],)) and line_ok(m, bb[0], net, ends=(bb[0],)):
                                     found = (Lt, m)
                         if found and (bend is None or found[0] < bend[0]):
                             bend = (found[0], a, bb, gi, found[1])
@@ -763,6 +764,151 @@ def cmd_tamamla(d, skip_gnd=False):
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(P(d))
     print(f'tamamla: {len(added)} tel eklendi {added}; basarisiz: {fails}; ortak delik: {shared}')
+
+
+def cmd_buda(d):
+    """Sarkan alt yüz iz parçalarını (bir ucu hiçbir şeye değmeyen) siler."""
+    key = lambda p: (round(p[0], 3), round(p[1], 3))
+    total = 0
+    for _round in range(1):  # tek tur; silme olduysa kendini yeni süreçte tekrar çağırır (SWIG Remove sonrası güvenilmez)
+        b = load(d)
+        pads = [(p.GetNetname(), pad_poly(p, pcbnew.B_Cu)) for p in b.GetPads()]
+        vias = {key(xy(v.GetPosition())): v.GetNetname() for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T}
+        trs = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.B_Cu]
+        cand = [t for t in trs if not t.IsLocked() and t.GetNetname() != 'GND']
+        cnt = {}
+        for t in trs:
+            for q in (xy(t.GetStart()), xy(t.GetEnd())):
+                cnt[(t.GetNetname(), key(q))] = cnt.get((t.GetNetname(), key(q)), 0) + 1
+        dead = []
+        for t in cand:
+            for q in (xy(t.GetStart()), xy(t.GetEnd())):
+                if cnt[(t.GetNetname(), key(q))] > 1 or vias.get(key(q)) == t.GetNetname():
+                    continue
+                if any(n == t.GetNetname() and point_in_poly(q[0], q[1], poly) for n, poly in pads):
+                    continue
+                # başka izin ortasına değiyor mu
+                if any(o is not t and o.GetNetname() == t.GetNetname() and seg_pt(*xy(o.GetStart()), *xy(o.GetEnd()), *q) < 0.05 for o in trs):
+                    continue
+                dead.append(t); break
+        if not dead:
+            break
+        for t in dead:
+            b.Remove(t)
+        total += len(dead)
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+        b.Save(P(d))
+    print('buda:', total, 'sarkan iz silindi', flush=True)
+    if total:
+        import subprocess
+        subprocess.run([sys.executable, os.path.abspath(__file__), 'buda', d])
+
+
+def cmd_ortakdelik(d):
+    """(a) Aynı ağın pedine binen geçiş deliği -> tel ucu pedin kendisine taşınır, delik ve saplama silinir.
+    (b) Ucu bir PTH pedin üstünde biten her tel için ped deliği 1,2 mm yapılır (tel + bacak aynı delik).
+    (c) Telin havada dallandığı (3+ uç) noktaya, yer varsa geçiş deliği konur; yoksa uyarı."""
+    b = load(d)
+    key = lambda p: (round(p[0], 2), round(p[1], 2))
+    pads = [p for p in b.GetPads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    moved = 0
+    # (a)
+    vias = [v for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T]
+    rm = []
+    snap = {}
+    for v in vias:
+        vp = xy(v.GetPosition())
+        for p in pads:
+            if p.GetNetname() != v.GetNetname():
+                continue
+            pp = xy(p.GetPosition())
+            pr = max(TM(p.GetSize(pcbnew.B_Cu).x), TM(p.GetSize(pcbnew.B_Cu).y)) / 2
+            if math.dist(vp, pp) < pr + TM(v.GetWidth(pcbnew.F_Cu)) / 2 + 0.5:
+                snap[key(vp)] = pp; rm.append(v); break
+    areas = [poly for nm, poly in rule_area_polys(b)]
+    fpads = [(p.GetNetname(), pad_poly(p, pcbnew.F_Cu)) for p in b.GetPads()]
+    tops = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.F_Cu]
+    allvias = [(xy(v.GetPosition()), v.GetNetname()) for v in vias]
+
+    def jl_ok(a, c, net, skip_tracks, skip_via):
+        if any(seg_poly(a, c, poly) < 0.3 + JUMPER_W / 2 for poly in areas):
+            return False
+        for n2, poly in fpads:
+            if n2 == net and (point_in_poly(a[0], a[1], poly) or point_in_poly(c[0], c[1], poly)):
+                continue
+            if seg_poly(a, c, poly) < 0.8 + JUMPER_W / 2:
+                return False
+        for (u, n2) in allvias:
+            if key(u) == skip_via or (n2 == net and key(u) in (key(a), key(c))):
+                continue
+            if seg_pt(*a, *c, *u) < VIA_D / 2 + 0.8 + JUMPER_W / 2:
+                return False
+        for o in tops:
+            if o in skip_tracks or o.GetNetname() == net:
+                continue
+            if seg_seg(a, c, xy(o.GetStart()), xy(o.GetEnd())) < 0.8 + JUMPER_W:
+                return False
+        return True
+    keep = []
+    for v in rm:
+        q = key(xy(v.GetPosition())); pp = snap[q]
+        aff = [t for t in tops if q in (key(xy(t.GetStart())), key(xy(t.GetEnd())))]
+        newsegs = []
+        for t in aff:
+            a, c = xy(t.GetStart()), xy(t.GetEnd())
+            if key(a) == q: a = pp
+            if key(c) == q: c = pp
+            newsegs.append((t, a, c))
+        if all(jl_ok(a, c, t.GetNetname(), aff, q) for t, a, c in newsegs):
+            for t, a, c in newsegs:
+                t.SetStart(pcbnew.VECTOR2I(MM(a[0]), MM(a[1]))); t.SetEnd(pcbnew.VECTOR2I(MM(c[0]), MM(c[1]))); moved += 1
+            keep.append(v)
+    rm = keep
+    for v in rm:
+        b.Remove(v)
+    b.Save(P(d))
+    b = load(d)
+    # B.Cu saplamaları sıfır uzunluk / pedin içinde kalanlar
+    pads = [p for p in b.GetPads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    stubs = []
+    for t in b.GetTracks():
+        if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.B_Cu:
+            a, c = xy(t.GetStart()), xy(t.GetEnd())
+            for p in pads:
+                if p.GetNetname() == t.GetNetname():
+                    poly = pad_poly(p, pcbnew.B_Cu)
+                    if point_in_poly(a[0], a[1], poly) and point_in_poly(c[0], c[1], poly):
+                        stubs.append(t); break
+    for t in stubs:
+        b.Remove(t)
+    b.Save(P(d))
+    b = load(d)
+    pads = [p for p in b.GetPads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    # (b)
+    ends = {}
+    for t in b.GetTracks():
+        if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.F_Cu:
+            for q in (xy(t.GetStart()), xy(t.GetEnd())):
+                ends[key(q)] = ends.get(key(q), 0) + 1
+    big = []
+    for p in pads:
+        if key(xy(p.GetPosition())) in ends and TM(p.GetDrillSize().x) < 1.2:
+            p.SetDrillSize(pcbnew.VECTOR2I(MM(1.2), MM(1.2)))
+            big.append(p.GetParentFootprint().GetReference() + '.' + p.GetNumber())
+    # (c)
+    viapos = {key(xy(v.GetPosition())) for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T}
+    padpos = {key(xy(p.GetPosition())) for p in pads}
+    added, warn = 0, []
+    for q, n in ends.items():
+        if n >= 3 and q not in viapos and q not in padpos:
+            net = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.F_Cu and key(xy(t.GetStart())) == q][0].GetNet()
+            obs = build_obstacles(b, pcbnew.B_Cu)
+            if clearance_ok(q, q, VIA_D, net.GetNetname(), obs, 0.8, edge_box(b)):
+                v = pcbnew.PCB_VIA(b); v.SetPosition(pcbnew.VECTOR2I(MM(q[0]), MM(q[1]))); v.SetWidth(MM(VIA_D)); v.SetDrill(MM(VIA_DR)); v.SetNet(net); b.Add(v); added += 1
+            else:
+                warn.append(q)
+    b.Save(P(d))
+    print(f'ortakdelik: {moved} tel ucu pede tasindi, {len(rm)} delik silindi, {len(stubs)} saplama silindi; delik 1,2 mm: {big}; dal noktasina delik: {added}; uyari: {warn}')
 
 
 # ---------------------------------------------------------------- istatistik
@@ -812,3 +958,7 @@ if __name__ == '__main__':
         cmd_tamamla(sys.argv[2], len(sys.argv) > 3 and sys.argv[3] == 'gndsiz')
     elif c == 'istatistik':
         cmd_istatistik(sys.argv[2])
+    elif c == 'buda':
+        cmd_buda(sys.argv[2])
+    elif c == 'ortakdelik':
+        cmd_ortakdelik(sys.argv[2])

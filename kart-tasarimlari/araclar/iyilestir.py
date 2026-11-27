@@ -52,6 +52,7 @@ print('silindi')
     run(os.path.join(A, 'islem.py'), 'tamamla', t, 'gndsiz')
     run(os.path.join(A, 'islem.py'), 'kaplama', t)
     run(os.path.join(A, 'islem.py'), 'tamamla', t)
+    run(os.path.join(A, 'islem.py'), 'buda', t)
     v, u, par = drc(t)
     if u:
         # hedefli tel dene (ağın herhangi bir pininden)

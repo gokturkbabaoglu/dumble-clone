@@ -25,7 +25,18 @@ def main(d, note):
     L.append(f'| İz genişliği dağılımı (uzunluk) | {dist} |')
     thick = sum(v for k, v in st['genislik_dagilimi_yuzde'].items() if float(k) >= 2.0)
     L.append(f'| ≥ 2 mm iz oranı | %{thick:.1f} |')
-    L.append(f'| Atlama teli | {len(st["teller"])} tel, {st["gecis_deligi"]} tel deliği (Ø2,6 mm ped / 0,9 mm delik) |')
+    # fiziksel tel sayısı: uç uca bağlı parçalar tek tel
+    par = {}
+    def f(x):
+        while par.setdefault(x, x) != x:
+            x = par[x]
+        return x
+    for (n, a, b2, l) in st['teller']:
+        ka, kb = (n, round(a[0], 2), round(a[1], 2)), (n, round(b2[0], 2), round(b2[1], 2))
+        par[f(ka)] = f(kb)
+    ncomp = len({f(k) for k in list(par)})
+    toplam = sum(l for (n, a, b2, l) in st['teller'])
+    L.append(f'| Atlama teli | {ncomp} tel ({len(st["teller"])} düz parça, toplam {toplam:.0f} mm), {st["gecis_deligi"]} tel deliği (Ø2,6 mm ped / 0,9 mm delik) |')
     L.append(f'| DRC | {len(other)} ihlal, {len(drc["unconnected_items"])} bağlantısız, şema eşliği {len(drc["schematic_parity"])} |')
     L.append(f'| Serigrafi uyarısı | {len(silk)} (baskıda serigrafi yok; yalnız yerleşim PDF\'ini etkiler) |')
     if sec:
@@ -34,7 +45,7 @@ def main(d, note):
     L.append('## Kurallar (kullanıcı) ve uygulanışı\n')
     L.append('- Şema ve parça listesi değişmedi: `amfi_yeni.kicad_sch` kaynaktan aynen kopyalandı; DRC şema eşliği 0.')
     L.append('- Boşluk ≥ 0,8 mm (genişletmede önce ≥ 1,0 mm denendi), kenar ≥ 1 mm, halka ≥ 0,35 mm (`amfi_yeni.kicad_dru`).')
-    L.append('- İzler 1,5 mm ile yönlendirildi, sonra sığan yerde 2,0–2,5 mm (besleme/hoparlör 3,0 mm) yapıldı.')
+    L.append('- İzler 1,5 mm ile yönlendirildi, sonra sığan yerde genişletildi: besleme/hoparlör ağları için hedef 3,0 mm, diğerleri 2,5 mm; sığmayan yerlerde daha ince kalır (gerçek değerler: `inceleme/ag_iz_genislikleri.tsv`).')
     L.append('- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince şerit 1,5 mm, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı 2 mm genişliğinde sabit GND saplaması: sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.')
     L.append('- Teller üst yüzde (F.Cu) çizili; parça gövdeleri üst yüzde yasak bölge (tel/geçiş giremez).\n')
     L.append('## Bilinçli DRC istisnaları\n')
@@ -62,7 +73,7 @@ def main(d, note):
             L.append(f'- {x}')
         L.append('')
     L.append('## Montaj notları (ayak izi geometrisi değişenler)\n')
-    L.append('- **Q1 BF245B (TO-92):** orta bacak 2,54 mm geriye (yuvarlak gövde tarafına) bükülür; üçgen dizilim, ped Ø2,5 mm.')
+    L.append('- **Q1 BF245B (TO-92) — DİKKAT, bacak sırası:** şema sembolü G-S-D (1=G, 2=S, 3=D); kartta pedlerin yanında **G / S / D** yazar. BF245\'in bacak sırası üreticiye göre değişir (NXP/Philips BF245A/B/C: düz yüz önde 1=D, 2=S, 3=G). Takmadan önce elinizdeki parçanın veri sayfasına bakın ve **D bacağını D pedine, G bacağını G pedine** takın; gerekirse transistörü 180° çevirin. S her zaman ortadaki (2,54 mm geriye bükülen) bacaktır. Üçgen dizilim, ped Ø2,5 mm.')
     L.append('- **Küçük elektrolitikler (Ø5 / Ø6,3):** bacak aralığı 3,5 mm (bacaklar hafifçe açılır). Ayak izi adları şemayla eşleşsin diye eski adlarıyla duruyor.')
     L.append('- DIP-8, 3296W trimer ve LED: 2,54 mm aralıkta ped 1,74 mm (aradaki boşluk tam 0,8 mm).\n')
     L.append('## Atlama telleri (üstten bakış, mm)\n')
