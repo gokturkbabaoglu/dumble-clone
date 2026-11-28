@@ -118,3 +118,10 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 - Düzeltme: kural silindi. Jak çevresi kenar istisnası `A.intersectsCourtyard('J1'/'J2')` ile 0,5 mm; J2 RN istisnası "RN pedine değen her şey". DRU değişince test et: bilerek ihlal üret, DRC görüyor mu bak.
 - `incelt.py`: 0,8'i birkaç mikron kaçıran izleri inceltir (≥1,5 kalır). `guctel.py`: iki ada arasında kartın her yerinde iki kalın tel arar (delik yasak alanları hariç); ikisi bulunursa eski ince tel silinir. `telno.py`: tel numaraları Eco1 katmanında, yalnız 06 PDF'inde.
 - k13/k14 (güç GND'sini alt yüzde yönlendirme): başarısız. Freerouting B.Cu kısıtlı GND alt kümesini tamamlayamıyor, tam bağlı kart çıkmadı.
+
+## v11 → v12 (28 Kasım 19:00–21:00) — v12 incelemesi GEÇTİ
+- v11 incelemesi: T5 güç teli T17 yedeğiyle kesişiyordu. telkural'a tel–tel kesişmesi ve "başka telin deliğinin üstünden geçme" denetimi eklendi; güç telleri bu kuralla yeniden yerleştirildi.
+- pcbnew SWIG: BOARD.Remove() sonrası aynı süreçte kart nesneleri bozuluyor (LoadBoard SwigPyObject döndürüyor). Silme işi alt süreçte yapılıyor (`guctel.py rm`); telno'da silme en sona alındı.
+- v12: DRC 0/0/0 (gerçek 0,8 mm kuralıyla), 16 tel, 0 tel ihlali. İnceleme kararı GEÇTİ. Küçük bulgulardaki etiketler düzeltildi (her etiket kendi teline en yakın; doğrulandı).
+- k15 (185×96, 16 tohum): en iyisi 4 açık bağlantı; 185×96'da hâlâ tam bağlı kart yok.
+- Açık: 185×116'nın kutuya sığması ve MH1–3 delik konumları kullanıcı onayı bekliyor.

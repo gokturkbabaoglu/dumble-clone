@@ -7,9 +7,7 @@ import telkural as TK
 TM, FM = pcbnew.ToMM, pcbnew.FromMM
 d = sys.argv[1]; P = os.path.join(d, 'amfi_yeni.kicad_pcb')
 b = pcbnew.LoadBoard(P)
-for g in list(b.GetDrawings()):
-    if g.GetLayer() == pcbnew.Eco1_User and g.GetClass() == 'PCB_TEXT':
-        b.Remove(g)
+OLD = [g for g in b.GetDrawings() if g.GetLayer() == pcbnew.Eco1_User and g.GetClass() == 'PCB_TEXT']
 ws = []
 for t in b.GetTracks():
     if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.F_Cu:
@@ -19,6 +17,9 @@ ws.sort(key=lambda w: (w[0], w[1]))
 FB = [TK.full_box(fp) for fp in b.GetFootprints()]
 SEGS = [(w[2], w[3]) for w in ws]
 LB = []
+for g in OLD:   # eski etiketler (her şey okunduktan sonra silinir; SWIG Remove sonrası liste okumak çöküyor)
+    pass
+VIAS = [(TM(v.GetPosition().x), TM(v.GetPosition().y)) for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T]
 for i, (nl, mn, a, c, guc) in enumerate(ws, 1):
     L = -nl; ux, uy = (c[0] - a[0]) / max(L, 1e-6), (c[1] - a[1]) / max(L, 1e-6)
     txt = f'T{i}' + (' GÜÇ' if guc else '')
@@ -31,6 +32,9 @@ for i, (nl, mn, a, c, guc) in enumerate(ws, 1):
             hit = sum(1 for fb in FB if not (box[2] < fb[0] or fb[2] < box[0] or box[3] < fb[1] or fb[3] < box[1]))
             hit += sum(1 for lb in LB if not (box[2] + 0.5 < lb[0] or lb[2] + 0.5 < box[0] or box[3] + 0.3 < lb[1] or lb[3] + 0.3 < box[1]))
             hit += sum(1 for (p0, p1) in SEGS if TK.seg_box_dist(p0, p1, box) < 0.3)
+            own = TK.seg_box_dist(a, c, box)
+            hit += sum(1 for (p0, p1) in SEGS if (p0, p1) != (a, c) and TK.seg_box_dist(p0, p1, box) <= own + 0.5)   # başka tele daha yakın olmasın
+            hit += sum(1 for (vx, vy) in VIAS if TK.seg_box_dist((vx, vy), (vx, vy), box) < 1.6)
             sc = hit * 10 + abs(off) * 0.1 + abs(al)
             if best is None or sc < best[0]:
                 best = (sc, px, py)
@@ -40,5 +44,7 @@ for i, (nl, mn, a, c, guc) in enumerate(ws, 1):
     tx.SetText(txt); tx.SetPosition(pcbnew.VECTOR2I(FM(mx), FM(my)))
     tx.SetTextSize(pcbnew.VECTOR2I(FM(1.6), FM(1.6))); tx.SetTextThickness(FM(0.25))
     b.Add(tx)
+for g in OLD:
+    b.Remove(g)
 b.Save(P)
 print('telno:', len(ws), 'tel etiketlendi,', sum(1 for w in ws if w[4]), 'GÜÇ')
