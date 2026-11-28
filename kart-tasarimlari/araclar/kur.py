@@ -83,7 +83,7 @@ DRU = """(version 1)
   (condition "A.Parent == 'J1' || A.Parent == 'J2' || B.Parent == 'J1' || B.Parent == 'J2'")
   (constraint edge_clearance (min 0.1mm)))
 (rule "J2 RN bosta pin"
-  (condition "A.Parent == 'J2' && B.Parent == 'J2'")
+  (condition "A.Parent == 'J2' && B.Parent == 'J2' && ((A.Pad_Number == 'R' && B.Pad_Number == 'RN') || (A.Pad_Number == 'RN' && B.Pad_Number == 'R'))")
   (constraint clearance (min 0.3mm)))
 (rule "Halka"
   (constraint annular_width (min 0.35mm)))

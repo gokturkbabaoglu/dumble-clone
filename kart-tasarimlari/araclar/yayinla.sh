@@ -22,6 +22,16 @@ kicad-cli pcb drc --schematic-parity --format json --severity-error --severity-w
 python3 "$A/etiket.py" "$D" 2>&1 | grep -v -i swig
 python3 "$A/cikti.py" "$D" 2>&1 | grep -v -i "warn\|swig" | tail -2
 kicad-cli pcb drc --schematic-parity --format json --severity-error --severity-warning -o "$D/drc.json" "$D/amfi_yeni.kicad_pcb" >/dev/null 2>&1
+# secim.json: ham yönlendirme sonuçlarının yanına son kartın gerçek durumu
+python3 - "$D" <<'PY'
+import json,sys,os
+d=sys.argv[1]; p=os.path.join(d,'secim.json')
+if os.path.exists(p):
+    s=json.load(open(p)); r=json.load(open(os.path.join(d,'drc.json')))
+    s['not']='sonuclar = ham Freerouting denemeleri (tamamlama/tel öncesi); son kartın durumu son_kart altında'
+    s['son_kart']={'baglantisiz':len(r['unconnected_items']),'drc_ihlal':len([x for x in r['violations'] if not x['type'].startswith('silk') and x['type']!='lib_footprint_mismatch']),'sema_esligi':len(r['schematic_parity'])}
+    json.dump(s,open(p,'w'),indent=1,ensure_ascii=False)
+PY
 python3 "$A/rapor.py" "$D" "$NOTE"
 python3 "$A/inceleme.py" paket "$D" $PREV 2>&1 | grep -v -i "warn\|swig" | tail -1
 python3 - "$D/drc.json" <<'PY'

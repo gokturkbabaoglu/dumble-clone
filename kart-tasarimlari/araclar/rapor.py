@@ -51,8 +51,8 @@ def main(d, note):
     L.append('## Bilinçli DRC istisnaları\n')
     L.append('- J1/J2 ön panel jak pedleri kart kenarına 1 mm\'den yakın (jak gövdesi panele dayanıyor; fiziksel zorunluluk).')
     L.append('- J2 (PJ-324M) R–RN pedleri arası < 0,8 mm: RN boşta pin; köprü olsa da devre değişmez.')
-    L.append('- `lib_footprint_mismatch` yok sayıldı: bazı tel uçları parça pedinin deliğini paylaşıyor (delik 1,2 mm\'ye büyütüldü; tel ve bacak aynı delikte lehimlenir). Listesi aşağıda.\n')
-    shared = []
+    MISM = len(L); L.append('')
+    shared = []; thick = set()
     try:
         import pcbnew
         b = pcbnew.LoadBoard(os.path.join(d, NAME + '.kicad_pcb'))
@@ -65,8 +65,16 @@ def main(d, note):
             for p in fp.Pads():
                 if p.GetNumber() in ld and p.GetDrillSize().x > ld[p.GetNumber()] and p.GetDrillSize().x >= pcbnew.FromMM(1.19):
                     shared.append(f'{fp.GetReference()}.{p.GetNumber()} ({pcbnew.ToMM(p.GetPosition().x):.1f}, {pcbnew.ToMM(p.GetPosition().y):.1f})')
+        for t in b.GetTracks():
+            if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.F_Cu and t.GetWidth() >= pcbnew.FromMM(1.5):
+                for q in (t.GetStart(), t.GetEnd()):
+                    thick.add((round(pcbnew.ToMM(q.x), 1), round(pcbnew.ToMM(q.y), 1)))
     except Exception as e:
         shared = ['(okunamadı: %s)' % e]
+    if shared:
+        L[MISM] = '- `lib_footprint_mismatch` yok sayıldı: bazı tel uçları parça pedinin deliğini paylaşıyor (delik 1,2 mm\'ye büyütüldü; tel ve bacak aynı delikte lehimlenir). Listesi aşağıda.\n'
+    else:
+        L[MISM] = '- `lib_footprint_mismatch` yok sayıldı: KiCad kütüphanesi ile karttaki ayak izleri arasındaki fark kasıtlı (pedler büyütüldü, ortak delik yok; tüm tel uçları geçiş deliği).\n'
     if shared:
         L.append('### Ortak delikli pedler (tel ucu + parça bacağı aynı delikte, delik 1,2 mm)\n')
         for x in shared:
@@ -77,7 +85,7 @@ def main(d, note):
     L.append('- **Küçük elektrolitikler (Ø5 / Ø6,3):** bacak aralığı 3,5 mm (bacaklar hafifçe açılır). Ayak izi adları şemayla eşleşsin diye eski adlarıyla duruyor.')
     L.append('- DIP-8, 3296W trimer ve LED: 2,54 mm aralıkta ped 1,74 mm (aradaki boşluk tam 0,8 mm).\n')
     L.append('## Atlama telleri (fiziksel tel bazında, üstten bakış, mm)\n')
-    L.append('Her satır tek parça zil telidir. Uçlar geçiş deliği ya da (ortak delikli) ped; aradaki noktalar büküm noktasıdır (delik yok).\n')
+    L.append('Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil teli). Montajdan sonra her GND telinin iki ucunu multimetreyle kontrol edin. Uçlar geçiş deliği ya da (ortak delikli) ped; aradaki noktalar büküm noktasıdır (delik yok).\n')
     L.append('| # | Ağ | Uç 1 | Büküm noktaları | Uç 2 | Uzunluk | Not |\n|---|---|---|---|---|---|---|')
     segs = st['teller']
     adj = {}
@@ -124,7 +132,10 @@ def main(d, note):
         f2 = lambda q: f'{q[1]:.1f}, {q[2]:.1f}'
         e1 = f2(order[0]) if order else '-'; e2 = f2(order[-1]) if order else '-'
         bk = '; '.join(f2(q) for q in order[1:-1]) or '—'
-        L.append(f'| T{i2} | {n} | {e1} | {bk} | {e2} | {length:.1f} | {gnd_note if n == "GND" else ""} |')
+        guc = order and (round(order[0][1], 1), round(order[0][2], 1)) in thick
+        note = ('**GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımı; yanındaki paralel tel ile çift' if guc
+                else (gnd_note if n == "GND" else ""))
+        L.append(f'| T{i2} | {n} | {e1} | {bk} | {e2} | {length:.1f} | {note} |')
     L.append('')
     L.append('## Dosyalar\n')
     L.append('- `amfi_yeni.kicad_pro` — KiCad 10 projesi (sürüm klasörünün kökünde; inceleme paketine kopyalanmaz) (şema + kart + `amfi_yeni.pretty`)')

@@ -1,0 +1,4802 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T17:31:39",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint doesn't match copy in library",
+            "key": "lib_footprint_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "amfi_yeni.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R10 on F.Silkscreen",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 71.04
+                    },
+                    "uuid": "7750fb72-9f54-4fa2-b692-3f872ce5a4f0"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C14-Pad2)] of R10",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 70.0
+                    },
+                    "uuid": "431ac932-56c3-4f40-a8b0-c4fe8dbb360e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R10 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.37,
+                        "y": 71.81
+                    },
+                    "uuid": "b3496d51-eabc-4181-a9a3-3ecb8d04eba2"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C14-Pad2)] of R10",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 70.0
+                    },
+                    "uuid": "431ac932-56c3-4f40-a8b0-c4fe8dbb360e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R10 on F.Silkscreen",
+                    "pos": {
+                        "x": 102.37,
+                        "y": 71.81
+                    },
+                    "uuid": "b3496d51-eabc-4181-a9a3-3ecb8d04eba2"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of R10",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 80.16
+                    },
+                    "uuid": "a1228767-145a-48ac-838d-bee4f693e510"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R10 on F.Silkscreen",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 79.12
+                    },
+                    "uuid": "4732aa80-51dd-4092-8541-0f7418d00253"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of R10",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 80.16
+                    },
+                    "uuid": "a1228767-145a-48ac-838d-bee4f693e510"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C13",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 82.5
+                    },
+                    "uuid": "d4cb7518-fec9-45f7-a314-23dccb82a87d"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of R10",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 80.16
+                    },
+                    "uuid": "a1228767-145a-48ac-838d-bee4f693e510"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C13 on F.Silkscreen",
+                    "pos": {
+                        "x": 97.78,
+                        "y": 87.37
+                    },
+                    "uuid": "f9626e30-f198-475d-9250-e2f877fb1186"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C13-Pad1)] of C13",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 85.5
+                    },
+                    "uuid": "d846a573-7c1e-4b38-89bc-c5bf38cc89f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CB1 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.13,
+                        "y": 100.62
+                    },
+                    "uuid": "2edf170f-a850-4f71-9ba4-95967d59b71f"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C10-Pad2)] of CB1",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 100.5
+                    },
+                    "uuid": "d4b59eac-7f8d-4364-a8c6-d292b8ba01f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CB1 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.13,
+                        "y": 100.62
+                    },
+                    "uuid": "2edf170f-a850-4f71-9ba4-95967d59b71f"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(P1-Pin_1)] of CB1",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 95.5
+                    },
+                    "uuid": "77a9c034-a284-4146-9aff-9d148fc49ceb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CB1 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.467,
+                        "y": 100.62
+                    },
+                    "uuid": "b8b05de7-2fc5-4ff5-b7a5-d1aa0c62e61e"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C10-Pad2)] of CB1",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 100.5
+                    },
+                    "uuid": "d4b59eac-7f8d-4364-a8c6-d292b8ba01f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CB1 on F.Silkscreen",
+                    "pos": {
+                        "x": 94.87,
+                        "y": 95.38
+                    },
+                    "uuid": "09c57720-378d-44ca-b584-135a5b417771"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C10-Pad2)] of CB1",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 100.5
+                    },
+                    "uuid": "d4b59eac-7f8d-4364-a8c6-d292b8ba01f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CB1 on F.Silkscreen",
+                    "pos": {
+                        "x": 94.87,
+                        "y": 95.38
+                    },
+                    "uuid": "09c57720-378d-44ca-b584-135a5b417771"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(P1-Pin_1)] of CB1",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 95.5
+                    },
+                    "uuid": "77a9c034-a284-4146-9aff-9d148fc49ceb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CB1 on F.Silkscreen",
+                    "pos": {
+                        "x": 94.87,
+                        "y": 100.62
+                    },
+                    "uuid": "0e441ccd-6981-48d0-9fff-7608f0a75296"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C10-Pad2)] of CB1",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 100.5
+                    },
+                    "uuid": "d4b59eac-7f8d-4364-a8c6-d292b8ba01f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CB1 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.13,
+                        "y": 95.38
+                    },
+                    "uuid": "e776be62-d4fa-4d27-b19e-7649ff614fb7"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(P1-Pin_1)] of CB1",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 95.5
+                    },
+                    "uuid": "77a9c034-a284-4146-9aff-9d148fc49ceb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CB1 on F.Silkscreen",
+                    "pos": {
+                        "x": 94.533,
+                        "y": 95.38
+                    },
+                    "uuid": "1723577f-5c80-4fed-90ab-5968334eb599"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(P1-Pin_1)] of CB1",
+                    "pos": {
+                        "x": 93.5,
+                        "y": 95.5
+                    },
+                    "uuid": "77a9c034-a284-4146-9aff-9d148fc49ceb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of P1",
+                    "pos": {
+                        "x": 106.28,
+                        "y": 96.5
+                    },
+                    "uuid": "d9e21388-3f57-4a44-bee1-b4ebada6a7d7"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(P1-Pin_1)] of P1",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 96.5
+                    },
+                    "uuid": "b13ab838-d6e0-42a9-9164-86a971818c63"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.45,
+                        "y": 75.04
+                    },
+                    "uuid": "36933fcc-301b-45e6-a079-bf3014dbfcad"
+                },
+                {
+                    "description": "PTH pad 5 [Net-(C14-Pad1)] of U1",
+                    "pos": {
+                        "x": 87.12,
+                        "y": 73.88
+                    },
+                    "uuid": "b4d554a0-a447-4784-b30f-984759bbed4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.45,
+                        "y": 75.04
+                    },
+                    "uuid": "36933fcc-301b-45e6-a079-bf3014dbfcad"
+                },
+                {
+                    "description": "PTH pad 6 [/V2] of U1",
+                    "pos": {
+                        "x": 84.58,
+                        "y": 73.88
+                    },
+                    "uuid": "10a06678-eb5e-4411-a2e3-4c80ec515261"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.45,
+                        "y": 75.04
+                    },
+                    "uuid": "36933fcc-301b-45e6-a079-bf3014dbfcad"
+                },
+                {
+                    "description": "PTH pad 7 [Net-(U1-BYPASS)] of U1",
+                    "pos": {
+                        "x": 82.04,
+                        "y": 73.88
+                    },
+                    "uuid": "7ec8a7cd-1084-4f7f-b9f3-d85e0b1035b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.45,
+                        "y": 75.04
+                    },
+                    "uuid": "36933fcc-301b-45e6-a079-bf3014dbfcad"
+                },
+                {
+                    "description": "PTH pad 8 [Net-(C11-Pad2)] of U1",
+                    "pos": {
+                        "x": 79.5,
+                        "y": 73.88
+                    },
+                    "uuid": "28d0c38f-3753-483b-8a2a-2a57e7e71293"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.11,
+                        "y": 82.83
+                    },
+                    "uuid": "25da34bc-3260-4121-97da-261604d9ba18"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(R8-Pad1)] of U1",
+                    "pos": {
+                        "x": 79.5,
+                        "y": 81.5
+                    },
+                    "uuid": "5e20f3a0-d3b1-436c-9ab6-e17685748c35"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.11,
+                        "y": 82.83
+                    },
+                    "uuid": "25da34bc-3260-4121-97da-261604d9ba18"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of U1",
+                    "pos": {
+                        "x": 82.04,
+                        "y": 81.5
+                    },
+                    "uuid": "0097c198-885b-40d4-b4bd-636e7736a0a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.11,
+                        "y": 82.83
+                    },
+                    "uuid": "25da34bc-3260-4121-97da-261604d9ba18"
+                },
+                {
+                    "description": "PTH pad 3 [Net-(P2-Pin_1)] of U1",
+                    "pos": {
+                        "x": 84.58,
+                        "y": 81.5
+                    },
+                    "uuid": "c207d188-2ba3-4616-952b-b6240a40ee65"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.11,
+                        "y": 82.83
+                    },
+                    "uuid": "25da34bc-3260-4121-97da-261604d9ba18"
+                },
+                {
+                    "description": "PTH pad 4 [GND] of U1",
+                    "pos": {
+                        "x": 87.12,
+                        "y": 81.5
+                    },
+                    "uuid": "77aa3f98-a72f-4658-b6a2-187fd3ebbce0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.11,
+                        "y": 82.83
+                    },
+                    "uuid": "25da34bc-3260-4121-97da-261604d9ba18"
+                },
+                {
+                    "description": "PTH pad 5 [Net-(C14-Pad1)] of U1",
+                    "pos": {
+                        "x": 87.12,
+                        "y": 73.88
+                    },
+                    "uuid": "b4d554a0-a447-4784-b30f-984759bbed4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.11,
+                        "y": 82.83
+                    },
+                    "uuid": "25da34bc-3260-4121-97da-261604d9ba18"
+                },
+                {
+                    "description": "PTH pad 6 [/V2] of U1",
+                    "pos": {
+                        "x": 84.58,
+                        "y": 73.88
+                    },
+                    "uuid": "10a06678-eb5e-4411-a2e3-4c80ec515261"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.11,
+                        "y": 82.83
+                    },
+                    "uuid": "25da34bc-3260-4121-97da-261604d9ba18"
+                },
+                {
+                    "description": "PTH pad 7 [Net-(U1-BYPASS)] of U1",
+                    "pos": {
+                        "x": 82.04,
+                        "y": 73.88
+                    },
+                    "uuid": "7ec8a7cd-1084-4f7f-b9f3-d85e0b1035b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.11,
+                        "y": 82.83
+                    },
+                    "uuid": "25da34bc-3260-4121-97da-261604d9ba18"
+                },
+                {
+                    "description": "PTH pad 8 [Net-(C11-Pad2)] of U1",
+                    "pos": {
+                        "x": 79.5,
+                        "y": 73.88
+                    },
+                    "uuid": "28d0c38f-3753-483b-8a2a-2a57e7e71293"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.17,
+                        "y": 80.34
+                    },
+                    "uuid": "3886b0f5-b8a2-4a61-8fd1-205dc52b8db4"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(R8-Pad1)] of U1",
+                    "pos": {
+                        "x": 79.5,
+                        "y": 81.5
+                    },
+                    "uuid": "5e20f3a0-d3b1-436c-9ab6-e17685748c35"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.17,
+                        "y": 80.34
+                    },
+                    "uuid": "3886b0f5-b8a2-4a61-8fd1-205dc52b8db4"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of U1",
+                    "pos": {
+                        "x": 82.04,
+                        "y": 81.5
+                    },
+                    "uuid": "0097c198-885b-40d4-b4bd-636e7736a0a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.17,
+                        "y": 80.34
+                    },
+                    "uuid": "3886b0f5-b8a2-4a61-8fd1-205dc52b8db4"
+                },
+                {
+                    "description": "PTH pad 3 [Net-(P2-Pin_1)] of U1",
+                    "pos": {
+                        "x": 84.58,
+                        "y": 81.5
+                    },
+                    "uuid": "c207d188-2ba3-4616-952b-b6240a40ee65"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 78.17,
+                        "y": 80.34
+                    },
+                    "uuid": "3886b0f5-b8a2-4a61-8fd1-205dc52b8db4"
+                },
+                {
+                    "description": "PTH pad 4 [GND] of U1",
+                    "pos": {
+                        "x": 87.12,
+                        "y": 81.5
+                    },
+                    "uuid": "77aa3f98-a72f-4658-b6a2-187fd3ebbce0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R9 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 77.04
+                    },
+                    "uuid": "a7f7dfee-2c25-4737-b56b-4284db211092"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C14-Pad1)] of R9",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 76.0
+                    },
+                    "uuid": "0f5402e9-58a4-42b2-a8b8-8d48e2c74c6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R9 on F.Silkscreen",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 85.12
+                    },
+                    "uuid": "44582ab3-cdb1-46e0-b099-11c19fe461ec"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C13-Pad1)] of R9",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 86.16
+                    },
+                    "uuid": "cfd868e7-5c9a-4e18-a475-8dec2ee6551d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R9 on F.Silkscreen",
+                    "pos": {
+                        "x": 93.37,
+                        "y": 77.81
+                    },
+                    "uuid": "445252b0-f660-4457-bb86-4e5f180d8ce6"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C14-Pad1)] of R9",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 76.0
+                    },
+                    "uuid": "0f5402e9-58a4-42b2-a8b8-8d48e2c74c6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R9 on F.Silkscreen",
+                    "pos": {
+                        "x": 93.37,
+                        "y": 77.81
+                    },
+                    "uuid": "445252b0-f660-4457-bb86-4e5f180d8ce6"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C13-Pad1)] of R9",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 86.16
+                    },
+                    "uuid": "cfd868e7-5c9a-4e18-a475-8dec2ee6551d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.33,
+                        "y": 54.598
+                    },
+                    "uuid": "193d3e6f-262e-48c0-874b-c92181f61bd2"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.37,
+                        "y": 54.609
+                    },
+                    "uuid": "38421ea5-15f0-4d3f-b771-cba77150282b"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.41,
+                        "y": 54.62
+                    },
+                    "uuid": "dae7dfc3-4ff0-429d-b178-bc4cd44ab370"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.45,
+                        "y": 54.631
+                    },
+                    "uuid": "806082a6-2809-4220-ba9f-aac4583f41d0"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.49,
+                        "y": 53.214
+                    },
+                    "uuid": "965aafdf-df59-4bfe-a28e-a534ed659515"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.53,
+                        "y": 53.275
+                    },
+                    "uuid": "40afb792-8347-47b9-b69b-eb583bc49f24"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.57,
+                        "y": 53.334
+                    },
+                    "uuid": "879171f2-49f8-4c2a-9563-bd431a36f85d"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.61,
+                        "y": 53.39
+                    },
+                    "uuid": "58a7b3ba-7dcb-4ebc-9651-60162c086ea8"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.65,
+                        "y": 53.443
+                    },
+                    "uuid": "72663329-48ba-4a3b-b41d-2019db65d83b"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.69,
+                        "y": 53.495
+                    },
+                    "uuid": "6e21f12e-c0cf-4bc3-afcb-3e7740544f5a"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.73,
+                        "y": 53.544
+                    },
+                    "uuid": "001f1b8f-f058-4908-be08-4cbeed13a139"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.77,
+                        "y": 53.591
+                    },
+                    "uuid": "0cc04433-5096-4aac-aa50-f117d4269903"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.81,
+                        "y": 53.637
+                    },
+                    "uuid": "d0efc95e-e7d0-4927-badc-b81fd0441b07"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.85,
+                        "y": 53.681
+                    },
+                    "uuid": "0fb04e19-3f59-4e05-b100-1fd7852a12b8"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.89,
+                        "y": 53.723
+                    },
+                    "uuid": "ed4c7881-31c9-48d3-bdff-77193ef9deaa"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.97,
+                        "y": 50.46
+                    },
+                    "uuid": "32e94b55-64a5-4a01-b7ca-9a649c005622"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.01,
+                        "y": 50.46
+                    },
+                    "uuid": "e2f1d566-299b-4181-b8c1-b2023fa2b7d5"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.97,
+                        "y": 53.804
+                    },
+                    "uuid": "46cecac6-fa96-43a0-9d72-cd2c1a447d13"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.01,
+                        "y": 53.842
+                    },
+                    "uuid": "bd8e050d-d1aa-45c8-8c25-60ea65ba0fa0"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.05,
+                        "y": 53.879
+                    },
+                    "uuid": "0ec1a3bb-328c-4544-96e6-3a2d0dfc7078"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.09,
+                        "y": 53.915
+                    },
+                    "uuid": "23e0273b-5cb8-432d-b53a-ea6e55765d3f"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.93,
+                        "y": 53.764
+                    },
+                    "uuid": "82c9ec64-04e1-4249-bbe0-af1ac956fd22"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.13,
+                        "y": 53.95
+                    },
+                    "uuid": "bc0b930c-1e20-4450-b506-157e41fff771"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.17,
+                        "y": 53.983
+                    },
+                    "uuid": "8210a5c1-e60f-4747-bc02-986be1f96bd9"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.05,
+                        "y": 50.46
+                    },
+                    "uuid": "eb2ec895-bd08-419f-bcb7-42c7cbe843ab"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.09,
+                        "y": 50.46
+                    },
+                    "uuid": "a007bc24-fd56-4cb4-9ecf-5338a4617e11"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.13,
+                        "y": 50.46
+                    },
+                    "uuid": "2047cbba-520f-4fd2-b596-bc171bb2add0"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.17,
+                        "y": 50.46
+                    },
+                    "uuid": "e00c3c23-028d-4a49-b0dc-e094e699a3c6"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.21,
+                        "y": 50.46
+                    },
+                    "uuid": "d9920b2a-89d9-461c-9104-0174a2f4b8e8"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.25,
+                        "y": 50.46
+                    },
+                    "uuid": "18ebb5f9-f34a-42a8-93d0-969d9983a3ca"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.29,
+                        "y": 50.46
+                    },
+                    "uuid": "6f37cb38-6c9e-40cf-9eb8-9c2b005b2278"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.33,
+                        "y": 50.46
+                    },
+                    "uuid": "631f0e1e-83d5-4a0b-8b2b-485116d6e32f"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.37,
+                        "y": 50.46
+                    },
+                    "uuid": "01927865-05a1-4330-b8c3-d22f1b26f886"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.41,
+                        "y": 50.46
+                    },
+                    "uuid": "68dc4486-8917-4687-85a3-b720ad00103b"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.45,
+                        "y": 50.46
+                    },
+                    "uuid": "33683b02-d999-4efa-a58e-8898e20bec40"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.49,
+                        "y": 50.46
+                    },
+                    "uuid": "22c3b25e-9df8-41e3-8b4f-0b5574fb1a62"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.53,
+                        "y": 50.46
+                    },
+                    "uuid": "e3be6ab7-d9df-4062-bda1-61378fd2e698"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.57,
+                        "y": 50.46
+                    },
+                    "uuid": "2f1853ad-6a6f-4939-94ea-033dd06de0d3"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.61,
+                        "y": 50.46
+                    },
+                    "uuid": "37cfc37f-042f-45b9-a04e-961676cda61b"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.65,
+                        "y": 50.46
+                    },
+                    "uuid": "40630a6a-e816-4c1b-aaa0-6172a56c6b69"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.13,
+                        "y": 52.439
+                    },
+                    "uuid": "4a9b9478-2567-49c5-ad0d-f83283790fa9"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.17,
+                        "y": 52.558
+                    },
+                    "uuid": "378c050a-9078-453a-9527-1e9ae7a90aa9"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.21,
+                        "y": 52.665
+                    },
+                    "uuid": "93ebca20-81f6-4a47-aba8-1d01917867ae"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.25,
+                        "y": 52.761
+                    },
+                    "uuid": "bc282ca8-fb0e-41b9-817f-6ebff34492c6"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.29,
+                        "y": 52.85
+                    },
+                    "uuid": "fd53655a-bb0d-4ecd-8ee7-0cf987392cdc"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.33,
+                        "y": 52.932
+                    },
+                    "uuid": "68d75a67-3495-4333-bede-d461d2b6f11f"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.37,
+                        "y": 53.009
+                    },
+                    "uuid": "ff1e344a-5466-4a31-ad87-ce93f5c4881c"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.41,
+                        "y": 53.081
+                    },
+                    "uuid": "5db23230-0f8b-4281-b9a3-f544d0e08872"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 81.45,
+                        "y": 53.149
+                    },
+                    "uuid": "eb659044-56bf-46fd-9aea-c806a6df802b"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.21,
+                        "y": 54.016
+                    },
+                    "uuid": "57d4ec37-59d0-47f7-9be8-b0f20c76ee67"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.25,
+                        "y": 54.047
+                    },
+                    "uuid": "4d5c9f5d-8e6a-42ee-b2df-779a2971af82"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.29,
+                        "y": 54.077
+                    },
+                    "uuid": "787cd54d-ac26-417f-bce7-997e3e7001e4"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.33,
+                        "y": 54.107
+                    },
+                    "uuid": "91517639-748c-4c30-9b39-50b9e1ea6c0d"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.37,
+                        "y": 54.136
+                    },
+                    "uuid": "a4e9f1a9-dff0-4bc3-adcc-f5a033fdd201"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.41,
+                        "y": 54.163
+                    },
+                    "uuid": "6e071fa8-8164-4a4d-aada-9490b3462f0a"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.45,
+                        "y": 54.19
+                    },
+                    "uuid": "7fdbf09e-e514-4416-9d96-f39c5b912246"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.49,
+                        "y": 54.216
+                    },
+                    "uuid": "6e6c5e99-d8ff-4aa4-ac97-9aa8587300ec"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.53,
+                        "y": 54.241
+                    },
+                    "uuid": "bebb5647-078c-41a4-9290-58009a5176a4"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.57,
+                        "y": 54.265
+                    },
+                    "uuid": "bd4d7ec0-28cd-4b96-a2b9-f2b9437d3578"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.61,
+                        "y": 54.289
+                    },
+                    "uuid": "86e9a5b8-1979-4a41-a6c6-d13a82a86c1b"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.65,
+                        "y": 54.312
+                    },
+                    "uuid": "26e39a08-82d1-432b-bd04-99a9c21577db"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.69,
+                        "y": 54.334
+                    },
+                    "uuid": "a362e9eb-c69a-437a-b434-a14fe9715329"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.73,
+                        "y": 54.355
+                    },
+                    "uuid": "4e85bf13-613b-4cd9-8255-0ca54cb02096"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.77,
+                        "y": 54.376
+                    },
+                    "uuid": "510dff0e-08ad-4755-9f5a-f4e2ec1608fb"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.81,
+                        "y": 54.396
+                    },
+                    "uuid": "cd30d5c9-cf5e-4b4c-b88e-d380b39877f0"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.85,
+                        "y": 54.415
+                    },
+                    "uuid": "3ce63120-506a-46ab-b059-56e05349f88d"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.89,
+                        "y": 54.434
+                    },
+                    "uuid": "5ec52f63-9312-4ea8-9eee-5ece9b35ce71"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.93,
+                        "y": 54.452
+                    },
+                    "uuid": "fbcd3e16-ccb3-43aa-b332-43fb2f9d4bba"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.97,
+                        "y": 54.469
+                    },
+                    "uuid": "090af215-21eb-4756-b762-a83ce6d89b4d"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.01,
+                        "y": 54.486
+                    },
+                    "uuid": "f3d0fb40-76b3-4b36-8b58-8af0ca62fa76"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.05,
+                        "y": 54.502
+                    },
+                    "uuid": "ec042f2a-fb88-4968-8919-aaf978ef2bb3"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.09,
+                        "y": 54.517
+                    },
+                    "uuid": "b22308be-9a51-4dd8-8015-5bea82fa1f67"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.13,
+                        "y": 54.532
+                    },
+                    "uuid": "ded5cc91-baaa-468e-8186-12ff6cc547d9"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.17,
+                        "y": 54.547
+                    },
+                    "uuid": "4977ffa4-5fec-4b58-8047-0f51645ab20b"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.21,
+                        "y": 54.56
+                    },
+                    "uuid": "4a071ffb-01c2-469c-b2a0-f616003518a4"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.25,
+                        "y": 54.573
+                    },
+                    "uuid": "a19fdb5e-5e8e-4810-bcde-1abb0ae05134"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C3 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.29,
+                        "y": 54.586
+                    },
+                    "uuid": "4bfe5abb-633e-4d63-9632-6cd92fab512e"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C3",
+                    "pos": {
+                        "x": 82.5,
+                        "y": 51.5
+                    },
+                    "uuid": "a8468415-6c1a-4573-a102-c0c652b3217c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 43.54,
+                        "y": 87.5
+                    },
+                    "uuid": "57584bfd-0442-4a5c-bf20-fdc3311d4509"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(J1-PadT)] of R5",
+                    "pos": {
+                        "x": 42.5,
+                        "y": 87.5
+                    },
+                    "uuid": "aebbb492-741f-4b3e-980c-58f4c01b7ee2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.31,
+                        "y": 86.13
+                    },
+                    "uuid": "bbfa86e2-2ab8-4df1-9035-48d1ec29fa75"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(J1-PadT)] of R5",
+                    "pos": {
+                        "x": 42.5,
+                        "y": 87.5
+                    },
+                    "uuid": "aebbb492-741f-4b3e-980c-58f4c01b7ee2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 51.62,
+                        "y": 87.5
+                    },
+                    "uuid": "e2154c21-a9eb-4892-a215-940f128569cd"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(Q1-G)] of R5",
+                    "pos": {
+                        "x": 52.66,
+                        "y": 87.5
+                    },
+                    "uuid": "81720a76-b1c6-41fa-8016-a1536fec2456"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R5 on F.Silkscreen",
+                    "pos": {
+                        "x": 44.31,
+                        "y": 86.13
+                    },
+                    "uuid": "bbfa86e2-2ab8-4df1-9035-48d1ec29fa75"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(Q1-G)] of R5",
+                    "pos": {
+                        "x": 52.66,
+                        "y": 87.5
+                    },
+                    "uuid": "81720a76-b1c6-41fa-8016-a1536fec2456"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R8 on F.Silkscreen",
+                    "pos": {
+                        "x": 63.38,
+                        "y": 83.0
+                    },
+                    "uuid": "f81efacb-b7a8-4755-becc-db456a309d0d"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad1)] of R8",
+                    "pos": {
+                        "x": 62.34,
+                        "y": 83.0
+                    },
+                    "uuid": "ff76eb2a-4754-412c-aa1c-604896f6bad1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R8 on F.Silkscreen",
+                    "pos": {
+                        "x": 70.69,
+                        "y": 84.37
+                    },
+                    "uuid": "3edcd809-eea2-47df-8edd-f76312a4c10a"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad1)] of R8",
+                    "pos": {
+                        "x": 62.34,
+                        "y": 83.0
+                    },
+                    "uuid": "ff76eb2a-4754-412c-aa1c-604896f6bad1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R8 on F.Silkscreen",
+                    "pos": {
+                        "x": 71.46,
+                        "y": 83.0
+                    },
+                    "uuid": "ddb390e5-5e77-4317-a69b-336bacc2ae5b"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(R8-Pad1)] of R8",
+                    "pos": {
+                        "x": 72.5,
+                        "y": 83.0
+                    },
+                    "uuid": "19e0079d-6ae0-40ae-98d6-bb744a348499"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R8 on F.Silkscreen",
+                    "pos": {
+                        "x": 70.69,
+                        "y": 84.37
+                    },
+                    "uuid": "3edcd809-eea2-47df-8edd-f76312a4c10a"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(R8-Pad1)] of R8",
+                    "pos": {
+                        "x": 72.5,
+                        "y": 83.0
+                    },
+                    "uuid": "19e0079d-6ae0-40ae-98d6-bb744a348499"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 57.75,
+                        "y": 73.5
+                    },
+                    "uuid": "73f510a1-fce1-4e9b-93bf-1a6adc030f2e"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C11-Pad1)] of C11",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 73.5
+                    },
+                    "uuid": "4e177f06-6558-46bb-ad6d-abcfcd3006fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Circle of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 57.75,
+                        "y": 73.5
+                    },
+                    "uuid": "73f510a1-fce1-4e9b-93bf-1a6adc030f2e"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.55,
+                        "y": 74.54
+                    },
+                    "uuid": "366c1e66-2ac4-4fa2-8d77-59668fe88e47"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.59,
+                        "y": 74.54
+                    },
+                    "uuid": "7848cdff-523c-45a8-91e6-fba7e7e019f1"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.63,
+                        "y": 74.54
+                    },
+                    "uuid": "57b70b7c-c9f8-4197-b45b-d1ed5a67c4a4"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.67,
+                        "y": 74.54
+                    },
+                    "uuid": "376a56f5-bcec-474a-a89b-ad7a4311e4ee"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.71,
+                        "y": 74.54
+                    },
+                    "uuid": "90454acf-4cda-497f-88e0-244cb7dcd115"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 55.195225,
+                        "y": 71.775
+                    },
+                    "uuid": "dc8002a5-42e4-4283-90d8-552701ccc4b7"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(C11-Pad1)] of C11",
+                    "pos": {
+                        "x": 56.0,
+                        "y": 73.5
+                    },
+                    "uuid": "4e177f06-6558-46bb-ad6d-abcfcd3006fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of Q1",
+                    "pos": {
+                        "x": 45.44,
+                        "y": 68.96
+                    },
+                    "uuid": "197b9716-4ea8-4f25-8f99-b36b9a23e36e"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(Q1-S)] of Q1",
+                    "pos": {
+                        "x": 46.46,
+                        "y": 68.96
+                    },
+                    "uuid": "aefaa98a-30a2-4d7c-bbbe-4bc26fa5c000"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of Q1 on F.Silkscreen",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 68.96
+                    },
+                    "uuid": "a0b6b54a-7748-4c0f-a3f9-c7e66821f15b"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(Q1-S)] of Q1",
+                    "pos": {
+                        "x": 46.46,
+                        "y": 68.96
+                    },
+                    "uuid": "aefaa98a-30a2-4d7c-bbbe-4bc26fa5c000"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of Q1 on F.Silkscreen",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 68.96
+                    },
+                    "uuid": "a0b6b54a-7748-4c0f-a3f9-c7e66821f15b"
+                },
+                {
+                    "description": "PTH pad 3 [Net-(Q1-D)] of Q1",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 66.42
+                    },
+                    "uuid": "9a1dc3e8-cddb-4cc7-877b-1156dc588236"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of Q1 on F.Silkscreen",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 68.96
+                    },
+                    "uuid": "1ae3b5a4-a95d-473c-a859-87a53d8710fc"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(Q1-G)] of Q1",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 71.5
+                    },
+                    "uuid": "0c1e994c-fb7d-4c1f-9986-a020cfc83893"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of Q1 on F.Silkscreen",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 68.96
+                    },
+                    "uuid": "1ae3b5a4-a95d-473c-a859-87a53d8710fc"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(Q1-S)] of Q1",
+                    "pos": {
+                        "x": 46.46,
+                        "y": 68.96
+                    },
+                    "uuid": "aefaa98a-30a2-4d7c-bbbe-4bc26fa5c000"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of Q1 on F.Silkscreen",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 68.96
+                    },
+                    "uuid": "dacef1f5-1f95-4e79-a4b3-2b4472acf9dc"
+                },
+                {
+                    "description": "PTH pad 3 [Net-(Q1-D)] of Q1",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 66.42
+                    },
+                    "uuid": "9a1dc3e8-cddb-4cc7-877b-1156dc588236"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of Q1 on F.Silkscreen",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 68.96
+                    },
+                    "uuid": "a983eba0-b07f-43be-9dbb-576005f1833b"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(Q1-G)] of Q1",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 71.5
+                    },
+                    "uuid": "0c1e994c-fb7d-4c1f-9986-a020cfc83893"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R7 on F.Silkscreen",
+                    "pos": {
+                        "x": 75.88,
+                        "y": 91.5
+                    },
+                    "uuid": "2a1b303d-d464-4ede-83ec-d34dab1a815e"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of R7",
+                    "pos": {
+                        "x": 74.84,
+                        "y": 91.5
+                    },
+                    "uuid": "f07b689d-8faa-4015-a63b-b7d3eee8c5aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R7 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.19,
+                        "y": 92.87
+                    },
+                    "uuid": "d4666ace-4d03-4953-8fd3-5fbcbab988a3"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of R7",
+                    "pos": {
+                        "x": 74.84,
+                        "y": 91.5
+                    },
+                    "uuid": "f07b689d-8faa-4015-a63b-b7d3eee8c5aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of R7 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.96,
+                        "y": 91.5
+                    },
+                    "uuid": "03876678-2d3f-4039-9275-6cd2c7a8e79b"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(P2-Pin_1)] of R7",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 91.5
+                    },
+                    "uuid": "bfe8ca43-915e-41cf-bb03-66497cfdbb43"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R7 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.19,
+                        "y": 92.87
+                    },
+                    "uuid": "d4666ace-4d03-4953-8fd3-5fbcbab988a3"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(P2-Pin_1)] of R7",
+                    "pos": {
+                        "x": 85.0,
+                        "y": 91.5
+                    },
+                    "uuid": "bfe8ca43-915e-41cf-bb03-66497cfdbb43"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C10 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.63,
+                        "y": 88.78
+                    },
+                    "uuid": "428e16ae-c6e3-494f-8ac5-b6a6159e7914"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(Q1-D)] of C10",
+                    "pos": {
+                        "x": 60.5,
+                        "y": 90.0
+                    },
+                    "uuid": "d7c0d3b6-cdd9-4234-9672-6ca5888ac8b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C10 on F.Silkscreen",
+                    "pos": {
+                        "x": 62.37,
+                        "y": 96.22
+                    },
+                    "uuid": "8207e7ba-fadc-4096-9b45-e6498eb6c101"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C10-Pad2)] of C10",
+                    "pos": {
+                        "x": 60.5,
+                        "y": 95.0
+                    },
+                    "uuid": "f0b04762-fba8-4c6c-bc0e-0d561352c337"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of JP1 on F.Silkscreen",
+                    "pos": {
+                        "x": 55.5,
+                        "y": 112.5
+                    },
+                    "uuid": "7fa6d4f2-4927-4fba-ac7b-34ea10dbf92e"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(JP1-A)] of JP1",
+                    "pos": {
+                        "x": 54.5,
+                        "y": 113.0
+                    },
+                    "uuid": "b0163749-3a56-44c6-a660-ccf4e38c5e3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of JP1 on F.Silkscreen",
+                    "pos": {
+                        "x": 55.5,
+                        "y": 112.5
+                    },
+                    "uuid": "7fa6d4f2-4927-4fba-ac7b-34ea10dbf92e"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of JP1",
+                    "pos": {
+                        "x": 59.58,
+                        "y": 113.0
+                    },
+                    "uuid": "aac348b8-61eb-4d06-a8d3-31e0aed59bb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of P3",
+                    "pos": {
+                        "x": 72.78,
+                        "y": 111.0
+                    },
+                    "uuid": "f144d628-bef2-4bce-9162-4a193015842a"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(P3-Pin_1)] of P3",
+                    "pos": {
+                        "x": 70.5,
+                        "y": 111.0
+                    },
+                    "uuid": "732916d8-937c-4636-94b8-1afa24c4eb09"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of P2",
+                    "pos": {
+                        "x": 86.22,
+                        "y": 111.0
+                    },
+                    "uuid": "6ea8db16-5e82-4dd4-8da5-ff8dadad7041"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(P2-Pin_1)] of P2",
+                    "pos": {
+                        "x": 88.5,
+                        "y": 111.0
+                    },
+                    "uuid": "576577d0-4c15-4041-bb9a-c640b1b72790"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CD1 on F.Silkscreen",
+                    "pos": {
+                        "x": 74.78,
+                        "y": 112.87
+                    },
+                    "uuid": "5e98fc2c-a235-45db-92c0-bd60c05b1f93"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(P3-Pin_1)] of CD1",
+                    "pos": {
+                        "x": 76.0,
+                        "y": 111.0
+                    },
+                    "uuid": "72651469-1003-4466-b3d5-a57cbf839672"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of CD1 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.22,
+                        "y": 109.13
+                    },
+                    "uuid": "e4ea447b-5727-4d3c-8cc5-483cfe26c799"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of CD1",
+                    "pos": {
+                        "x": 81.0,
+                        "y": 111.0
+                    },
+                    "uuid": "356c25b9-7f46-483d-b0e9-442cc1de257f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.55,
+                        "y": 71.045
+                    },
+                    "uuid": "6402fd49-4abd-4143-9e5f-bde10faaaef8"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.59,
+                        "y": 71.058
+                    },
+                    "uuid": "a0957338-11de-4cc2-a266-3db4fa1c37b1"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.63,
+                        "y": 71.072
+                    },
+                    "uuid": "757bf513-9fd8-42e6-acaf-10daafe041a9"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.67,
+                        "y": 71.087
+                    },
+                    "uuid": "1b8905cd-fb14-4310-a052-7d9e61b91ef0"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.71,
+                        "y": 71.102
+                    },
+                    "uuid": "c3cbbaf6-0de4-4fd7-8265-da3990785778"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.75,
+                        "y": 71.118
+                    },
+                    "uuid": "8741e0d6-8859-4d3e-a10e-5c2e13ffe780"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.79,
+                        "y": 71.135
+                    },
+                    "uuid": "ee0c6ec1-b6c2-4312-8f6b-f49f3d25037a"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.83,
+                        "y": 71.153
+                    },
+                    "uuid": "77bf51ba-8af2-446e-92d7-4af2b05face7"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.87,
+                        "y": 71.171
+                    },
+                    "uuid": "94a8b13f-6503-4145-937d-d5a33b492e79"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.91,
+                        "y": 71.191
+                    },
+                    "uuid": "bff956ba-ab07-47cb-8595-80207d7ffd63"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.75,
+                        "y": 74.54
+                    },
+                    "uuid": "593190e4-e688-4c71-9b6a-f7857cd42034"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.79,
+                        "y": 74.54
+                    },
+                    "uuid": "4103aff9-a816-4a76-9c40-16fcd0c03a55"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.83,
+                        "y": 74.54
+                    },
+                    "uuid": "af6eabd0-65cc-4af7-a31e-7c028bcfe066"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.87,
+                        "y": 74.54
+                    },
+                    "uuid": "22984afb-ee24-4cdc-9535-75c0634caf4d"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.91,
+                        "y": 74.54
+                    },
+                    "uuid": "b7c9ddb2-5708-4e93-bbac-29b23e7f8bfc"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.95,
+                        "y": 74.54
+                    },
+                    "uuid": "6d2659c8-5772-4256-9239-95772b3574f9"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.99,
+                        "y": 74.54
+                    },
+                    "uuid": "e22b1139-62a2-4a3e-8996-95600c41e44b"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.03,
+                        "y": 74.54
+                    },
+                    "uuid": "c9d02191-b7a6-485e-a6da-41670b96e10c"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.07,
+                        "y": 74.54
+                    },
+                    "uuid": "8c23f7b8-98d5-45f0-9ffd-895317ab9472"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.11,
+                        "y": 74.54
+                    },
+                    "uuid": "05984388-bba1-4cf0-8362-3cca858cf526"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.15,
+                        "y": 74.54
+                    },
+                    "uuid": "a8489f64-3c8c-4531-83e3-4531425c7d5c"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.19,
+                        "y": 74.54
+                    },
+                    "uuid": "a9989af5-e880-42d7-a5e6-0acedb3b5b63"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.23,
+                        "y": 74.54
+                    },
+                    "uuid": "980fb8ee-52df-4cac-94c5-599f58b024b0"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.27,
+                        "y": 74.54
+                    },
+                    "uuid": "a26327a5-3322-475e-861e-f031a1175628"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.31,
+                        "y": 74.54
+                    },
+                    "uuid": "a357a7cb-db26-4d28-9477-aee4af6bd820"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.35,
+                        "y": 74.54
+                    },
+                    "uuid": "6be9503a-ee78-473a-b218-f4ac67ffed4b"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.39,
+                        "y": 74.54
+                    },
+                    "uuid": "ceba147c-5449-47e9-9e04-951a3d1eeb59"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.43,
+                        "y": 74.54
+                    },
+                    "uuid": "4688c213-b07a-4f6f-9d19-c0f0611ff46c"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.47,
+                        "y": 74.54
+                    },
+                    "uuid": "598e4d2b-96fa-4b18-ab3a-9c9b8c1f1d1f"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.51,
+                        "y": 74.54
+                    },
+                    "uuid": "2a2e38d5-3db1-4cff-b255-0338908d1207"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.55,
+                        "y": 74.54
+                    },
+                    "uuid": "d92676ff-06c9-4d2c-a1a2-4bd16199e21c"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.59,
+                        "y": 74.54
+                    },
+                    "uuid": "0de17b5e-1888-4794-a817-d6059070cb64"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.63,
+                        "y": 74.54
+                    },
+                    "uuid": "4dab4c53-6fb6-4eb0-bf20-660caa19a9d5"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.67,
+                        "y": 74.54
+                    },
+                    "uuid": "8a5142a2-e649-4fce-bc29-3682f2e32238"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.71,
+                        "y": 74.54
+                    },
+                    "uuid": "297a10c9-4b2e-4a2a-9fe1-c1344bccc89e"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.75,
+                        "y": 74.54
+                    },
+                    "uuid": "f698c140-5f0a-4652-bfb0-e9544a590688"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.95,
+                        "y": 71.211
+                    },
+                    "uuid": "c21c2ec0-f79d-4f91-aee2-4a22b5be12c1"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 58.99,
+                        "y": 71.232
+                    },
+                    "uuid": "8d235627-4981-41d8-a3fc-b29aea9a7082"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.03,
+                        "y": 71.254
+                    },
+                    "uuid": "c1d03197-b0cc-4e09-a895-620135368118"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.07,
+                        "y": 71.277
+                    },
+                    "uuid": "a32630ef-a512-42c0-ad8b-4aa0bd26567e"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.11,
+                        "y": 71.301
+                    },
+                    "uuid": "85270d23-f91e-47d2-b48e-c0262fedf8f8"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.15,
+                        "y": 71.325
+                    },
+                    "uuid": "ed8ce395-a8d6-4afc-86ee-5abe76cee9d4"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.19,
+                        "y": 71.351
+                    },
+                    "uuid": "f47cb4d3-0c5d-41c3-add9-7ecca955e7c1"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.23,
+                        "y": 71.378
+                    },
+                    "uuid": "29434152-244c-4a01-836a-160c99f83367"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.27,
+                        "y": 71.406
+                    },
+                    "uuid": "6e436025-5ad0-447f-801f-3f62e297b77a"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.31,
+                        "y": 71.435
+                    },
+                    "uuid": "17b57e04-6304-4f09-b220-f26f5a66f3c3"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.35,
+                        "y": 71.465
+                    },
+                    "uuid": "3971b634-3a74-4644-842b-770240dbcf4a"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.39,
+                        "y": 71.497
+                    },
+                    "uuid": "877a22bc-b904-463e-9cd1-cc6741de1a0e"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.43,
+                        "y": 71.53
+                    },
+                    "uuid": "a388c141-6b85-433b-a2f2-7b918d48cdd3"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.47,
+                        "y": 71.564
+                    },
+                    "uuid": "5d25b4c9-42f8-437d-9a40-06056ea58775"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.51,
+                        "y": 71.599
+                    },
+                    "uuid": "c0c3778f-a2a0-4788-94d8-393f4f74ca6c"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of C11 on F.Silkscreen",
+                    "pos": {
+                        "x": 59.55,
+                        "y": 71.636
+                    },
+                    "uuid": "7e1075e4-91ed-4120-82ac-4ef663d9e7db"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(C11-Pad2)] of C11",
+                    "pos": {
+                        "x": 59.5,
+                        "y": 73.5
+                    },
+                    "uuid": "392b7b12-e16d-48f0-8213-d95449cba03b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 10.0
+                    },
+                    "uuid": "38f66018-d813-4387-9c6c-0b11377fa28a"
+                },
+                {
+                    "description": "Reference field of U2",
+                    "pos": {
+                        "x": 185.619,
+                        "y": 9.828
+                    },
+                    "uuid": "47e3ff58-0330-4a84-a711-42de67aa584e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 10.0
+                    },
+                    "uuid": "38f66018-d813-4387-9c6c-0b11377fa28a"
+                },
+                {
+                    "description": "Rectangle of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 101.0
+                    },
+                    "uuid": "5301db8d-849b-45ef-ac3c-f011ba569cd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 10.0
+                    },
+                    "uuid": "38f66018-d813-4387-9c6c-0b11377fa28a"
+                },
+                {
+                    "description": "Rectangle of D2 on F.Silkscreen",
+                    "pos": {
+                        "x": 187.0,
+                        "y": 122.5
+                    },
+                    "uuid": "0835d31f-0b64-4e71-9eaa-a16667c55011"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 10.0
+                    },
+                    "uuid": "38f66018-d813-4387-9c6c-0b11377fa28a"
+                },
+                {
+                    "description": "Rectangle of RV2 on F.Silkscreen",
+                    "pos": {
+                        "x": 120.5,
+                        "y": 116.5
+                    },
+                    "uuid": "f3093abd-92e2-47b4-83b8-529ebf044217"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 10.0
+                    },
+                    "uuid": "38f66018-d813-4387-9c6c-0b11377fa28a"
+                },
+                {
+                    "description": "Rectangle of J2 on F.Silkscreen",
+                    "pos": {
+                        "x": 169.25,
+                        "y": 111.8
+                    },
+                    "uuid": "216cc9ff-d1a5-4318-9bfd-3b6e7ca8d790"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 10.0
+                    },
+                    "uuid": "38f66018-d813-4387-9c6c-0b11377fa28a"
+                },
+                {
+                    "description": "Rectangle of RV4 on F.Silkscreen",
+                    "pos": {
+                        "x": 55.5,
+                        "y": 116.5
+                    },
+                    "uuid": "b4546a12-8996-42a6-b550-48990a1287b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 10.0
+                    },
+                    "uuid": "38f66018-d813-4387-9c6c-0b11377fa28a"
+                },
+                {
+                    "description": "Rectangle of RV1 on F.Silkscreen",
+                    "pos": {
+                        "x": 77.5,
+                        "y": 116.5
+                    },
+                    "uuid": "a55b16d9-02a6-4a16-b1e4-95806455996e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 10.0
+                    },
+                    "uuid": "38f66018-d813-4387-9c6c-0b11377fa28a"
+                },
+                {
+                    "description": "Rectangle of RV3 on F.Silkscreen",
+                    "pos": {
+                        "x": 144.5,
+                        "y": 116.5
+                    },
+                    "uuid": "23a5e2c6-2887-4af1-9407-5af638a1e130"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

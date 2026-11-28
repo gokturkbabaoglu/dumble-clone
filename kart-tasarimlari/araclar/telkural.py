@@ -119,6 +119,7 @@ def check(path):
     for n, comp in enumerate(wires, 1):
         segs = [(xy(top[j].GetStart()), xy(top[j].GetEnd())) for j in comp]
         net = top[comp[0]].GetNetname()
+        jw = max(JW, max(TM(top[j].GetWidth()) for j in comp))   # kalın güç teli kendi genişliğiyle
         L = sum(math.dist(*s) for s in segs)
         why = []
         if len(segs) != 1:
@@ -137,9 +138,9 @@ def check(path):
                 own = any(r2 == ref for (r2, p) in ends)
                 for (r2, p) in ends:
                     if r2 == ref:
-                        rr = max(TM(p.GetSize(pcbnew.F_Cu).x), TM(p.GetSize(pcbnew.F_Cu).y)) / 2 + JW / 2 + TEL_PAY + 0.1
+                        rr = max(TM(p.GetSize(pcbnew.F_Cu).x), TM(p.GetSize(pcbnew.F_Cu).y)) / 2 + jw / 2 + TEL_PAY + 0.1
                         parts = [pp for part in parts for pp in clip_out_circle(part[0], part[1], xy(p.GetPosition()), rr)]
-                lim = 0.05 if own else JW / 2 + TEL_PAY   # kendi pedinden dışarı çıkan tel: kutuya girmesin yeter
+                lim = 0.05 if own else jw / 2 + TEL_PAY   # kendi pedinden dışarı çıkan tel: kutuya girmesin yeter
                 for part in parts:
                     if seg_box_dist(part[0], part[1], box) < lim:
                         hit.add(ref)
