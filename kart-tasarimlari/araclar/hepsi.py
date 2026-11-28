@@ -38,6 +38,7 @@ def drc(d):
 def finish(d, ses):
     sh(PY, os.path.join(A, 'islem.py'), 'al', d, ses)
     t = sh(PY, os.path.join(A, 'islem.py'), 'teller', d)
+    sh(PY, os.path.join(A, 'telkural.py'), 'sil', d)
     tm0 = sh(PY, os.path.join(A, 'islem.py'), 'tamamla', d, 'gndsiz')
     sh(PY, os.path.join(A, 'islem.py'), os.environ.get('GENISLET', 'genislet2'), d)
     sh(PY, os.path.join(A, 'islem.py'), 'kaplama', d)
@@ -50,6 +51,8 @@ def finish(d, ses):
     st = json.loads(sh(PY, os.path.join(A, 'islem.py'), 'istatistik', d).strip().splitlines()[-1])
     r = drc(d)
     r.update(st)
+    tk = subprocess.run([PY, os.path.join(A, 'telkural.py'), d], capture_output=True, text=True)
+    r['tel_ihlal'] = tk.returncode
     r['teller_ozet'] = t.strip().splitlines()[-1]
     r['tamamla'] = tm0.strip().splitlines()[-1][:200] + ' | ' + tm.strip().splitlines()[-1][:200]
     return r
@@ -57,7 +60,7 @@ def finish(d, ses):
 
 def score(r):
     thin = sum(v for k, v in r['genislik_dagilimi_yuzde'].items() if float(k) < 2.0)
-    return (r['baglantisiz'], r['ihlal'] + r['esleme'], r.get('tel_toplam_mm', 0) + 3 * r['gecis_deligi'] + 2 * thin)
+    return (r['baglantisiz'] + r.get('tel_ihlal', 0), r['ihlal'] + r['esleme'], r.get('tel_toplam_mm', 0) + 3 * r['gecis_deligi'] + 2 * thin)
 
 
 def main(d, pl, costs, passes, par=4):

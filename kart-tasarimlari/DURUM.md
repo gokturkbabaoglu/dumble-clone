@@ -91,3 +91,7 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
   - Kaplama en ince şeridi 1,5 mm denendi: 13 ada, 3 bağlantısız → 1,0 mm kaldı (README'de gerekçesiyle yazılı).
 - AÇIK (yapısal): V12 U2.5 → C7.1 → C2.1 → D1 yolu U2 GND adasını TB1.2'den ayırıyor. Tek yüzde çözüm için güç katı topolojisi yeniden düşünülmeli
   (ör. anahtar telinin düzlemsellik kırmasından yararlanıp P5/D1/C7'yi U2'nin sağına, TB1'i U2 GND'sinin altına almak).
+
+## KURAL GÜNCELLEMESİ (28 Kasım, kullanıcı)
+- Kartta 1,5 mm'nin altında bakır YOK: kaplamanın en ince şeridi dahil (1,0 mm lazer + asitte zor).
+- Atlama teli: TEK düz parça, en fazla 25 mm; hiçbir komponente değmez, altından ya da üstünden geçmez.

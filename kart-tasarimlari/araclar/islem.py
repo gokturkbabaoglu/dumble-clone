@@ -708,8 +708,29 @@ def cmd_tamamla(d, skip_gnd=False):
     area_bb = [(bbox_pts(p), p) for p in areas]
     fpad_bb = [(bbox_pts(p), n2, p) for n2, p in fpads]
 
-    def line_ok(a, c, net, maxlen=50, ends=None):
+    import telkural as TK
+    fboxes = [(fp.GetReference(), TK.full_box(fp), [(xy(p.GetPosition()), max(TM(p.GetSize(pcbnew.F_Cu).x), TM(p.GetSize(pcbnew.F_Cu).y)) / 2) for p in fp.Pads()]) for fp in b.GetFootprints()]
+
+    def body_ok(a, c):
+        lb = bbox_pts([a, c], 2.0)
+        for ref, box, pads_ in fboxes:
+            if not bbox_overlap(lb, (box[0], box[1], box[2], box[3])):
+                continue
+            parts = [(a, c)]
+            for (pc, pr) in pads_:
+                if math.dist(pc, a) < 0.05 or math.dist(pc, c) < 0.05:
+                    rr = pr + JUMPER_W / 2 + TK.TEL_PAY + 0.1
+                    parts = [pp for part in parts for pp in TK.clip_out_circle(part[0], part[1], pc, rr)]
+            for part in parts:
+                if TK.seg_box_dist(part[0], part[1], box) < JUMPER_W / 2 + TK.TEL_PAY + 0.02:
+                    return False
+        return True
+
+    def line_ok(a, c, net, maxlen=None, ends=None):
+        maxlen = TK.TEL_MAX if maxlen is None else maxlen
         if math.dist(a, c) > maxlen:
+            return False
+        if not body_ok(a, c):
             return False
         ends = (a, c) if ends is None else ends
         for q in (a, c):
@@ -886,7 +907,7 @@ def cmd_tamamla(d, skip_gnd=False):
             for gi in range(1, len(groups)):
                 g1 = groups[gi]
                 B = cands(g1, net, c0)
-                pairs = near_pairs(A, B, 50.0, 60000)
+                pairs = near_pairs(A, B, TK.TEL_MAX + 0.01, 60000)
                 cache = {}
                 for L, a, bb in pairs[:60000]:
                     if best and L >= best[0]:
@@ -911,6 +932,8 @@ def cmd_tamamla(d, skip_gnd=False):
                         best = (L, a, bb, gi)
                         break
             bend = None
+            if not best and os.environ.get('TEL_KIVRIK', '0') != '1':
+                fails.append(net); break
             if not best:
                 # tek kıvrımlı tel: a -> m -> b, m havada (delik yok)
                 for gi in range(1, len(groups)):
@@ -1174,7 +1197,7 @@ if __name__ == '__main__':
     elif c == 'genislet':
         cmd_genislet(sys.argv[2])
     elif c == 'kaplama':
-        cmd_kaplama(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else float(os.environ.get('KAPLAMA_MIN', '1.0')))
+        cmd_kaplama(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else float(os.environ.get('KAPLAMA_MIN', '1.5')))
     elif c == 'tamamla':
         cmd_tamamla(sys.argv[2], len(sys.argv) > 3 and sys.argv[3] == 'gndsiz')
     elif c == 'istatistik':
