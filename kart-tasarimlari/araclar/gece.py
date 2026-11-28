@@ -32,7 +32,7 @@ def job(n):
     os.makedirs(d, exist_ok=True)
     log = os.path.join(d, 'is.log')
     if os.environ.get('GUC_MODU') == '1':
-        p.update(movable=os.environ['MOVABLE'][:30] + '..', rad=rnd.choice([10, 20, 30]), t0=rnd.choice([2, 4]))
+        p.update(movable=os.environ['MOVABLE'][:30] + '..', rad=rnd.choice([int(x) for x in os.environ.get('RAD_LIST', '10,20,30').split(',')]), t0=rnd.choice([2, 4]))
     env = dict(os.environ, K_SIG=str(p['k_sig']), K_CROSS=str(p['k_cross']), W_GND=str(p['w_gnd']),
                W_INCE=str(p['w_ince']), CU_W=str(p['cu_w']), TOP='1', T0=str(p['t0']), NECK_UM=str(p['neck']))
     t0 = time.time()

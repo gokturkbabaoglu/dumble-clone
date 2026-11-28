@@ -67,3 +67,27 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 - Yerleşim: hareket yarıçapı sıcaklıkla küçülür (büyük yer değiştirme mümkün), sinyal koruma cezası (giriş ağları ↔ güç/hoparlör ağları < 8 mm).
 - `araclar/gece.py`: toplu deneme (yerleşim → yönlendirme → bitirme → puan), özet `deney/gece/ozet.tsv`.
 - 1. tur hatası: T0=60 çok sıcak, tavlama başlangıçtan iyiye inemedi; NECK 2000 yönlendirmeyi zorladı (9–10 eksik). 3. tur: T0 3–8, NECK 1500/1800/2000 karışık.
+
+## 28 Kasım 08:00–09:20
+- v4 (v3 yerleşimi + bakır profesyonelleştirme) ve v5 (v4 + inceleme düzeltmeleri) yayınlandı, DRC 0/0/0, commitli (push yok).
+  - Yeni araçlar: `islem.py itele` (ince parçayı uç kaydırma / 45° kaçış kıvrımı ile 2,0 mm'ye çıkarır, açılar 0/45/90 korunur),
+    `genislet2` (ağ başına tek tip genişlik), `damla.py` (ped–iz damla birleşimi, DRC'ye takılan silinir), `pedbuyut.py`,
+    `v4hazirla.sh` (hepsini sırayla uygular). 2,0 mm altı iz %39,6 → %9,7.
+  - v4 incelemesi yeni bulgu: GND kaplaması kenara 0,1 mm (DRC kaçırdı). v5'te kaplama 1 mm içeride; yayınla.sh ayrı kontrol yapıyor.
+  - v5 incelemesi: DÜZELTME GEREK — kalan konular güç katı yerleşimi (U2.3 GND adası tellerde, hoparlör telde, V12 dolambaçlı) ve kaplamanın en dar yeri 1,0 mm.
+- Tam yeniden yerleşim denemeleri (gece.py, ~90 deneme): hiçbiri tam bağlı çıkmadı (en iyi 1–2 eksik, tel 150–260 mm). v3 yerleşimi hâlâ en iyi taban.
+- Güç katı için elle tohum (`deney/guc_tohum.json`: U2 çıkışı sağa, C25/R27/C24 sağ kenarda, D1–C7–U2.5 kısa V12, TB1/F1/anahtar pedleri ayrı sıra) + yalnız güç bölgesi hareketli tavlama.
+  - g202: güç/hoparlör/V12 TAMAMEN BAKIR, tel 77 mm; 4 eksik (J2 R–T köprüsü kopru.py ile çözüldü; U1-BYPASS, RV2–RV3, bir GND adası kaldı). Aynı yerleşim 4 farklı tohumla yeniden yönlendiriliyor (deney/r202_*).
+
+## 28 Kasım 09:20–11:45 — v6, v7
+- v6 (= g202 güç katı yerleşimi, C23.2 için sola GND saplaması `EXTRA_STUBS`, tohum 3; kopru + iyileştir): DRC 0/0/0, kaplama-kenar 1,05 mm.
+  - V12, hoparlör sinyali ve güç girişi hattında tel yok. U2.3, C7.2, C2.2, C24.2, C23.2 aynı bakır adada.
+  - Bedeli: GND kaplaması 9 ada (v5'te 4), teller 17 / 205,8 mm, 27 geçiş deliği.
+  - İnceleme: DÜZELTME GEREK, kritik elektrik hatası yok. Bulgular:
+    (1) 4 tel ucu 0,8 mm delikli pedde (son_islem zinciri ortakdelik(b)'yi atlamıştı);
+    (2) güç katı GND dönüşü TB1.2 ↔ U2 adası ↔ TB2.2 telden geçiyor (T6, T13);
+    (3) T17 gereksizdi (J2.R zaten bakırla bağlı); RV2–RV3 ağı uzun; R25.2 soğutucu alanı içinde olabilir; README çelişkileri.
+- v7 = v6 + düzeltmeler: `araclar/telped.py` ile 4 ped 1,2 mm; T17 + iki geçiş deliği silindi, J2.R düzgün T birleşimi (2,0 mm, 45°); rapor.py README metinleri düzeltildi. DRC 0/0/0. Teller 16 / 201,8 mm, 25 geçiş deliği.
+  - Kaplama en ince şeridi 1,5 mm denendi: 13 ada, 3 bağlantısız → 1,0 mm kaldı (README'de gerekçesiyle yazılı).
+- AÇIK (yapısal): V12 U2.5 → C7.1 → C2.1 → D1 yolu U2 GND adasını TB1.2'den ayırıyor. Tek yüzde çözüm için güç katı topolojisi yeniden düşünülmeli
+  (ör. anahtar telinin düzlemsellik kırmasından yararlanıp P5/D1/C7'yi U2'nin sağına, TB1'i U2 GND'sinin altına almak).

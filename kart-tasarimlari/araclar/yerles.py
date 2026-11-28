@@ -191,6 +191,27 @@ def main(pcb, pin, pout, iters=4000, seed=1, rad=4.0):
     parts, edge = load(pcb, pin)
     movable = [p for p in parts.values() if not p.fixed]
     u2 = parts.get('U2')
+    # yasallaştır: çakışan hareketli parçayı en yakın boş yere (spiral arama) taşı
+    nleg = 0
+    for p in sorted(movable, key=lambda q: -(q.box[2] - q.box[0]) * (q.box[3] - q.box[1])):
+        if legal(parts, p, edge, p.x, p.y, p.a):
+            continue
+        found = None
+        for r10 in range(1, 400):
+            rr = r10 * 0.5
+            for k in range(max(8, int(rr * 4))):
+                ang = 2 * math.pi * k / max(8, int(rr * 4))
+                nx = round((p.x + rr * math.cos(ang)) * 2) / 2; ny = round((p.y + rr * math.sin(ang)) * 2) / 2
+                for na in ([p.a] if p.rotfix else [p.a, (p.a + 90) % 360]):
+                    if legal(parts, p, edge, nx, ny, na):
+                        found = (nx, ny, na); break
+                if found:
+                    break
+            if found:
+                break
+        if found:
+            p.x, p.y, p.a = found; nleg += 1
+    print('yasallastirilan', nleg)
     cur, c0, t0, l0 = cost(parts)
     print(f'baslangic: maliyet {cur:.1f} kesisme {c0:.1f} pedustu {t0:.1f} uzunluk {l0:.0f}', flush=True)
     best = cur

@@ -19,6 +19,9 @@ ROUTE_CLR = int(os.environ.get('ROUTE_CLR', '800'))
 
 
 GND_STUBS = [('U2', '3', 0, 11.0)]  # (ref, pin, dx, dy mm)
+for _e in os.environ.get('EXTRA_STUBS', '').split(';'):
+    if _e.count(':') == 3:
+        _r, _n, _x, _y = _e.split(':'); GND_STUBS.append((_r, _n, float(_x), float(_y)))
 STUB_W = 2.0
 
 
