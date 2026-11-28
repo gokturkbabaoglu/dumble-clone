@@ -104,3 +104,10 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 - 185x116 (g202u: üst kenar 20 mm yukarı, parçalar seyreltildi, ön panel aynı) + yerel tavlama (k8v/v3) + LED_TERS + RV3:1 saplaması (k11/l13)
   + J2.R–T bakır → v8: DRC 0/0/0, 14 tel / 128 mm (en uzun 15,8), 28 geçiş deliği, kaplama 1,5 mm.
 - AÇIK: kart boyu kullanıcı onayı bekliyor (kutu/montaj delikleri). 185x96 için yerleşim çalışması sürmeli.
+
+## v8 inceleme → v9 (28 Kasım 17:30–18:00)
+- v8 inceleme: DÜZELTME GEREK. Güç katı GND'si iki telden geçiyor: T12 (U2.3/C2.2 adası ↔ TB1.2/C7.2 adası, V12 hattını aşar) ve T14 (TB2.2/D2.K adası ↔ TB1.2 adası, hoparlör + yolunu aşar).
+- Topoloji: U2 üst kenarda, J2 alt kenarda; çıkış zinciri U2.4→C25→J2.T kartı ikiye böler. TB2 bu zincirin sağında kaldıkça hoparlör akımı (GND ya da +) bir telden geçmek zorunda. Bakırla çözüm yerleşim değişikliği ister.
+- v9 = v8 + `guctel.py`: güç adalarını bağlayan GND telleri otomatik bulunur. Delik Ø3,2/1,3 (≥0,5 mm² kablo), tel 1,6 mm, her birine kurala uyan paralel ikinci tel eklenir. README'de "GÜÇ TELİ" olarak işaretlenir. J2 0,3 mm istisnası yalnız R–RN; secim.json'a son_kart eklendi; README ortak delik satırı koşullu.
+- telkural: kalın telde boşluk tel genişliğiyle hesaplanıyor.
+- k13 (çalışıyor): v8 yerleşiminde güç bölgesi yeniden tavlanıyor. GUC_GND (yerles: ağır MST; yonlendir: GND'nin yalnız bu pedleri, sınıf use_layer B.Cu). Başarı ölçütü: guctel güç teli sayısı 0.

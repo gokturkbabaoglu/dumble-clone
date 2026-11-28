@@ -27,6 +27,9 @@ NOISY = {'/V12', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pa
          'Net-(TB2-Pin_1)', 'Net-(J2-PadS)'}
 K_SIG = float(os.environ.get('K_SIG', '3'))
 SIG_D = float(os.environ.get('SIG_D', '8'))
+# Güç GND'si: bu pedler arası MST ayrı bir "ağ" gibi ağır ağırlıkla sayılır (kesişme = güç teli demek)
+GUC_GND = set(x for x in os.environ.get('GUC_GND', '').split(',') if x)
+W_GUC = float(os.environ.get('W_GUC', '4'))
 for _n in SENS:
     NET_W.setdefault(_n, 2.0)
 
@@ -59,8 +62,11 @@ def load(pcb, pl):
         p.fp = str(f.GetFPID().GetLibItemName())
         # yerel (0°) ped konumları
         p.pads = []
+        p.gpads = []
         for pd in f.Pads():
             q = pd.GetPosition()
+            if f'{p.ref}.{pd.GetNumber()}' in GUC_GND:
+                p.gpads.append(rot((TM(q.x) - p.x, TM(q.y) - p.y), -a0))
             d = (TM(q.x) - p.x, TM(q.y) - p.y)
             p.pads.append((rot(d, -a0), pd.GetNetname(), max(TM(pd.GetSize(pcbnew.B_Cu).x), TM(pd.GetSize(pcbnew.B_Cu).y)) / 2))
         # yerel courtyard kutusu
@@ -133,6 +139,15 @@ def cost(parts):
             L = math.hypot(a[0] - c[0], a[1] - c[1])
             total += L * w
             E.append(((a[0], a[1]), (c[0], c[1]), n, w, min(a[0], c[0]), min(a[1], c[1]), max(a[0], c[0]), max(a[1], c[1])))
+    if GUC_GND:
+        gp = []
+        for p in parts.values():
+            for l in p.gpads:
+                q = rot(l, p.a); gp.append((p.x + q[0], p.y + q[1]))
+        for i, j in mst(gp):
+            a, c = gp[i], gp[j]
+            total += math.hypot(a[0] - c[0], a[1] - c[1]) * W_GUC
+            E.append((a, c, 'GND', W_GUC, min(a[0], c[0]), min(a[1], c[1]), max(a[0], c[0]), max(a[1], c[1])))
     cross = 0.0
     for i in range(len(E)):
         ei = E[i]

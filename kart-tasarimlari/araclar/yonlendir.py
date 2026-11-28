@@ -104,7 +104,25 @@ def export(d):
     t = t.replace('    (keepout', ko + '    (keepout', 1)
     # net sınıfı açıklığı KiCad'de 0,3 (istisna kuralı çalışsın diye); asıl kural 0,8 mm DRU'da
     t = re.sub(r'\(clearance 300\)', '(clearance %d)' % ROUTE_CLR, t)
-    if os.environ.get('NO_GND', '1') == '1':
+    guc = [x for x in os.environ.get('GUC_GND', '').split(',') if x]
+    if guc:
+        # Güç GND'si: yalnız bu pedler GND ağında kalır, YALNIZ alt yüzde (tel yok) yönlendirilir; kalan GND kaplamaya
+        pins = ' '.join(x.replace('.', '-') for x in guc)
+        t, n = re.subn(r'\(net GND\n\s*\(pins[^)]*\)', '(net GND\n      (pins ' + pins + ')', t)
+        t = re.sub(r'(\(class [^\n]*?) GND( |\n)', r'\1\2', t)
+        t = t.replace('    (class kicad_default', '''    (class GucGnd GND
+      (circuit
+        (use_via "Via[0-1]_2600:900_um")
+        (use_layer B.Cu)
+      )
+      (rule
+        (width 2000)
+        (clearance %d)
+      )
+    )
+    (class kicad_default''' % ROUTE_CLR, 1)
+        print('guc GND alt yuz:', pins, n)
+    elif os.environ.get('NO_GND', '1') == '1':
         # GND yönlendirilmez: alt yüz kaplaması bağlar, kalan adalara tel
         t = re.sub(r'\n\s*\(net GND\n\s*\(pins[^)]*\)\n\s*\)', '', t)
         t = re.sub(r'(\(class [^\n]*?) GND( |\n)', r'\1\2', t)
