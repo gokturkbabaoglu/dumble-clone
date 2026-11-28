@@ -72,7 +72,7 @@ def main(d):
     run('kicad-cli', 'pcb', 'export', 'pdf', '-l', 'F.Fab,F.Silkscreen,F.Cu,Edge.Cuts,User.Comments',
         '--drill-shape-opt', '2', '--mode-single', '--sp',
         '-o', os.path.join(o, '04-ustten-yerlesim.pdf'), pcb)
-    run('kicad-cli', 'pcb', 'export', 'pdf', '-l', 'F.Cu,Edge.Cuts,F.Courtyard,User.Comments',
+    run('kicad-cli', 'pcb', 'export', 'pdf', '-l', 'F.Cu,Edge.Cuts,F.Courtyard,User.Comments,User.Eco1',
         '--drill-shape-opt', '2', '--mode-single',
         '-o', os.path.join(o, '06-teller-ustten.pdf'), pcb)
     run('kicad-cli', 'pcb', 'export', 'drill', '--format', 'excellon', '--excellon-units', 'mm',

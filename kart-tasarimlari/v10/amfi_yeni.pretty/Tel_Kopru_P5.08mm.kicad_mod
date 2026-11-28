@@ -1,0 +1,106 @@
+(footprint "Tel_Kopru_P5.08mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Tel köprü / jumper, 5,08 mm, delik 0,9 mm | v6: Ped Ø3,6 mm.")
+	(tags "amfi_yeni")
+	(property "Reference" "REF**"
+		(at 2.54 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "93fd90e5-25e5-4760-97f6-13fc3800c20f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Tel_Kopru_P5.08mm"
+		(at 2.54 2.6 0)
+		(layer "F.Fab")
+		(uuid "fd4afa40-cd85-4a40-b807-aaa2275579b5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "04cebec9-22b7-4f3c-932b-ee59e729afcc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Tel köprü / jumper, 5,08 mm, delik 0,9 mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fae6bb92-2f69-4827-8a1d-822645e44922")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start 1 -0.5)
+		(end 4.08 0.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "a7a622c5-f4f9-4600-a2b4-d3b1206613b2")
+	)
+	(fp_rect
+		(start -1.85 -1.85)
+		(end 6.93 1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "38101249-65ac-4bda-ab15-fdc8a22f873e")
+	)
+	(fp_rect
+		(start 1 -0.5)
+		(end 4.08 0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "fa220970-902f-4f7a-a6bb-b009c3c76ddd")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 3.6 3.6)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5e1deff6-91d2-4751-a24f-a825aaa03115")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 3.6 3.6)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "19bf7ed8-cf60-411c-8db3-79d030095af9")
+	)
+	(embedded_fonts no)
+)

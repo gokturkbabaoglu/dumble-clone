@@ -79,16 +79,17 @@ DRU = """(version 1)
 (rule "Atlama teli ust yuz"
   (layer "F.Cu")
   (constraint track_width (min 0.5mm)))
+(rule "On panel jak cevresi kenar"
+  (condition "A.intersectsCourtyard('J1') || A.intersectsCourtyard('J2')")
+  (constraint edge_clearance (min 0.5mm)))
 (rule "On panel jaklari kenar"
   (condition "A.Parent == 'J1' || A.Parent == 'J2' || B.Parent == 'J1' || B.Parent == 'J2'")
   (constraint edge_clearance (min 0.1mm)))
 (rule "J2 RN bosta pin"
-  (condition "A.Parent == 'J2' && B.Parent == 'J2' && ((A.Pad_Number == 'R' && B.Pad_Number == 'RN') || (A.Pad_Number == 'RN' && B.Pad_Number == 'R'))")
+  (condition "(A.Parent == 'J2' && A.Pad_Number == 'RN') || (B.Parent == 'J2' && B.Pad_Number == 'RN')")
   (constraint clearance (min 0.3mm)))
 (rule "Halka"
   (constraint annular_width (min 0.35mm)))
-(rule "Termal kol"
-  (constraint min_resolved_spokes (min 1)))
 """
 
 

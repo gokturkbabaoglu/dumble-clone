@@ -39,6 +39,11 @@ def island_of(b, x, y):
 
 def on_copper(b, x, y, r):
     ps = gnd_zone(b).GetFilledPolysList(pcbnew.B_Cu)
+    for z in b.Zones():   # delik yasak alanları (parça gövdeleri: govde_*)
+        if z.GetIsRuleArea() and z.GetDoNotAllowVias():
+            o = z.Outline()
+            if any(o.Contains(V(x + (r + 0.3) * math.cos(k * math.pi / 4), y + (r + 0.3) * math.sin(k * math.pi / 4))) for k in range(8)) or o.Contains(V(x, y)):
+                return False
     return all(ps.Contains(V(x + r * math.cos(k * math.pi / 6), y + r * math.sin(k * math.pi / 6))) for k in range(12)) and ps.Contains(V(x, y))
 
 
@@ -74,10 +79,23 @@ def power_wires(b):
             p = pads[k]
             gi.add(island_of(b, TM(p.GetPosition().x), TM(p.GetPosition().y)))
     gi.discard(None)
+    # alt yüz GND izleriyle birbirine bağlı adalar tek düğüm (birleşim-bul)
+    par = {}
+    def f(x):
+        while par.get(x, x) != x:
+            x = par[x]
+        return x
+    for t in b.GetTracks():
+        if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.B_Cu and t.GetNetname() == 'GND':
+            u, w = island_of(b, *TK.xy(t.GetStart())), island_of(b, *TK.xy(t.GetEnd()))
+            if u is not None and w is not None and f(u) != f(w):
+                par[f(u)] = f(w)
+    gi = {f(g) for g in gi}
     E = []
     for t in wires(b):
         a, c = TK.xy(t.GetStart()), TK.xy(t.GetEnd())
-        E.append((island_of(b, *a), island_of(b, *c), t))
+        u, w = island_of(b, *a), island_of(b, *c)
+        E.append((f(u) if u is not None else None, f(w) if w is not None else None, t))
     adj = {}
     for i, (u, w, t) in enumerate(E):
         adj.setdefault(u, []).append((w, i)); adj.setdefault(w, []).append((u, i))
@@ -99,6 +117,38 @@ def power_wires(b):
     return [E[i][2] for i in sorted(use)], gi
 
 
+def try_wire(P, a2, c2, base):
+    """kalın tel + iki delik ekle; tel kuralı ve DRC tutarsa True (kart kayıtlı), değilse geri al"""
+    bak = open(P).read()
+    b2 = pcbnew.LoadBoard(P)
+    net = b2.FindNet('GND')
+    for q in (a2, c2):
+        v = pcbnew.PCB_VIA(b2); v.SetPosition(V(*q)); v.SetWidth(FM(VIA_D)); v.SetDrill(FM(VIA_H)); v.SetNet(net)
+        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); b2.Add(v)
+    t = pcbnew.PCB_TRACK(b2); t.SetStart(V(*a2)); t.SetEnd(V(*c2)); t.SetWidth(FM(W_TOP)); t.SetLayer(pcbnew.F_Cu); t.SetNet(net)
+    b2.Add(t)
+    fill(b2); b2.Save(P)
+    rows, bad = TK.check(P)
+    r = drc(P)
+    if not bad and r[0] <= base[0] and r[1] <= base[1]:
+        return True
+    open(P, 'w').write(bak)
+    return False
+
+
+def remove_wire(P, a, c):
+    b = pcbnew.LoadBoard(P)
+    ka, kc = TK.key(a), TK.key(c)
+    for t in wires(b):
+        if {TK.key(TK.xy(t.GetStart())), TK.key(TK.xy(t.GetEnd()))} == {ka, kc}:
+            b.Remove(t)
+    for q in (a, c):
+        v = via_at(b, *q)
+        if v:
+            b.Remove(v)
+    fill(b); b.Save(P)
+
+
 def main(d):
     P = os.path.join(d, 'amfi_yeni.kicad_pcb')
     b = pcbnew.LoadBoard(P)
@@ -108,83 +158,48 @@ def main(d):
     print('baslangic DRC', base)
     jobs = [(TK.xy(t.GetStart()), TK.xy(t.GetEnd())) for t in pw]
     b.Save(P)
-    done = []
+    tot = 0
     for (a, c) in jobs:
-        # 1) delik ve tel kalınlığı
-        b = pcbnew.LoadBoard(P)
-        bak = open(P).read()
-        for q in (a, c):
-            v = via_at(b, *q)
-            if v:
-                v.SetWidth(FM(VIA_D)); v.SetDrill(FM(VIA_H))
-        for t in wires(b):
-            if {TK.key(TK.xy(t.GetStart())), TK.key(TK.xy(t.GetEnd()))} == {TK.key(a), TK.key(c)}:
-                t.SetWidth(FM(W_TOP))
-        fill(b); b.Save(P)
-        r = drc(P)
-        if r[0] > base[0] or r[1] > base[1]:
-            open(P, 'w').write(bak); print('kalinlastirma geri alindi', a, c, r)
-        else:
-            print('guc teli', a, c, 'Ø3,2/1,3', r)
-        # 2) paralel ikinci tel
         b = pcbnew.LoadBoard(P); fill(b)
         ia, ic = island_of(b, *a), island_of(b, *c)
-        L = math.dist(a, c); ux, uy = (c[0] - a[0]) / L, (c[1] - a[1]) / L; nx, ny = -uy, ux
-        cands = []
-        for dd in (4.0, -4.0, 4.5, -4.5, 5.0, -5.0, 6.0, -6.0, 7.0, -7.0, 8.0, -8.0, 9.0, -9.0, 10.0, -10.0):
-            for s0 in (0.0, 1.0, -1.0, 2.0, -2.0):
-                for s1 in (0.0, 1.0, -1.0, 2.0, -2.0):
-                    a2 = (a[0] + nx * dd + ux * s0, a[1] + ny * dd + uy * s0)
-                    c2 = (c[0] + nx * dd + ux * s1, c[1] + ny * dd + uy * s1)
-                    if math.dist(a2, c2) <= TK.TEL_MAX and math.dist(a2, c2) >= 2 * VIA_D:
-                        cands.append((abs(dd) + 0.3 * (abs(s0) + abs(s1)), a2, c2))
-        # paralel aday yoksa: iki adada 1 mm ızgara noktaları, her yönde düz tel
-        bb = gnd_zone(b).GetFilledPolysList(pcbnew.B_Cu)
         def grid(isl, ctr):
             pts = []
             for gx in range(-20, 21):
                 for gy in range(-20, 21):
-                    q = (ctr[0] + gx, ctr[1] + gy)
+                    q = (ctr[0] + gx * 1.0, ctr[1] + gy * 1.0)
                     if on_copper(b, *q, VIA_D / 2 + 0.05) and island_of(b, *q) == isl:
                         pts.append(q)
             return pts
         ga, gc = grid(ia, a), grid(ic, c)
+        cands = []
         for a2 in ga:
             for c2 in gc:
                 Lq = math.dist(a2, c2)
-                sep = min(TK.seg_seg(a2, c2, a, c), 99)
-                if 2 * VIA_D <= Lq <= TK.TEL_MAX and sep >= 3.0:
-                    cands.append((20 + Lq + 0.2 * abs(sep - 5), a2, c2))
+                if 2 * VIA_D <= Lq <= TK.TEL_MAX and min(math.dist(a2, a), math.dist(a2, c), math.dist(c2, a), math.dist(c2, c)) >= VIA_D + 1.0:
+                    cands.append((Lq, a2, c2))
         cands.sort()
-        ok = False
+        print('baglanti', a, c, 'aday', len(cands))
+        got = []
         tried = 0
-        for _, a2, c2 in cands:
-            if not (on_copper(b, *a2, VIA_D / 2 + 0.05) and on_copper(b, *c2, VIA_D / 2 + 0.05)):
+        for Lq, a2, c2 in cands:
+            if any(min(math.dist(a2, g[0]), math.dist(a2, g[1]), math.dist(c2, g[0]), math.dist(c2, g[1])) < VIA_D + 1.0 for g in got):
                 continue
-            if island_of(b, *a2) != ia or island_of(b, *c2) != ic:
+            if any(TK.seg_seg(a2, c2, g[0], g[1]) < 2.0 for g in got):
                 continue
             tried += 1
-            if tried > 60:
+            if tried > 80:
                 break
-            bak = open(P).read()
-            b2 = pcbnew.LoadBoard(P)
-            net = b2.FindNet('GND')
-            for q in (a2, c2):
-                v = pcbnew.PCB_VIA(b2); v.SetPosition(V(*q)); v.SetWidth(FM(VIA_D)); v.SetDrill(FM(VIA_H)); v.SetNet(net)
-                v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); b2.Add(v)
-            t = pcbnew.PCB_TRACK(b2); t.SetStart(V(*a2)); t.SetEnd(V(*c2)); t.SetWidth(FM(W_TOP)); t.SetLayer(pcbnew.F_Cu); t.SetNet(net)
-            b2.Add(t)
-            fill(b2); b2.Save(P)
-            rows, bad = TK.check(P)
+            if try_wire(P, a2, c2, base):
+                got.append((a2, c2)); print('  kalin tel', [round(x, 2) for x in a2], [round(x, 2) for x in c2], f'{Lq:.1f} mm')
+                if len(got) == 2:
+                    break
+        if len(got) == 2:
+            remove_wire(P, a, c); print('  eski ince tel kaldirildi')
             r = drc(P)
-            if not bad and r[0] <= base[0] and r[1] <= base[1]:
-                print('paralel tel eklendi', [round(x, 2) for x in a2], [round(x, 2) for x in c2], f'{math.dist(a2, c2):.1f} mm', r)
-                ok = True; done.append((a2, c2)); b = pcbnew.LoadBoard(P); fill(b)
-                break
-            open(P, 'w').write(bak)
-        if not ok:
-            print('paralel tel bulunamadi', a, c)
-    print('guctel bitti, paralel', len(done), '/', len(jobs))
+            if r[0] > base[0] or r[1] > base[1]:
+                print('  UYARI: eski tel kaldirilinca DRC', r)
+        tot += len(got)
+    print('guctel bitti, kalin tel', tot, '/', 2 * len(jobs))
 
 
 if __name__ == '__main__':

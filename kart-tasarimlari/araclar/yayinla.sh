@@ -20,6 +20,7 @@ PY
 python3 "$A/islem.py" istatistik "$D" >/dev/null 2>&1
 kicad-cli pcb drc --schematic-parity --format json --severity-error --severity-warning -o "$D/drc.json" "$D/amfi_yeni.kicad_pcb" >/dev/null 2>&1
 python3 "$A/etiket.py" "$D" 2>&1 | grep -v -i swig
+python3 "$A/telno.py" "$D" 2>&1 | grep -v -i "swig\|warn\|debug"
 python3 "$A/cikti.py" "$D" 2>&1 | grep -v -i "warn\|swig" | tail -2
 kicad-cli pcb drc --schematic-parity --format json --severity-error --severity-warning -o "$D/drc.json" "$D/amfi_yeni.kicad_pcb" >/dev/null 2>&1
 # secim.json: ham yönlendirme sonuçlarının yanına son kartın gerçek durumu

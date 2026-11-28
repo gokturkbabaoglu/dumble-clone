@@ -36,7 +36,7 @@ def main(d, note):
         par[f(ka)] = f(kb)
     ncomp = len({f(k) for k in list(par)})
     toplam = sum(l for (n, a, b2, l) in st['teller'])
-    L.append(f'| Atlama teli | {ncomp} tel ({len(st["teller"])} düz parça, toplam {toplam:.0f} mm), {st["gecis_deligi"]} tel deliği (Ø2,6 mm ped / 0,9 mm delik) |')
+    L.append(f'| Atlama teli | {ncomp} tel ({len(st["teller"])} düz parça, toplam {toplam:.0f} mm), {st["gecis_deligi"]} tel deliği (Ø2,6 mm ped / 0,9 mm delik; GÜÇ tellerinde Ø3,2 / 1,3 mm) |')
     L.append(f'| DRC | {len(other)} ihlal, {len(drc["unconnected_items"])} bağlantısız, şema eşliği {len(drc["schematic_parity"])} |')
     L.append(f'| Serigrafi uyarısı | {len(silk)} (baskıda serigrafi yok; yalnız yerleşim PDF\'ini etkiler) |')
     if sec:
@@ -85,7 +85,7 @@ def main(d, note):
     L.append('- **Küçük elektrolitikler (Ø5 / Ø6,3):** bacak aralığı 3,5 mm (bacaklar hafifçe açılır). Ayak izi adları şemayla eşleşsin diye eski adlarıyla duruyor.')
     L.append('- DIP-8, 3296W trimer ve LED: 2,54 mm aralıkta ped 1,74 mm (aradaki boşluk tam 0,8 mm).\n')
     L.append('## Atlama telleri (fiziksel tel bazında, üstten bakış, mm)\n')
-    L.append('Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil teli). Montajdan sonra her GND telinin iki ucunu multimetreyle kontrol edin. Uçlar geçiş deliği ya da (ortak delikli) ped; aradaki noktalar büküm noktasıdır (delik yok).\n')
+    L.append('Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil teli). Montajdan sonra her GND telinin iki ucunu multimetreyle kontrol edin. Uçların ikisi de geçiş deliği; teller düz (büküm yok). Tel numaraları `06-teller-ustten.pdf` içinde tellerin yanında yazar.\n')
     L.append('| # | Ağ | Uç 1 | Büküm noktaları | Uç 2 | Uzunluk | Not |\n|---|---|---|---|---|---|---|')
     segs = st['teller']
     adj = {}
@@ -128,12 +128,12 @@ def main(d, note):
         length = sum(segs[k2][3] for k2 in comp)
         wires.append((n, order, length))
     gnd_note = 'ZORUNLU: GND adalarını birleştirir' 
-    for i2, (n, order, length) in enumerate(sorted(wires, key=lambda w: -w[2]), 1):
+    for i2, (n, order, length) in enumerate(sorted(wires, key=lambda w: (-round(w[2], 1), min((round(q[1], 2), round(q[2], 2)) for q in w[1]) if w[1] else (0, 0))), 1):
         f2 = lambda q: f'{q[1]:.1f}, {q[2]:.1f}'
         e1 = f2(order[0]) if order else '-'; e2 = f2(order[-1]) if order else '-'
         bk = '; '.join(f2(q) for q in order[1:-1]) or '—'
         guc = order and (round(order[0][1], 1), round(order[0][2], 1)) in thick
-        note = ('**GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımı; yanındaki paralel tel ile çift' if guc
+        note = ('**GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımı; aynı iki adayı ikinci bir tel de bağlar (yedek)' if guc
                 else (gnd_note if n == "GND" else ""))
         L.append(f'| T{i2} | {n} | {e1} | {bk} | {e2} | {length:.1f} | {note} |')
     L.append('')

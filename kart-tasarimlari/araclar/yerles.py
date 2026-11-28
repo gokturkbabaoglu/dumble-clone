@@ -122,7 +122,11 @@ def mst(pts):
     return edges
 
 
+GSTAT = {'kesisme': 0, 'govde': 0}
+
+
 def cost(parts):
+    GSTAT['kesisme'] = 0; GSTAT['govde'] = 0
     pads = []
     for p in parts.values():
         pads += pads_world(p)
@@ -148,6 +152,24 @@ def cost(parts):
             a, c = gp[i], gp[j]
             total += math.hypot(a[0] - c[0], a[1] - c[1]) * W_GUC
             E.append((a, c, 'GND', W_GUC, min(a[0], c[0]), min(a[1], c[1]), max(a[0], c[0]), max(a[1], c[1])))
+        # gövde engelleri: aynı parçanın yakın pedleri arası (arasından 2 mm iz geçmez) — yalnız güç GND kenarlarıyla kesişir
+        G = [e for e in E if e[3] == W_GUC and e[2] == 'GND']
+        for p in parts.values():
+            if len(p.pads) < 2 or p.ref.startswith('MH'):
+                continue
+            pw = pads_world(p)
+            for i in range(len(pw)):
+                for j in range(i + 1, len(pw)):
+                    a, c = pw[i], pw[j]
+                    if a[2] == 'GND' or c[2] == 'GND':
+                        continue
+                    if math.hypot(a[0] - c[0], a[1] - c[1]) - a[3] - c[3] < 3.6:
+                        for g in G:
+                            if g[6] < min(a[0], c[0]) or max(a[0], c[0]) < g[4] or g[7] < min(a[1], c[1]) or max(a[1], c[1]) < g[5]:
+                                continue
+                            if seg_intersect(g[0], g[1], (a[0], a[1]), (c[0], c[1])):
+                                total += W_GUC * K_CROSS * 0.5 / 0.04   # kesişme cezasıyla aynı mertebe
+                                GSTAT['govde'] += 1
     cross = 0.0
     for i in range(len(E)):
         ei = E[i]
@@ -157,6 +179,8 @@ def cost(parts):
                 continue
             if seg_intersect(ei[0], ei[1], ek[0], ek[1]):
                 cross += ei[3] * ek[3]
+                if GUC_GND and (ei[3] == W_GUC or ek[3] == W_GUC):
+                    GSTAT['kesisme'] += 1
     thru = 0.0
     for e in E:
         for pd in pads:
@@ -292,6 +316,8 @@ def main(pcb, pin, pout, iters=4000, seed=1, rad=4.0):
         parts[r].x, parts[r].y, parts[r].a = x, y, a
     fc, c, t, l = cost(parts)
     print(f'son: maliyet {fc:.1f} kesisme {c:.1f} pedustu {t:.1f} uzunluk {l:.0f}')
+    if GUC_GND:
+        print(f"guc GND: kesisme {GSTAT['kesisme']} govde {GSTAT['govde']}")
     out = json.load(open(pin))
     for r, p in parts.items():
         out[r] = [round(p.x, 3), round(p.y, 3), round(p.a, 1)]
