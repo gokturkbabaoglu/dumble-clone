@@ -125,3 +125,18 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 - v12: DRC 0/0/0 (gerçek 0,8 mm kuralıyla), 16 tel, 0 tel ihlali. İnceleme kararı GEÇTİ. Küçük bulgulardaki etiketler düzeltildi (her etiket kendi teline en yakın; doğrulandı).
 - k15 (185×96, 16 tohum): en iyisi 4 açık bağlantı; 185×96'da hâlâ tam bağlı kart yok.
 - Açık: 185×116'nın kutuya sığması ve MH1–3 delik konumları kullanıcı onayı bekliyor.
+
+## 185×96 denemeleri — k16 + acik.py (2026-11-28)
+- k16 (24 tohum): en iyi r4 bag 2, r7 bag 3. J2.R (C25-Pad2) hemen her denemede kopuk kalıyordu.
+- `araclar/acik.py` yazıldı: bağlantısız uçları kapatır.
+  - Önce kısa düz alt yüz izi dener (J2.R → J2.T jak gövdesinin altından iz olarak bağlanabiliyor; delik gövde yasak alanına giremediği için tel olamıyordu).
+  - Sonra boşta kalan tel deliğini taşır, gerekirse pede alt yüz saplaması ekler.
+  - Ped deliğine oturmuş tel deliğini (holes_co_located) pedin yanına taşır, olmazsa teli silip yeniden arar.
+  - Son olarak tek düz tel arar (≤25 mm, iki delik, telkural + DRC'de yeni ihlal yok).
+- r4: J2.R ve V12–C1 kapandı; R19–R20 teli R20 gövdesinin üstünden geçmeden kurulamıyor (bag 1, ihlal 0).
+- r7: J2.R kapandı; RV2.2–RV3.3 (pot sırası, 23 mm, arada pot gövdeleri) ve GND adası açık.
+- k17: acik.py k15/k16'nın bag≤5 denemelerine toplu uygulanıyor.
+- k17 bellek darlığında Claude Code tarafından durduruldu (13 denemeden 9'u bitti). Bitenlerin hiçbiri tam bağlı değil.
+  - En iyi: k16_r4, 0 ihlal / 1 bağlantısız. Sonra k16_r7, 0 ihlal / 2 bağlantısız.
+  - Kalan denemeler: k16_r16, k15_q3, q6, q12.
+  - Uyanık tutma (systemd-inhibit) de aynı anda durduruldu.
