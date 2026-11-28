@@ -140,3 +140,9 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
   - En iyi: k16_r4, 0 ihlal / 1 bağlantısız. Sonra k16_r7, 0 ihlal / 2 bağlantısız.
   - Kalan denemeler: k16_r16, k15_q3, q6, q12.
   - Uyanık tutma (systemd-inhibit) de aynı anda durduruldu.
+
+## GitHub arşivi (2026-11-28)
+- `deney/` (~1,7 GB) git dışında kalıyor. Saklanmaya değer kısmı `deney-arsivi/` klasörüne kopyalandı ve pushlandı:
+  - 185×96 en iyi iki deneme: k16_r4 (0 ihlal / 1 bağlantısız) ve k16_r7 (0 / 2). Yalnız KiCad dosyaları, DRC, yerleşim, route; log ve ara kartlar yok.
+  - Bütün turların `ozet.tsv` dosyaları (`ozetler/<tur>.tsv`) ve `guc_tohum.json`.
+- Kök `README.md` güncellendi: v12 durumu, v1–v12 sürüm tablosu, klasörler, sıradaki adımlar.

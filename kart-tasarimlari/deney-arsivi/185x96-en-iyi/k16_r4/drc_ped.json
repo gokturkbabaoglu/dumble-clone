@@ -1,0 +1,86 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T21:54:03",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint doesn't match copy in library",
+            "key": "lib_footprint_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "amfi_yeni.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [/V12] on F.Cu, length 6.7952 mm",
+                    "pos": {
+                        "x": 155.5,
+                        "y": 51.6
+                    },
+                    "uuid": "f4eb2c1e-0e41-4373-a02f-367496a07778"
+                },
+                {
+                    "description": "PTH pad 1 [/V12] of C1",
+                    "pos": {
+                        "x": 145.0,
+                        "y": 57.0
+                    },
+                    "uuid": "59b22f76-d939-4535-8b2e-1e0cb091b14f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad R [Net-(C25-Pad2)] of J2",
+                    "pos": {
+                        "x": 172.4,
+                        "y": 117.4
+                    },
+                    "uuid": "c46dfcd8-7035-4c76-beb7-f6093033f8d4"
+                },
+                {
+                    "description": "Track [Net-(C25-Pad2)] on B.Cu, length 13.7050 mm",
+                    "pos": {
+                        "x": 165.54746599999999,
+                        "y": 110.316671
+                    },
+                    "uuid": "2b9fd676-a5c9-4ddf-afea-9cf0065197aa"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

@@ -1,0 +1,133 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T21:54:03",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint doesn't match copy in library",
+            "key": "lib_footprint_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "amfi_yeni.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone 'GND_kaplama' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 31.0,
+                        "y": 31.0
+                    },
+                    "uuid": "a3fadc90-f14a-4df9-8480-61dc4a5b036c"
+                },
+                {
+                    "description": "Zone 'GND_kaplama' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 31.0,
+                        "y": 31.0
+                    },
+                    "uuid": "a3fadc90-f14a-4df9-8480-61dc4a5b036c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad R [Net-(C25-Pad2)] of J2",
+                    "pos": {
+                        "x": 172.4,
+                        "y": 117.4
+                    },
+                    "uuid": "07c49a70-fdb0-45fa-9998-a3f2fc0fbc43"
+                },
+                {
+                    "description": "Track [Net-(C25-Pad2)] on B.Cu, length 13.5363 mm",
+                    "pos": {
+                        "x": 165.567304,
+                        "y": 111.27958
+                    },
+                    "uuid": "f6be29dd-be36-46c3-aebf-82d48c6ddb25"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [Net-(RV2-Pad2)] of RV2",
+                    "pos": {
+                        "x": 129.0,
+                        "y": 121.0
+                    },
+                    "uuid": "f389314a-4134-48cc-87b7-e633b59ad487"
+                },
+                {
+                    "description": "PTH pad 3 [Net-(RV2-Pad2)] of RV3",
+                    "pos": {
+                        "x": 158.0,
+                        "y": 121.0
+                    },
+                    "uuid": "5d5296a4-08d3-4c63-ac7f-2a03425e80a7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Clearance violation (rule 'Genel bosluk' clearance 0.8000 mm; actual 0.7756 mm)",
+            "items": [
+                {
+                    "description": "Track [Net-(C14-Pad1)] on B.Cu, length 9.2391 mm",
+                    "pos": {
+                        "x": 95.637257,
+                        "y": 87.145871
+                    },
+                    "uuid": "1c575e1b-0bf9-4c63-a5db-da52a92fa219"
+                },
+                {
+                    "description": "PTH pad 4 [GND] of U1",
+                    "pos": {
+                        "x": 88.12,
+                        "y": 84.5
+                    },
+                    "uuid": "ef30866b-5565-4ba2-b50d-6fc1f08c540b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        }
+    ]
+}

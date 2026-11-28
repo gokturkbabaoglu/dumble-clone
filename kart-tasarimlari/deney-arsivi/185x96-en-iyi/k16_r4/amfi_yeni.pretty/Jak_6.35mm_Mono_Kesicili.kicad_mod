@@ -1,0 +1,114 @@
+(footprint "Jak_6.35mm_Mono_Kesicili"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "6,35 mm mono PCB jak, kesicili; S=şase, T=uç, TN=uç kesicisi; yassı bacak için 2,3 mm delik")
+	(tags "amfi_yeni")
+	(property "Reference" "REF**"
+		(at 0 -26.5 0)
+		(layer "F.SilkS")
+		(uuid "11a74ffb-7aea-4ad4-a957-d0ea46fe2c1f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Jak_6.35mm_Mono_Kesicili"
+		(at 0 1.5 0)
+		(layer "F.Fab")
+		(uuid "e53e4168-16ff-4720-be39-32d66781be56")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f59d70f6-69c5-4a8b-933c-0147f9eac4bb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "6,35 mm mono PCB jak, kesicili; S=şase, T=uç, TN=uç kesicisi; yassı bacak için 2,3 mm delik"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "318e8b4b-de04-4d13-a020-8e440de2e5b3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -7 -25)
+		(end 7 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "b51f2c32-b8c5-44a6-ab74-bba1f89af45b")
+	)
+	(fp_rect
+		(start -7.25 -25.25)
+		(end 7.25 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "09ca0c10-553d-4ccf-ae0d-5efac24e3eb2")
+	)
+	(fp_rect
+		(start -7 -25)
+		(end 7 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "83deff7e-602c-4c12-a824-425a8e6c4104")
+	)
+	(pad "S" thru_hole circle
+		(at 1.25 -7.5)
+		(size 4 4)
+		(drill 2.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6bd611cd-30e9-478b-b4ac-23b0c084d11a")
+	)
+	(pad "T" thru_hole circle
+		(at -1.25 -22.5)
+		(size 4 4)
+		(drill 2.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a151ec9a-3faf-4f03-89ad-75e72518221d")
+	)
+	(pad "TN" thru_hole circle
+		(at -1.25 -15)
+		(size 4 4)
+		(drill 2.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "666f3631-4407-49af-9d01-11a79e4015b0")
+	)
+	(embedded_fonts no)
+)

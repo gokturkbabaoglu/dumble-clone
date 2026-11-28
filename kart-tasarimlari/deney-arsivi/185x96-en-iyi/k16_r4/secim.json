@@ -1,0 +1,63 @@
+{
+ "secilen_cost": "30",
+ "sonuclar": {
+  "30": {
+   "ihlal": 3,
+   "turler": {
+    "holes_co_located": 2,
+    "via_dangling": 1
+   },
+   "serigrafi_uyari": 238,
+   "baglantisiz": 2,
+   "esleme": 0,
+   "kart_mm": [
+    185.0,
+    96.0
+   ],
+   "alt_iz_toplam_mm": 1623.2,
+   "en_ince_iz_mm": 1.5,
+   "genislik_dagilimi_yuzde": {
+    "1.5": 3.3,
+    "1.8": 0.6,
+    "2.0": 79.1,
+    "2.5": 13.2,
+    "3.0": 3.8
+   },
+   "ust_tel_parcasi": 16,
+   "tel_toplam_mm": 148.9,
+   "gecis_deligi": 31,
+   "tel_ihlal": 0,
+   "teller_ozet": "teller: 5 tel, 1 duz, 4 kivrik (0 govde ustu silindi), 0 bos gecis silindi",
+   "tamamla": "tamamla: 8 tel eklendi [('/V12', 6.8, 'duz'), ('Net-(C20-Pad2)', 7.1, 'duz'), ('Net-(C25-Pad2)', 14.9, 'bakir'), ('Net-(C25-Pad2)', 55.5, 'bakir'), ('Net-(J2-PadS)', 8.7, 'bakir'), ('Net-(J2-PadS)', 1 | tamamla: 11 tel eklendi [('GND', 7.1, 'duz'), ('GND', 7.2, 'duz'), ('GND', 7.6, 'duz'), ('GND', 15.5, 'duz'), ('GND', 22.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 8.3, 'duz'), ('GND', 6.5, 'duz'), ('GND"
+  },
+  "40": {
+   "ihlal": 3,
+   "turler": {
+    "holes_co_located": 2,
+    "via_dangling": 1
+   },
+   "serigrafi_uyari": 238,
+   "baglantisiz": 2,
+   "esleme": 0,
+   "kart_mm": [
+    185.0,
+    96.0
+   ],
+   "alt_iz_toplam_mm": 1625.7,
+   "en_ince_iz_mm": 1.5,
+   "genislik_dagilimi_yuzde": {
+    "1.5": 4.2,
+    "1.8": 0.8,
+    "2.0": 72.5,
+    "2.5": 19.9,
+    "3.0": 2.7
+   },
+   "ust_tel_parcasi": 16,
+   "tel_toplam_mm": 152.5,
+   "gecis_deligi": 31,
+   "tel_ihlal": 0,
+   "teller_ozet": "teller: 5 tel, 1 duz, 4 kivrik (0 govde ustu silindi), 0 bos gecis silindi",
+   "tamamla": "tamamla: 8 tel eklendi [('/V12', 6.8, 'duz'), ('Net-(C20-Pad2)', 7.1, 'duz'), ('Net-(C25-Pad2)', 14.9, 'bakir'), ('Net-(C25-Pad2)', 55.5, 'bakir'), ('Net-(J2-PadS)', 8.7, 'bakir'), ('Net-(J2-PadS)', 1 | tamamla: 11 tel eklendi [('GND', 7.1, 'duz'), ('GND', 7.2, 'duz'), ('GND', 7.2, 'duz'), ('GND', 17.2, 'duz'), ('GND', 22.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 10.5, 'duz'), ('GND', 6.7, 'duz'), ('GN"
+  }
+ }
+}

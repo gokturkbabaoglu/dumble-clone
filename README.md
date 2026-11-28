@@ -4,18 +4,50 @@
 
 > Bu repo yalnızca bu 12 V JFET/op-amp amfisi içindir. Lambalı 5F1 amfi projesi ayrıdır.
 
-## Durum (20 Kasım 2026)
+## Durum (28 Kasım 2026)
 
-- **Güncel kart: kart v5** — [`guncel/kicad/`](guncel/kicad/) (KiCad 10, proje `amfi_yeni.kicad_pro`). KiCad'de sıfırdan yeni tasarım: tellerle çizilmiş şema (ERC 0 hata / 0 uyarı), büyük padli ayak izi kütüphanesi (lazerle boya yakma + asit için), 185 × 96 mm tek yüz (yalnız alt bakır), ince yollar (0,4 mm, aralık 0,4 mm).
-- **Açık işler:** 2 bağlantı henüz çizilmedi (U2.4–TOUT, R22–R31). Yollar KiCad'de elle kalınlaştırılıp düzenlenecek.
+- **Basılmaya en hazır kart: [`kart-tasarimlari/v12/`](kart-tasarimlari/v12/)**, boyutu 185 × 116 mm, bağımsız incelemeden **GEÇTİ**.
+  - Tek yüz (yalnız alt bakır), lazerle boya yakma + asit için.
+  - DRC: 0 ihlal, 0 bağlantısız uç. Denetim gerçek 0,8 mm boşluk ve 1 mm kenar payıyla yapıldı.
+  - En ince bakır 1,5 mm. İzlerin çoğu 2,0 mm, besleme izleri 2,5–3,0 mm.
+  - 16 düz atlama teli: her biri en fazla 25 mm ve hiçbir parçanın altından ya da üstünden geçmiyor. 4 tanesi güç katının GND'sini taşıyan kalın "GÜÇ TELİ".
+  - Baskı dosyaları ve tel numaralı montaj PDF'i `v12/ev-baskisi/` içinde. Tel tablosu ve montaj notları `v12/README.md` içinde.
+- **Sıradaki iş:** [`kart-tasarimlari/YAPILACAKLAR.md`](kart-tasarimlari/YAPILACAKLAR.md). Kullanıcı "başla" deyince yapılacak.
+  - **1. adım, v12 final:** küçültme (mümkünse 185 × 96'nın altına), sabit iz genişliği (sinyal 2,0 / güç 2,5 mm), izden geniş pedler, yalnız yatay ya da dikey teller, GND bakırında yazı için yer tutucu.
+  - **2. adım:** hazır amfi kartlarındaki gibi sinyal akışlı, daha derli toplu ve parazite karşı önlemli yeni yerleşim.
+- **Açık konu:** v12, eski 185 × 96 karttan 20 mm uzun ve üstteki MH1–MH3 montaj deliklerinin yeri değişti. Kutuya sığıp sığmadığı henüz bilinmiyor.
+- **185 × 96 denemeleri:** henüz tam bağlı bir kart çıkmadı. En iyisi k16_r4: 0 ihlal, 1 bağlantısız uç. Dosyaları [`kart-tasarimlari/deney-arsivi/`](kart-tasarimlari/deney-arsivi/) içinde.
 - Parçalar alındı. Kart henüz basılmadı, devre henüz denenmedi.
-- Devre (netlist) Rev 5 + RV4 DRIVE; simülasyonları [`guncel/sim/`](guncel/sim/README.md).
+- Devre (netlist) Rev 5 + RV4 DRIVE; simülasyonları [`guncel/sim/`](guncel/sim/README.md). Şema ve parça listesi kart sürümlerinin hiçbirinde değişmedi.
+- Ayrıntılı çalışma günlüğü (kurallar, araçlar, her sürümün sorunları ve çözümleri): [`kart-tasarimlari/DURUM.md`](kart-tasarimlari/DURUM.md).
+
+## Kart sürümleri (`kart-tasarimlari/`)
+
+Her sürüm klasöründe KiCad projesi (`amfi_yeni.kicad_pro`), baskı dosyaları (`ev-baskisi/`), `README.md`, `istatistik.json` ve bağımsız inceleme raporu (`inceleme/RAPOR.md`) var.
+
+| Sürüm | Boyut (mm) | Tel parçası | Tel toplamı (mm) | Geçiş deliği | İnceleme | Ne değişti |
+|---|---|---|---|---|---|---|
+| v1 | 185 × 96 | 30 | — | 18 | KRİTİK | İlk otomatik kart; Q1 bacak sırası hatası |
+| v2 | 185 × 96 | 19 | — | 21 | DÜZELTME GEREK | Q1 G/S/D etiketleri, ortak delikler 1,2 mm |
+| v3 | 185 × 96 | 19 | — | 21 | yapılmadı (kota) | v2 bakırı + düzgün README |
+| v4 | 185 × 96 | 19 | 195,9 | 21 | DÜZELTME GEREK | Boğumlanma giderildi, ağ başına tek genişlik, damla birleşimleri |
+| v5 | 185 × 96 | 19 | 195,9 | 21 | DÜZELTME GEREK | GND kaplaması kenardan 1 mm içeride |
+| v6 | 185 × 96 | 26 | 205,8 | 27 | DÜZELTME GEREK | Güç katı yeniden yerleşti; V12 ve hoparlör hattında tel yok |
+| v7 | 185 × 96 | 25 | 201,8 | 25 | DÜZELTME GEREK | Tel pedleri 1,2 mm, gereksiz tel silindi |
+| v8 | 185 × 116 | 14 | 128,1 | 28 | DÜZELTME GEREK | Yeni kurallar: bakır ≥1,5 mm, tel tek düz parça ≤25 mm |
+| v9 | 185 × 116 | 16 | 144,8 | 32 | DÜZELTME GEREK | Kalın GÜÇ TELLERİ (Ø3,2 / 1,3 mm delik) |
+| v10 | 185 × 116 | 16 | 159,1 | 32 | DÜZELTME GEREK | `.kicad_dru` hatası bulundu; DRC artık gerçekten 0,8 mm denetliyor |
+| v11 | 185 × 116 | 17 | 168,1 | 34 | DÜZELTME GEREK | TB2.2 güç teli, tel etiketleri |
+| **v12** | **185 × 116** | **16** | **161,8** | **32** | **GEÇTİ** | Tel–tel kesişme denetimi, güç telleri yeniden yerleşti |
 
 ## Klasörler
 
 | Klasör | İçerik |
 |---|---|
-| [`guncel/kicad/`](guncel/kicad/) | **Güncel KiCad projesi (kart v5):** şema, kart, ayak izi kütüphanesi `amfi_yeni.pretty`, üretim/denetim betikleri |
+| [`kart-tasarimlari/`](kart-tasarimlari/) | **Güncel kart çalışması:** v1–v12 sürümleri, `DURUM.md` (çalışma günlüğü), `YAPILACAKLAR.md` (kullanıcı kararları) |
+| [`kart-tasarimlari/araclar/`](kart-tasarimlari/araclar/) | Otomasyon araçları: kart kurulumu, Freerouting ile yönlendirme, tel bulucu ve tel denetimi (`telkural.py`), güç telleri (`guctel.py`), açık uç kapatma (`acik.py`), yayınlama ve inceleme betikleri |
+| [`kart-tasarimlari/deney-arsivi/`](kart-tasarimlari/deney-arsivi/) | 185 × 96 için en iyi iki deneme (k16_r4, k16_r7) ve bütün deneme turlarının özet tabloları. Ham deneme klasörü (`deney/`, ~1,7 GB) yalnız yerelde duruyor |
+| [`guncel/kicad/`](guncel/kicad/) | Kart v5'e kadarki elle düzenlenen KiCad projesi: şema, ayak izi kütüphanesi `amfi_yeni.pretty`, üretim/denetim betikleri. Kart sürümleri şemayı buradan alır |
 | [`guncel/sim/`](guncel/sim/README.md) | Micro-Cap 12 simülasyonları: DC, AC, transient, THD, gürültü, empedans/kararlılık, C9/RV4, diğer amfilerle karşılaştırma |
 | [`guncel/parca-gorselleri/`](guncel/parca-gorselleri/) | Jak, anahtar ve soğutucu ürün görselleri/ölçü çizimleri |
 | [`eski/`](eski/README.md) | Önceki kartlar (v1, v2, v3 taslağı, v4 KiCad/Freerouting) ve araçları — kullanılmıyor, arşiv |
