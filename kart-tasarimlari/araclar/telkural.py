@@ -11,6 +11,7 @@ import sys, math, json, os, pcbnew
 
 TEL_MAX = float(os.environ.get('TEL_MAX', '25.0'))
 JW = 1.0                      # tel + yalıtım
+JW_GUC = 2.4                  # ≥0,5 mm² yalıtımlı kablo (dış çap ~2,1–2,4 mm)
 TEL_PAY = float(os.environ.get('TEL_PAY', '0.5'))   # tel kenarı ile parça kutusu arası
 TM = pcbnew.ToMM
 
@@ -119,7 +120,8 @@ def check(path):
     for n, comp in enumerate(wires, 1):
         segs = [(xy(top[j].GetStart()), xy(top[j].GetEnd())) for j in comp]
         net = top[comp[0]].GetNetname()
-        jw = max(JW, max(TM(top[j].GetWidth()) for j in comp))   # kalın güç teli kendi genişliğiyle
+        wmax = max(TM(top[j].GetWidth()) for j in comp)
+        jw = JW_GUC if wmax >= 1.5 else max(JW, wmax)   # kalın güç teli: yalıtımlı 0,5 mm² kablo dış çapı
         L = sum(math.dist(*s) for s in segs)
         why = []
         if len(segs) != 1:

@@ -117,6 +117,29 @@ def power_wires(b):
     return [E[i][2] for i in sorted(use)], gi
 
 
+YEDEK = []
+
+
+def ek(d, p1, p2, r1=6.0, r2=12.0):
+    """p1 çevresindeki (r1) adadan p2'nin adasına (p2 çevresi r2) kalın tel ekler — dar boğazlı cepler için"""
+    P = os.path.join(d, 'amfi_yeni.kicad_pcb')
+    b = pcbnew.LoadBoard(P); fill(b)
+    base = drc(P)
+    i1, i2 = island_of(b, *p1), island_of(b, *p2)
+    def grid(isl, ctr, R):
+        n = int(R)
+        return [q for q in ((ctr[0] + gx, ctr[1] + gy) for gx in range(-n, n + 1) for gy in range(-n, n + 1))
+                if math.dist(q, ctr) <= R and on_copper(b, *q, VIA_D / 2 + 0.05) and island_of(b, *q) == isl]
+    ga, gc = grid(i1, p1, r1), grid(i2, p2, r2)
+    cands = sorted((math.dist(x, y), x, y) for x in ga for y in gc if 2 * VIA_D <= math.dist(x, y) <= TK.TEL_MAX)
+    print('ek: aday', len(cands), 'ada', i1, i2)
+    for n, (Lq, x, y) in enumerate(cands[:150]):
+        if try_wire(P, x, y, base):
+            print('ek: kalin tel', [round(v, 2) for v in x], [round(v, 2) for v in y], f'{Lq:.1f} mm')
+            return True
+    print('ek: bulunamadi'); return False
+
+
 def try_wire(P, a2, c2, base):
     """kalın tel + iki delik ekle; tel kuralı ve DRC tutarsa True (kart kayıtlı), değilse geri al"""
     bak = open(P).read()
@@ -142,10 +165,16 @@ def remove_wire(P, a, c):
     for t in wires(b):
         if {TK.key(TK.xy(t.GetStart())), TK.key(TK.xy(t.GetEnd()))} == {ka, kc}:
             b.Remove(t)
+    fill(b)
     for q in (a, c):
         v = via_at(b, *q)
         if v:
             b.Remove(v)
+        for t in list(b.GetTracks()):   # o deliğe giden alt yüz GND saplaması (kaplama içinde kaldıysa)
+            if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.B_Cu and t.GetNetname() == 'GND' and \
+               any(math.dist(e, q) < 0.05 for e in (TK.xy(t.GetStart()), TK.xy(t.GetEnd()))) and \
+               all(island_of(b, *e) is not None for e in (TK.xy(t.GetStart()), TK.xy(t.GetEnd()))):
+                b.Remove(t)
     fill(b); b.Save(P)
 
 
@@ -193,6 +222,8 @@ def main(d):
                 got.append((a2, c2)); print('  kalin tel', [round(x, 2) for x in a2], [round(x, 2) for x in c2], f'{Lq:.1f} mm')
                 if len(got) == 2:
                     break
+        if len(got) == 1:
+            YEDEK.append(a + c)
         if len(got) == 2:
             remove_wire(P, a, c); print('  eski ince tel kaldirildi')
             r = drc(P)
@@ -200,7 +231,12 @@ def main(d):
                 print('  UYARI: eski tel kaldirilinca DRC', r)
         tot += len(got)
     print('guctel bitti, kalin tel', tot, '/', 2 * len(jobs))
+    json.dump({'yedek_ince': YEDEK}, open(os.path.join(d, 'guctel.json'), 'w'))
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if sys.argv[1] == 'ek':
+        f = [float(x) for x in sys.argv[3:7]]
+        ek(sys.argv[2], (f[0], f[1]), (f[2], f[3]), *(float(x) for x in sys.argv[7:9]))
+    else:
+        main(sys.argv[1])

@@ -2,6 +2,8 @@
 Numara README tablosuyla aynı sıradır: uzunluk azalan, eşitlikte küçük uç koordinatı (rapor.py ile aynı anahtar).
 Eco1.User yalnız 06-teller-ustten.pdf'e basılır (lazer çıktısına girmez)."""
 import sys, os, math, pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import telkural as TK
 TM, FM = pcbnew.ToMM, pcbnew.FromMM
 d = sys.argv[1]; P = os.path.join(d, 'amfi_yeni.kicad_pcb')
 b = pcbnew.LoadBoard(P)
@@ -14,11 +16,25 @@ for t in b.GetTracks():
         a = (round(TM(t.GetStart().x), 2), round(TM(t.GetStart().y), 2)); c = (round(TM(t.GetEnd().x), 2), round(TM(t.GetEnd().y), 2))
         ws.append((-round(math.dist(a, c), 1), min(a, c), a, c, TM(t.GetWidth()) >= 1.5))
 ws.sort(key=lambda w: (w[0], w[1]))
+FB = [TK.full_box(fp) for fp in b.GetFootprints()]
+SEGS = [(w[2], w[3]) for w in ws]
 for i, (nl, mn, a, c, guc) in enumerate(ws, 1):
     L = -nl; ux, uy = (c[0] - a[0]) / max(L, 1e-6), (c[1] - a[1]) / max(L, 1e-6)
-    mx, my = (a[0] + c[0]) / 2 - uy * 2.0, (a[1] + c[1]) / 2 + ux * 2.0
+    txt = f'T{i}' + (' GÜÇ' if guc else '')
+    hw, hh = 0.55 * 1.6 * len(txt) / 2 + 0.3, 1.1
+    best = None
+    for off in (2.2, -2.2, 3.2, -3.2, 4.5, -4.5, 6.0, -6.0):
+        for al in (0.0, -0.25, 0.25, -0.4, 0.4):
+            px = a[0] + (c[0] - a[0]) * (0.5 + al) - uy * off; py = a[1] + (c[1] - a[1]) * (0.5 + al) + ux * off
+            box = (px - hw, py - hh, px + hw, py + hh)
+            hit = sum(1 for fb in FB if not (box[2] < fb[0] or fb[2] < box[0] or box[3] < fb[1] or fb[3] < box[1]))
+            hit += sum(1 for (p0, p1) in SEGS if TK.seg_box_dist(p0, p1, box) < 0.3)
+            sc = hit * 10 + abs(off) * 0.1 + abs(al)
+            if best is None or sc < best[0]:
+                best = (sc, px, py)
+    mx, my = best[1], best[2]
     tx = pcbnew.PCB_TEXT(b); tx.SetLayer(pcbnew.Eco1_User)
-    tx.SetText(f'T{i}' + (' GÜÇ' if guc else '')); tx.SetPosition(pcbnew.VECTOR2I(FM(mx), FM(my)))
+    tx.SetText(txt); tx.SetPosition(pcbnew.VECTOR2I(FM(mx), FM(my)))
     tx.SetTextSize(pcbnew.VECTOR2I(FM(1.6), FM(1.6))); tx.SetTextThickness(FM(0.25))
     b.Add(tx)
 b.Save(P)

@@ -6,7 +6,7 @@ A=$(dirname "$(readlink -f "$0")"); K=$(dirname "$A")
 SRC=$1; V=$2; NOTE=$3; PREV=$4
 D=$K/$V
 rm -rf "$D"; mkdir -p "$D"
-for f in amfi_yeni.kicad_pcb amfi_yeni.kicad_pro amfi_yeni.kicad_sch amfi_yeni.kicad_dru fp-lib-table sym-lib-table netlist.net secim.json; do
+for f in amfi_yeni.kicad_pcb amfi_yeni.kicad_pro amfi_yeni.kicad_sch amfi_yeni.kicad_dru fp-lib-table sym-lib-table netlist.net secim.json guctel.json; do
   [ -e "$SRC/$f" ] && cp "$SRC/$f" "$D/"
 done
 cp -r "$SRC/amfi_yeni.pretty" "$D/"

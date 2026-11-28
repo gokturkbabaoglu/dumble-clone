@@ -127,14 +127,21 @@ def main(d, note):
                 order.append(nxt); cur = nxt
         length = sum(segs[k2][3] for k2 in comp)
         wires.append((n, order, length))
-    gnd_note = 'ZORUNLU: GND adalarını birleştirir' 
+    gnd_note = 'ZORUNLU: GND adalarını birleştirir'
+    try:
+        YEDEK = json.load(open(os.path.join(d, 'guctel.json'))).get('yedek_ince', [])
+    except Exception:
+        YEDEK = []
     for i2, (n, order, length) in enumerate(sorted(wires, key=lambda w: (-round(w[2], 1), min((round(q[1], 2), round(q[2], 2)) for q in w[1]) if w[1] else (0, 0))), 1):
         f2 = lambda q: f'{q[1]:.1f}, {q[2]:.1f}'
         e1 = f2(order[0]) if order else '-'; e2 = f2(order[-1]) if order else '-'
         bk = '; '.join(f2(q) for q in order[1:-1]) or '—'
         guc = order and (round(order[0][1], 1), round(order[0][2], 1)) in thick
-        note = ('**GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımı; aynı iki adayı ikinci bir tel de bağlar (yedek)' if guc
-                else (gnd_note if n == "GND" else ""))
+        yed = order and any({(round(order[0][1], 1), round(order[0][2], 1)), (round(order[-1][1], 1), round(order[-1][2], 1))} ==
+                            {(round(y[0], 1), round(y[1], 1)), (round(y[2], 1), round(y[3], 1))} for y in YEDEK)
+        note = ('**GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır' if guc
+                else ('YEDEK — bir GÜÇ TELİ ile aynı iki GND adasını bağlar (ince zil teli yeterli; sökmeyin)' if yed
+                      else (gnd_note if n == "GND" else "")))
         L.append(f'| T{i2} | {n} | {e1} | {bk} | {e2} | {length:.1f} | {note} |')
     L.append('')
     L.append('## Dosyalar\n')
