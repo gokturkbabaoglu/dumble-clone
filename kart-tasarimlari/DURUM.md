@@ -111,3 +111,10 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 - v9 = v8 + `guctel.py`: güç adalarını bağlayan GND telleri otomatik bulunur. Delik Ø3,2/1,3 (≥0,5 mm² kablo), tel 1,6 mm, her birine kurala uyan paralel ikinci tel eklenir. README'de "GÜÇ TELİ" olarak işaretlenir. J2 0,3 mm istisnası yalnız R–RN; secim.json'a son_kart eklendi; README ortak delik satırı koşullu.
 - telkural: kalın telde boşluk tel genişliğiyle hesaplanıyor.
 - k13 (çalışıyor): v8 yerleşiminde güç bölgesi yeniden tavlanıyor. GUC_GND (yerles: ağır MST; yonlendir: GND'nin yalnız bu pedleri, sınıf use_layer B.Cu). Başarı ölçütü: guctel güç teli sayısı 0.
+
+## v9 inceleme → v10 (28 Kasım 18:00–18:40)
+- v9 incelemesi: Ø3,2 güç deliklerinden üçü başka ağa 0,52–0,59 mm; "DRC 0 diyor ama ölçüm çelişiyor".
+- KÖK NEDEN: `.kicad_dru`'daki `(constraint min_resolved_spokes (min 1))` geçersiz. KiCad dosyanın TAMAMINI sessizce yok sayıyordu (v1'den beri), DRC ağ sınıfının 0,3 mm boşluğunu kullanıyordu. Araçlar 0,8 mm'yi kendileri uyguladığı için v8'de yalnız 0,797 mm sınır kayıtları, J2.RN ve J2.S kenar kayıtları çıktı.
+- Düzeltme: kural silindi. Jak çevresi kenar istisnası `A.intersectsCourtyard('J1'/'J2')` ile 0,5 mm; J2 RN istisnası "RN pedine değen her şey". DRU değişince test et: bilerek ihlal üret, DRC görüyor mu bak.
+- `incelt.py`: 0,8'i birkaç mikron kaçıran izleri inceltir (≥1,5 kalır). `guctel.py`: iki ada arasında kartın her yerinde iki kalın tel arar (delik yasak alanları hariç); ikisi bulunursa eski ince tel silinir. `telno.py`: tel numaraları Eco1 katmanında, yalnız 06 PDF'inde.
+- k13/k14 (güç GND'sini alt yüzde yönlendirme): başarısız. Freerouting B.Cu kısıtlı GND alt kümesini tamamlayamıyor, tam bağlı kart çıkmadı.
