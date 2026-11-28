@@ -1,0 +1,106 @@
+(footprint "Sigorta_Yuvasi_23x9mm_P10mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "5x20 mm sigorta yuvası, gövde 23x9 mm, bacak aralığı 10 mm, delik 1,3 mm | v6: Ped Ø4,0 mm.")
+	(tags "amfi_yeni")
+	(property "Reference" "REF**"
+		(at 5 -5.8 0)
+		(layer "F.SilkS")
+		(uuid "d42909b3-7120-46a6-95db-0ba1b6711b61")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Sigorta_Yuvasi_23x9mm_P10mm"
+		(at 5 5.8 0)
+		(layer "F.Fab")
+		(uuid "cd74126e-7668-4f77-afa4-1d2f06636c29")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a469c572-c337-4bf9-99e0-42600a51c235")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "5x20 mm sigorta yuvası, gövde 23x9 mm, bacak aralığı 10 mm, delik 1,3 mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1d932021-0568-4422-a087-0b38c7b511c1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -6.5 -4.5)
+		(end 16.5 4.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "a4d4e9db-a765-4e55-846d-7a4cf82e4882")
+	)
+	(fp_rect
+		(start -6.75 -4.75)
+		(end 16.75 4.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f8a45e72-ef9f-4a42-a060-f004c7583341")
+	)
+	(fp_rect
+		(start -6.5 -4.5)
+		(end 16.5 4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ad7f3fc0-f285-4171-814d-5cbe8c9b9534")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 4 4)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f06768b9-817a-4719-8dc0-063d91915fb0")
+	)
+	(pad "2" thru_hole circle
+		(at 10 0)
+		(size 4 4)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c2ede065-db36-465c-ba31-2407a6914615")
+	)
+	(embedded_fonts no)
+)

@@ -18,8 +18,23 @@ TM = pcbnew.ToMM
 W_GND = float(os.environ.get('W_GND', '0.35'))
 K_CROSS = float(os.environ.get('K_CROSS', '10'))
 NET_W = {kv.split('=')[0]: float(kv.split('=')[1]) for kv in os.environ.get('NET_W', '').split(';') if '=' in kv}
-ROT_FIXED = {'TB1', 'TB2'}  # klemens tel ağzı özgün yönde kalsın
+ROT_FIXED = {'TB1', 'TB2'}
+MOVABLE = set(os.environ['MOVABLE'].split(',')) if os.environ.get('MOVABLE') else None  # klemens tel ağzı özgün yönde kalsın
 K_THRU = float(os.environ.get('K_THRU', '6'))
+# Sinyal koruma: hassas giriş ağları ile güç/hoparlör ağlarının MST çizgileri arası mesafe < SIG_D ise ceza
+SENS = {'Net-(J1-PadT)', 'Net-(Q1-G)', 'Net-(P2-Pin_1)', 'Net-(U2-+)', 'Net-(Q1-S)'}
+NOISY = {'/V12', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pad1)', 'Net-(C25-Pad2)',
+         'Net-(TB2-Pin_1)', 'Net-(J2-PadS)'}
+K_SIG = float(os.environ.get('K_SIG', '3'))
+SIG_D = float(os.environ.get('SIG_D', '8'))
+for _n in SENS:
+    NET_W.setdefault(_n, 2.0)
+
+
+def segdist(a, b, c, d):
+    if seg_intersect(a, b, c, d):
+        return 0.0
+    return min(seg_pt(*a, *b, *c), seg_pt(*a, *b, *d), seg_pt(*c, *d, *a), seg_pt(*c, *d, *b))
 
 
 def rot(p, a):
@@ -60,7 +75,7 @@ def load(pcb, pl):
         for (l, n, r) in p.pads:
             xs += [l[0] - r - 0.1, l[0] + r + 0.1]; ys += [l[1] - r - 0.1, l[1] + r + 0.1]
         p.box = (min(xs), min(ys), max(xs), max(ys))
-        p.fixed = p.ref in FIXED
+        p.fixed = p.ref in FIXED or (MOVABLE is not None and p.ref not in MOVABLE)
         p.rotfix = p.ref in ROT_FIXED
         parts[p.ref] = p
     bb = b.GetBoardEdgesBoundingBox()
@@ -136,6 +151,15 @@ def cost(parts):
                 continue
             if seg_pt(*e[0], *e[1], pd[0], pd[1]) < pd[3] + 0.9:
                 thru += e[3]
+    sig = 0.0
+    if K_SIG > 0:
+        se = [e for e in E if e[2] in SENS]
+        ne = [e for e in E if e[2] in NOISY]
+        for a in se:
+            for c in ne:
+                if a[4] > c[6] + SIG_D or c[4] > a[6] + SIG_D or a[5] > c[7] + SIG_D or c[5] > a[7] + SIG_D:
+                    continue
+                sig += max(0.0, SIG_D - segdist(a[0], a[1], c[0], c[1]))
     # tüm parçalar arası çakışma cezası
     boxes = [world_box(p) for p in parts.values()]
     ov = 0
@@ -145,7 +169,7 @@ def cost(parts):
             c = boxes[k]
             if a[0] < c[2] + 0.5 and c[0] < a[2] + 0.5 and a[1] < c[3] + 0.5 and c[1] < a[3] + 0.5:
                 ov += 1
-    return cross * K_CROSS + thru * K_THRU + total * 0.04 + ov * 500, cross, thru, total
+    return cross * K_CROSS + thru * K_THRU + total * 0.04 + ov * 500 + sig * K_SIG, cross, thru, total
 
 
 def legal(parts, p, edge, x, y, a, margin=1.0):
@@ -174,12 +198,13 @@ def main(pcb, pin, pout, iters=4000, seed=1, rad=4.0):
     T0 = float(os.environ.get('T0', '30'))
     for it in range(iters):
         T = T0 * (1 - it / iters) + 0.3
+        R = max(1.5, rad * (1 - it / iters))
         mv = random.random()
         p = random.choice(movable)
         old = [(p, p.x, p.y, p.a)]
         if u2 is not None and random.random() < 0.03:
             p = u2; old = [(p, p.x, p.y, p.a)]
-            nx = round((p.x + random.uniform(-rad, rad)) * 2) / 2
+            nx = round((p.x + random.uniform(-min(R, 8), min(R, 8))) * 2) / 2
             p.fixed = False
             okk = legal(parts, p, edge, nx, p.y, p.a)
             p.fixed = True
@@ -211,7 +236,7 @@ def main(pcb, pin, pout, iters=4000, seed=1, rad=4.0):
                     r.x, r.y, r.a = x, y, a
                 continue
         else:
-            nx = p.x + random.uniform(-rad, rad); ny = p.y + random.uniform(-rad, rad)
+            nx = p.x + random.uniform(-R, R); ny = p.y + random.uniform(-R, R)
             nx = round(nx * 2) / 2; ny = round(ny * 2) / 2
             if not legal(parts, p, edge, nx, ny, p.a):
                 continue

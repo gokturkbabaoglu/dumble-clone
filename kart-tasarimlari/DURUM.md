@@ -59,3 +59,11 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
   2. Hoparlör çıkışı ve J2.TN→TB2 büyük ölçüde telden; V12 yer yer 1,5–1,6 mm.
   3. Q1 BF245B bacak sırasını parçanın veri sayfasından doğrula (pedlerde G/S/D yazıyor).
 - Sonraki adım (v4): güç katı (U2, C1, C7, C25, R25–R27, TB1/TB2, F1, D1) için elle/kısıtlı yerleşim; GND ağırlıklı yerleşim (deney/sa12_1, h15_1) GND'yi 2 adaya indirdi ama J2 ve F1–P4 bölgesi tıkalı.
+
+## 28 Kasım 01:20–05:10 — v4 hazırlığı (gece)
+- Kullanıcı isteği: ön panel dışında tüm parçalar yer değiştirebilir; ince halka / ince iz / boğumlanma olmasın; sinyal yolları korunsun; testleri bilgisayar yapsın.
+- Boğumlanmanın kaynağı bulundu: (1) Freerouting `neck_width_um=1500` ile 2,0 mm sınıflı ağları bile 1,5 mm çiziyordu; (2) `genislet` iz iz farklı genişlik veriyordu. Düzeltme: `NECK_UM` ayarı, yeni `genislet2` (ağ başına tek tip genişlik), tamamla bakırı 2,0 mm.
+- Halka: küçük pedlere (min < 3 mm) artık ortak delik (1,2 mm) yok; DIP-8 ped 4,0×1,74, trimpot/LED 1,74×3,8.
+- Yerleşim: hareket yarıçapı sıcaklıkla küçülür (büyük yer değiştirme mümkün), sinyal koruma cezası (giriş ağları ↔ güç/hoparlör ağları < 8 mm).
+- `araclar/gece.py`: toplu deneme (yerleşim → yönlendirme → bitirme → puan), özet `deney/gece/ozet.tsv`.
+- 1. tur hatası: T0=60 çok sıcak, tavlama başlangıçtan iyiye inemedi; NECK 2000 yönlendirmeyi zorladı (9–10 eksik). 3. tur: T0 3–8, NECK 1500/1800/2000 karışık.

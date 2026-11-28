@@ -133,7 +133,7 @@ def run_one(d, cost, passes, threads):
     log = dsn[:-4] + '.log'
     cmd = [FR_JAVA, '-Xmx900m', '-jar', FR_JAR, '-de', dsn, '-do', ses, '--gui.enabled=false',
            '--router.fanout.enabled=false', '--router.automatic_neckdown=false',
-           '--router.neck_width_um=1500', '--router.copper_to_edge_clearance_um=1000',
+           '--router.neck_width_um=' + os.environ.get('NECK_UM', '2000'), '--router.copper_to_edge_clearance_um=1000',
            f'--router.item_order_seed={SEED + int(cost * 7)}',
            f'--router.autorouter.max_passes={passes}', '--router.autorouter.stagnation_pass_limit=80', '--router.optimizer.max_passes=2', '-mt', str(threads)]
     with open(log, 'w') as lf:

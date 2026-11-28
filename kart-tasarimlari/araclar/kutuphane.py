@@ -43,16 +43,16 @@ def edit(name, fp):
     if name.startswith('DIP-8'):
         # 2,54 mm sıra: ped eni 1,74 -> aradaki bakır boşluk tam 0,8 mm
         for p in P.values():
-            set_pad(p, 3.4, 1.74)
-        return 'Ped 3,4x1,74 mm (2,54 mm aralıkta 0,8 mm boşluk).'
+            set_pad(p, 4.0, 1.74)
+        return 'Ped 4,0x1,74 mm oval (2,54 mm aralıkta 0,8 mm boşluk).'
     if name.startswith('LED_D5.0mm'):
         for p in P.values():
-            set_pad(p, 1.74, 3.2)
-        return 'Ped 1,74x3,2 mm (2,54 mm aralıkta 0,8 mm boşluk).'
+            set_pad(p, 1.74, 3.8, drill=0.8)
+        return 'Ped 1,74x3,8 mm (2,54 mm aralıkta 0,8 mm boşluk).'
     if name.startswith('Potentiometer_Bourns_3296W'):
         for p in P.values():
-            set_pad(p, 1.74, 3.2)
-        return 'Ped 1,74x3,2 mm (2,54 mm aralıkta 0,8 mm boşluk).'
+            set_pad(p, 1.74, 3.8)
+        return 'Ped 1,74x3,8 mm (2,54 mm aralıkta 0,8 mm boşluk).'
     if name.startswith('TO-92'):
         # Orta bacak 2,54 mm geriye (yuvarlak tarafa) bükülür: üçgen dizilim.
         P['2'].SetPosition(V(2.54, -2.54))

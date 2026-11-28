@@ -63,7 +63,7 @@ def main(d, note):
                 continue
             ld = {p.GetNumber(): p.GetDrillSize().x for p in ref.Pads()}
             for p in fp.Pads():
-                if p.GetNumber() in ld and p.GetDrillSize().x != ld[p.GetNumber()]:
+                if p.GetNumber() in ld and p.GetDrillSize().x > ld[p.GetNumber()] and p.GetDrillSize().x >= pcbnew.FromMM(1.19):
                     shared.append(f'{fp.GetReference()}.{p.GetNumber()} ({pcbnew.ToMM(p.GetPosition().x):.1f}, {pcbnew.ToMM(p.GetPosition().y):.1f})')
     except Exception as e:
         shared = ['(okunamadı: %s)' % e]

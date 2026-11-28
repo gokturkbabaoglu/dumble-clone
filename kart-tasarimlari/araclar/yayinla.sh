@@ -29,3 +29,16 @@ import json,sys
 d=json.load(open(sys.argv[1])); v=[x for x in d['violations'] if not x['type'].startswith('silk')]
 print('DRC ihlal',len(v),'baglantisiz',len(d['unconnected_items']),'esleme',len(d['schematic_parity']))
 PY
+# kaplama–kenar boşluğu (DRC'nin kaçırdığı durum için ayrı kontrol)
+python3 - "$D/amfi_yeni.kicad_pcb" <<'PY' 2>&1 | grep -v -i "warn\|swig\|debug"
+import sys, pcbnew
+b = pcbnew.LoadBoard(sys.argv[1]); e = b.GetBoardEdgesBoundingBox()
+m = 99
+for z in b.Zones():
+    if z.GetIsRuleArea():
+        continue
+    fb = z.GetFilledPolysList(pcbnew.B_Cu).BBox()
+    m = min(m, pcbnew.ToMM(fb.GetLeft() - e.GetLeft()), pcbnew.ToMM(e.GetRight() - fb.GetRight()),
+            pcbnew.ToMM(fb.GetTop() - e.GetTop()), pcbnew.ToMM(e.GetBottom() - fb.GetBottom()))
+print(f'kaplama-kenar en az {m:.2f} mm', 'TAMAM' if m >= 0.99 else 'HATA')
+PY
