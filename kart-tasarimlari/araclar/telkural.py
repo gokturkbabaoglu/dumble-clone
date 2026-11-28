@@ -134,12 +134,14 @@ def check(path):
             ends = [padat[key(q)] for q in s if key(q) in padat]
             for ref, box in boxes:
                 parts = [s]
+                own = any(r2 == ref for (r2, p) in ends)
                 for (r2, p) in ends:
                     if r2 == ref:
                         rr = max(TM(p.GetSize(pcbnew.F_Cu).x), TM(p.GetSize(pcbnew.F_Cu).y)) / 2 + JW / 2 + TEL_PAY + 0.1
                         parts = [pp for part in parts for pp in clip_out_circle(part[0], part[1], xy(p.GetPosition()), rr)]
+                lim = 0.05 if own else JW / 2 + TEL_PAY   # kendi pedinden dışarı çıkan tel: kutuya girmesin yeter
                 for part in parts:
-                    if seg_box_dist(part[0], part[1], box) < JW / 2 + TEL_PAY:
+                    if seg_box_dist(part[0], part[1], box) < lim:
                         hit.add(ref)
         if hit:
             why.append('parcaya degiyor: ' + ','.join(sorted(hit)))

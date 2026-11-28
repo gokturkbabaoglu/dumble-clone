@@ -23,6 +23,15 @@ def drc_bad():
     return j, bad
 
 
+def unconn():
+    # kaplamayı yeniden doldur, bağlantısız say
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'islem.py'), 'kaplama', d], capture_output=True)
+    rep = os.path.join(d, 'drc_ped.json')
+    subprocess.run(['kicad-cli', 'pcb', 'drc', '--format', 'json', '--severity-error', '--severity-warning', '-o', rep, pcb], capture_output=True)
+    return len(json.load(open(rep))['unconnected_items'])
+
+
+u0 = unconn()
 tried = []
 b = pcbnew.LoadBoard(pcb)
 for f in b.GetFootprints():
@@ -59,5 +68,21 @@ for it in range(4):
     if rev == 0:
         print([v['description'] + ' | ' + ' / '.join(i['description'] for i in v['items']) for v in j['violations'] if not v['type'].startswith('silk')][:5])
         break
+# bağlantı kontrolü: uzatma kaplama boynunu koparıp ada ayırdıysa parça parça geri al
+u1 = unconn()
+for ref in sorted({r for (r, n_, o) in tried}):
+    if u1 <= u0:
+        break
+    b = pcbnew.LoadBoard(pcb)
+    f = b.FindFootprintByReference(ref)
+    for p in f.Pads():
+        for (r, num, old) in tried:
+            if r == ref and num == p.GetNumber():
+                p.SetSize(pcbnew.PADSTACK.ALL_LAYERS, pcbnew.VECTOR2I(old[0], old[1]))
+                p.SetDrillSize(pcbnew.VECTOR2I(old[2], old[2]))
+    b.Save(pcb)
+    u2 = unconn()
+    print('baglanti icin geri alindi:', ref, u1, '->', u2)
+    u1 = u2
 j, bad = drc_bad()
 print('son ihlal', sum(1 for v in j['violations'] if not v['type'].startswith('silk')))

@@ -42,3 +42,4 @@ for z in b.Zones():
             pcbnew.ToMM(fb.GetTop() - e.GetTop()), pcbnew.ToMM(e.GetBottom() - fb.GetBottom()))
 print(f'kaplama-kenar en az {m:.2f} mm', 'TAMAM' if m >= 0.99 else 'HATA')
 PY
+python3 "$A/telkural.py" "$D" 2>&1 | grep -v -i swig | tail -1

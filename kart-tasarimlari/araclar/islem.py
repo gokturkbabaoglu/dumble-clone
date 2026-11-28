@@ -717,12 +717,14 @@ def cmd_tamamla(d, skip_gnd=False):
             if not bbox_overlap(lb, (box[0], box[1], box[2], box[3])):
                 continue
             parts = [(a, c)]
+            own = False
             for (pc, pr) in pads_:
                 if math.dist(pc, a) < 0.05 or math.dist(pc, c) < 0.05:
+                    own = True
                     rr = pr + JUMPER_W / 2 + TK.TEL_PAY + 0.1
                     parts = [pp for part in parts for pp in TK.clip_out_circle(part[0], part[1], pc, rr)]
             for part in parts:
-                if TK.seg_box_dist(part[0], part[1], box) < JUMPER_W / 2 + TK.TEL_PAY + 0.02:
+                if TK.seg_box_dist(part[0], part[1], box) < (0.1 if own else JUMPER_W / 2 + TK.TEL_PAY + 0.02):
                     return False
         return True
 
@@ -813,13 +815,14 @@ def cmd_tamamla(d, skip_gnd=False):
         import heapq
         for gi in range(1, len(groups)):
             B = cu_pts(groups[gi])
-            pr = near_pairs(A, B, 45.0, 1, mind=0.0)
+            pr = near_pairs(A, B, float(os.environ.get('CU_MAXD', '45')), 1, mind=0.0)
             if not pr:
                 continue
             L0, a0, b0 = pr[0]
             G = 0.5
-            x0 = min(a0[0][0], b0[0][0]) - 12; y0 = min(a0[0][1], b0[0][1]) - 12
-            x1 = max(a0[0][0], b0[0][0]) + 12; y1 = max(a0[0][1], b0[0][1]) + 12
+            PADW = float(os.environ.get('CU_PAD', '12'))
+            x0 = min(a0[0][0], b0[0][0]) - PADW; y0 = min(a0[0][1], b0[0][1]) - PADW
+            x1 = max(a0[0][0], b0[0][0]) + PADW; y1 = max(a0[0][1], b0[0][1]) + PADW
             nx, ny = int((x1 - x0) / G) + 1, int((y1 - y0) / G) + 1
             free = {}
             def ok(i, j):
@@ -840,7 +843,7 @@ def cmd_tamamla(d, skip_gnd=False):
                 if 0 <= k[0] < nx and 0 <= k[1] < ny:
                     dist[k] = 0; heapq.heappush(pq, (h(k), 0, k))
             found = None; steps = 0
-            while pq and steps < 60000:
+            while pq and steps < int(os.environ.get('CU_STEPS', '60000')):
                 f, dcur, k = heapq.heappop(pq); steps += 1
                 if dcur > dist.get(k, 1e9):
                     continue
@@ -872,7 +875,7 @@ def cmd_tamamla(d, skip_gnd=False):
                 if not cu_seg_ok(pts[i], pts[j], net):
                     segs = None; break
                 segs.append((pts[i], pts[j])); i = j
-            if segs and sum(math.dist(*sg) for sg in segs) < 60:
+            if segs and sum(math.dist(*sg) for sg in segs) < float(os.environ.get('CU_MAXL', '60')):
                 return ((0, gi), segs)
         return None
 

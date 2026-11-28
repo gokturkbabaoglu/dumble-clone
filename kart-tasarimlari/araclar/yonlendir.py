@@ -86,6 +86,21 @@ def export(d):
                 ya, yb = sorted((y, y + dy)) if dy else (y - hw, y + hw)
                 X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
                 ko += f'    (keepout "gnd_sap" (polygon B.Cu 0  {X(xa)} {Y(ya)}  {X(xb)} {Y(ya)}  {X(xb)} {Y(yb)}  {X(xa)} {Y(yb)}  {X(xa)} {Y(ya)}))\n'
+    # KANAL: "REF.PIN-REF.PIN;..." iki ped arası düz alt yüz koridoru yönlendirmede boş bırakılır (sonra tamamla bakırla bağlar)
+    for kn in [k for k in os.environ.get('KANAL', '').split(';') if '-' in k]:
+        (r1, n1), (r2, n2) = [e.split('.') for e in kn.split('-')]
+        pp = []
+        for r_, n_ in ((r1, n1), (r2, n2)):
+            fp = b.FindFootprintByReference(r_)
+            pd = [q for q in fp.Pads() if q.GetNumber() == n_][0]
+            pp.append((pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y), max(pcbnew.ToMM(pd.GetSize(pcbnew.B_Cu).x), pcbnew.ToMM(pd.GetSize(pcbnew.B_Cu).y)) / 2))
+        (xa, ya, ra), (xb, yb, rb) = pp
+        L = math.hypot(xb - xa, yb - ya); ux, uy = (xb - xa) / L, (yb - ya) / L; nx, ny = -uy, ux
+        hw = 1.0   # 2 mm iz yarısı
+        xa, ya = xa + ux * ra, ya + uy * ra; xb, yb = xb - ux * rb, yb - uy * rb
+        X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
+        pts = [(xa + nx * hw, ya + ny * hw), (xb + nx * hw, yb + ny * hw), (xb - nx * hw, yb - ny * hw), (xa - nx * hw, ya - ny * hw)]
+        ko += '    (keepout "kanal" (polygon B.Cu 0  ' + '  '.join(f'{X(px)} {Y(py)}' for px, py in pts + pts[:1]) + '))\n'
     t = t.replace('    (keepout', ko + '    (keepout', 1)
     # net sınıfı açıklığı KiCad'de 0,3 (istisna kuralı çalışsın diye); asıl kural 0,8 mm DRU'da
     t = re.sub(r'\(clearance 300\)', '(clearance %d)' % ROUTE_CLR, t)

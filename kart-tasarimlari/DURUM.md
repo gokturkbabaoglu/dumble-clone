@@ -95,3 +95,12 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
 ## KURAL GÜNCELLEMESİ (28 Kasım, kullanıcı)
 - Kartta 1,5 mm'nin altında bakır YOK: kaplamanın en ince şeridi dahil (1,0 mm lazer + asitte zor).
 - Atlama teli: TEK düz parça, en fazla 25 mm; hiçbir komponente değmez, altından ya da üstünden geçmez.
+
+## 28 Kasım 13:00–15:30 — yeni kurallarla v8
+- Araçlar: `telkural.py` (tel denetimi + `sil`), tamamla'da kıvrık tel kapalı (TEL_KIVRIK=1 ile açılır), 25 mm sınır, tam kutu kontrolü;
+  kaplama varsayılan 1,5 mm; puanda kural dışı tel = bağlantısız; `yonlendir.py` KANAL (iki ped arası koridor); tamamla bakır A* sınırları
+  CU_MAXD/CU_PAD/CU_STEPS/CU_MAXL; kutuphane LED_TERS (D2 K/A ped yer değişimi, varsayılan açık); pedbuyut bağlantı koruması; son_islem'e telped.
+- 185x96'da en iyi: 4 bağlantısız (k8/s2, k10/w3). Yerleşim bu kurallarla sıkışık.
+- 185x116 (g202u: üst kenar 20 mm yukarı, parçalar seyreltildi, ön panel aynı) + yerel tavlama (k8v/v3) + LED_TERS + RV3:1 saplaması (k11/l13)
+  + J2.R–T bakır → v8: DRC 0/0/0, 14 tel / 128 mm (en uzun 15,8), 28 geçiş deliği, kaplama 1,5 mm.
+- AÇIK: kart boyu kullanıcı onayı bekliyor (kutu/montaj delikleri). 185x96 için yerleşim çalışması sürmeli.

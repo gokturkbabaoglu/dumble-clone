@@ -48,7 +48,16 @@ def edit(name, fp):
     if name.startswith('LED_D5.0mm'):
         for p in P.values():
             set_pad(p, 1.74, 3.2, drill=0.8)
-        return 'Ped 1,74x3,2 mm (2,54 mm aralıkta 0,8 mm boşluk).'
+        note = 'Ped 1,74x3,2 mm (2,54 mm aralıkta 0,8 mm boşluk).'
+        if os.environ.get('LED_TERS', '1') == '1' and '1' in P and '2' in P:
+            # K ve A pedlerinin yeri değişir (gövde aynı yerde): GND (K) bacağı sola; LED ters yönde takılır
+            a, c = P['1'].GetPosition(), P['2'].GetPosition()
+            P['1'].SetPosition(c); P['2'].SetPosition(a)
+            for g in fp.GraphicalItems():
+                if g.GetClass() == 'PCB_TEXT' and g.GetText() in ('K', 'A'):
+                    q = g.GetPosition(); g.SetPosition(pcbnew.VECTOR2I(-q.x, q.y))
+            note += ' K (ped 1, kısa bacak) SOLDA, A SAĞDA: kaynak ayak izine göre bacaklar yer değiştirdi; LED serigrafideki K/A harflerine göre takılır.'
+        return note
     if name.startswith('Potentiometer_Bourns_3296W'):
         for p in P.values():
             set_pad(p, 1.74, 3.2)
