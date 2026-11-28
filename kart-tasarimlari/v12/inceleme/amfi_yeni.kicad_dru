@@ -1,0 +1,22 @@
+(version 1)
+(rule "Genel bosluk"
+  (constraint clearance (min 0.8mm)))
+(rule "Bakir kenar boslugu"
+  (constraint edge_clearance (min 1.0mm)))
+(rule "En ince iz alt yuz"
+  (layer "B.Cu")
+  (constraint track_width (min 1.5mm)))
+(rule "Atlama teli ust yuz"
+  (layer "F.Cu")
+  (constraint track_width (min 0.5mm)))
+(rule "On panel jak cevresi kenar"
+  (condition "A.intersectsCourtyard('J1') || A.intersectsCourtyard('J2')")
+  (constraint edge_clearance (min 0.5mm)))
+(rule "On panel jaklari kenar"
+  (condition "A.Parent == 'J1' || A.Parent == 'J2' || B.Parent == 'J1' || B.Parent == 'J2'")
+  (constraint edge_clearance (min 0.1mm)))
+(rule "J2 RN bosta pin"
+  (condition "(A.Parent == 'J2' && A.Pad_Number == 'RN') || (B.Parent == 'J2' && B.Pad_Number == 'RN')")
+  (constraint clearance (min 0.3mm)))
+(rule "Halka"
+  (constraint annular_width (min 0.35mm)))

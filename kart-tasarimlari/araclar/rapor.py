@@ -52,6 +52,7 @@ def main(d, note):
     L.append('- J1/J2 ön panel jak pedleri kart kenarına 1 mm\'den yakın (jak gövdesi panele dayanıyor; fiziksel zorunluluk).')
     L.append('- J2 (PJ-324M) R–RN pedleri arası < 0,8 mm: RN boşta pin; köprü olsa da devre değişmez.')
     MISM = len(L); L.append('')
+    L.append('- Ayrıca yok sayılanlar: `missing_courtyard` (vida delikleri ve tel pedleri gibi gövdesiz öğeler), `track_not_centered_on_via` (tel deliğine bağlanan alt saplama eksenden kayık ama bakırla tam örtüşüyor), `footprint_filters_mismatch` / `footprint_type_mismatch` (kütüphane meta verisi; şema eşliğini etkilemez).')
     shared = []; thick = set()
     try:
         import pcbnew

@@ -159,24 +159,56 @@ def try_wire(P, a2, c2, base):
     return False
 
 
+def add_thin(P, a, c, base):
+    bak = open(P).read()
+    b2 = pcbnew.LoadBoard(P); net = b2.FindNet('GND')
+    for q in (a, c):
+        v = pcbnew.PCB_VIA(b2); v.SetPosition(V(*q)); v.SetWidth(FM(2.6)); v.SetDrill(FM(0.9)); v.SetNet(net)
+        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); b2.Add(v)
+    t = pcbnew.PCB_TRACK(b2); t.SetStart(V(*a)); t.SetEnd(V(*c)); t.SetWidth(FM(1.0)); t.SetLayer(pcbnew.F_Cu); t.SetNet(net)
+    b2.Add(t); fill(b2); b2.Save(P)
+    rows, bad = TK.check(P); r = drc(P)
+    if not bad and r[0] <= base[0] and r[1] <= base[1]:
+        return True
+    open(P, 'w').write(bak); return False
+
+
 def remove_wire(P, a, c):
-    b = pcbnew.LoadBoard(P)
+    """ayrı süreçte (pcbnew Remove sonrası SWIG durumu bozuluyor)"""
+    subprocess.run([sys.executable, os.path.abspath(__file__), "rm", P, *map(str, (a[0], a[1], c[0], c[1]))], capture_output=True)
+
+
+def _remove_wire(P, a, c):
+    """ince teli, uç deliklerini, o deliklere ait damlaları ve kaplama içinde kalan alt saplamaları siler (önce topla, sonra sil)"""
+    b = pcbnew.LoadBoard(P); fill(b)
     ka, kc = TK.key(a), TK.key(c)
+    rm = []
     for t in wires(b):
         if {TK.key(TK.xy(t.GetStart())), TK.key(TK.xy(t.GetEnd()))} == {ka, kc}:
-            b.Remove(t)
-    fill(b)
+            rm.append(t)
     for q in (a, c):
-        v = via_at(b, *q)
-        if v:
-            b.Remove(v)
-        for t in list(b.GetTracks()):   # o deliğe giden alt yüz GND saplaması (kaplama içinde kaldıysa)
+        for v in b.GetTracks():
+            if v.Type() == pcbnew.PCB_VIA_T and math.dist(TK.xy(v.GetPosition()), q) < 0.05:
+                rm.append(v)
+        for g in b.GetDrawings():
+            if g.GetLayer() == pcbnew.B_Cu and g.GetClass() == 'PCB_SHAPE' and g.GetNetname() == 'GND' \
+               and math.dist(TK.xy(g.GetBoundingBox().GetCenter()), q) < 3.0:
+                rm.append(g)
+        for t in b.GetTracks():
             if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.B_Cu and t.GetNetname() == 'GND' and \
                any(math.dist(e, q) < 0.05 for e in (TK.xy(t.GetStart()), TK.xy(t.GetEnd()))) and \
                all(island_of(b, *e) is not None for e in (TK.xy(t.GetStart()), TK.xy(t.GetEnd()))):
-                b.Remove(t)
+                rm.append(t)
+    seen = set()
+    for o in rm:
+        if id(o) in seen:
+            continue
+        seen.add(id(o))
+        try:
+            b.Remove(o)
+        except Exception:
+            pass
     fill(b); b.Save(P)
-
 
 def main(d):
     P = os.path.join(d, 'amfi_yeni.kicad_pcb')
@@ -191,6 +223,9 @@ def main(d):
     for (a, c) in jobs:
         b = pcbnew.LoadBoard(P); fill(b)
         ia, ic = island_of(b, *a), island_of(b, *c)
+        bak0 = open(P).read()
+        remove_wire(P, a, c)    # eski ince tel aramayı engellemesin; gerekirse geri konur
+        b = pcbnew.LoadBoard(P); fill(b)
         def grid(isl, ctr):
             pts = []
             for gx in range(-20, 21):
@@ -216,26 +251,31 @@ def main(d):
             if any(TK.seg_seg(a2, c2, g[0], g[1]) < 2.0 for g in got):
                 continue
             tried += 1
-            if tried > 80:
+            if tried > 300:
                 break
             if try_wire(P, a2, c2, base):
                 got.append((a2, c2)); print('  kalin tel', [round(x, 2) for x in a2], [round(x, 2) for x in c2], f'{Lq:.1f} mm')
                 if len(got) == 2:
                     break
-        if len(got) == 1:
-            YEDEK.append(a + c)
-        if len(got) == 2:
-            remove_wire(P, a, c); print('  eski ince tel kaldirildi')
-            r = drc(P)
-            if r[0] > base[0] or r[1] > base[1]:
-                print('  UYARI: eski tel kaldirilinca DRC', r)
+        if not got:
+            open(P, 'w').write(bak0); print('  kalin tel bulunamadi, eski ince tel yerinde')
+        elif len(got) == 1:
+            if add_thin(P, a, c, base):
+                YEDEK.append(a + c); print('  eski ince tel yedek olarak geri kondu')
+            else:
+                print('  eski ince tel kurala uymadigindan geri konmadi (tek kalin tel)')
+        else:
+            print('  eski ince tel kaldirildi')
         tot += len(got)
     print('guctel bitti, kalin tel', tot, '/', 2 * len(jobs))
     json.dump({'yedek_ince': YEDEK}, open(os.path.join(d, 'guctel.json'), 'w'))
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'ek':
+    if sys.argv[1] == 'rm':
+        f = [float(x) for x in sys.argv[3:7]]
+        _remove_wire(sys.argv[2], (f[0], f[1]), (f[2], f[3]))
+    elif sys.argv[1] == 'ek':
         f = [float(x) for x in sys.argv[3:7]]
         ek(sys.argv[2], (f[0], f[1]), (f[2], f[3]), *(float(x) for x in sys.argv[7:9]))
     else:

@@ -148,6 +148,23 @@ def check(path):
                         hit.add(ref)
         if hit:
             why.append('parcaya degiyor: ' + ','.join(sorted(hit)))
+        # başka tellerle kesişme / başka telin deliğinin üstünden geçme
+        ends_here = {key(q) for sg in segs for q in sg}
+        for m, comp2 in enumerate(wires, 1):
+            if m == n:
+                continue
+            w2 = max(TM(top[j].GetWidth()) for j in comp2)
+            jw2 = JW_GUC if w2 >= 1.5 else max(JW, w2)
+            segs2 = [(xy(top[j].GetStart()), xy(top[j].GetEnd())) for j in comp2]
+            for s1 in segs:
+                for s2 in segs2:
+                    if {key(q) for q in s2} & ends_here:
+                        continue
+                    if seg_seg(s1[0], s1[1], s2[0], s2[1]) < (jw + jw2) / 2 + 0.2:
+                        why.append(f'T{m} teline degiyor/kesisiyor')
+                    for q in s2:   # öteki telin uç deliği
+                        if seg_pt(*s1[0], *s1[1], *q) < jw / 2 + 1.6 + 0.3:
+                            why.append(f'T{m} deliginin ustunden geciyor')
         rows.append({'no': n, 'ag': net, 'uzunluk': round(L, 1), 'parca': len(segs),
                      'uclar': [key(segs[0][0]), key(segs[-1][1])], 'segs': segs, 'ihlal': why})
         if why:
