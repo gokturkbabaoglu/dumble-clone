@@ -174,3 +174,9 @@ Kurallar YAPILACAKLAR.md'de. Tüm yeni davranış `SABIT=1` ortam değişkeniyle
 - Açık: C1 GND tek ince tel; kaplama sivri uçları.
 - 2. adım: deney/adim2 (araclar/adim2.sh; bolge.json bölgeleri; K_RAY ray düzeni). En iyi s2/son_r2b (2 açık, 12 tel).
   Sonraki: K_RAY 2–3 ile daha çok tohum; ≤8 tel olmazsa YAPILACAKLAR madde 3 (başka yapımcıların düzenleri).
+
+## 3. inceleme (v12-final) — GEÇTİ (commit 43e4b49)
+- Bulgular küçük/not düzeyindeydi; düzeltildi: T14 ve T6 GÜÇ etiketleri taşındı, jak pedi kenar kuralı 0,1 → 0,2 mm.
+- "J2 RN bosta pin" 0,1 mm istisnası artık yalnız RN ↔ Net-(C25-Pad2) (J2.R'nin ağı) için geçerli. Daraltınca hoparlör izinin RN'ye 0,198 mm olduğu görüldü; bu aynı ağ köprüsü, yani zararsız. DRC 0/0/0.
+- README tutarlılığı düzeltildi (sivri uç istisnası, RN ~0,10 mm). Rapor: deney/v12f/v12final_rapor3.md.
+- 1. adım KAPANDI. 2. adım: deney/adim2/s3 (K_RAY 2 ve 3, tohum 21–28) çalışıyor.
