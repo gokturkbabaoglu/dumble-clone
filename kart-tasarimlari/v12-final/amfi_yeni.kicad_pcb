@@ -33077,7 +33077,7 @@
 			(type default)
 		)
 		(layer "Cmts.User")
-		(uuid "be8e4776-29f6-4dec-907a-57f0bef1fb98")
+		(uuid "b9807e77-8d1b-49df-b402-eaf51d0f0f07")
 	)
 	(gr_line
 		(start 30 132)
@@ -33087,7 +33087,7 @@
 			(type default)
 		)
 		(layer "Cmts.User")
-		(uuid "9b4ae468-89cb-451a-a018-f5864926aa1f")
+		(uuid "b5c14072-9fc6-4f97-8794-b4201ad7c823")
 	)
 	(gr_line
 		(start 40 132)
@@ -33097,7 +33097,7 @@
 			(type default)
 		)
 		(layer "Cmts.User")
-		(uuid "9209ac17-c145-402a-b60c-ad9400805e8a")
+		(uuid "477d5ad8-530e-4048-9d48-70bb004192f3")
 	)
 	(gr_line
 		(start 50 132)
@@ -33107,7 +33107,7 @@
 			(type default)
 		)
 		(layer "Cmts.User")
-		(uuid "14228b9b-657f-44f0-9601-bb315c1ae7d0")
+		(uuid "44f4b6ef-5d65-426f-8571-2d7240b0fd1a")
 	)
 	(gr_line
 		(start 60 132)
@@ -33117,7 +33117,7 @@
 			(type default)
 		)
 		(layer "Cmts.User")
-		(uuid "d1a3bfaa-c7a6-4aad-8df1-b5f710099d73")
+		(uuid "52cbbc0f-9f6b-4df5-b542-cb4053f2bdff")
 	)
 	(gr_line
 		(start 70 132)
@@ -33127,7 +33127,7 @@
 			(type default)
 		)
 		(layer "Cmts.User")
-		(uuid "89065658-c893-49ce-b9d0-bb60fcf62a9d")
+		(uuid "e169d0ba-7c4f-4818-b505-aa19fef41e70")
 	)
 	(gr_line
 		(start 80 132)
@@ -33137,7 +33137,7 @@
 			(type default)
 		)
 		(layer "Cmts.User")
-		(uuid "e5044aae-45fd-4461-b0a8-6d9dcaf7ec5b")
+		(uuid "96415913-38af-4464-bb5a-6a497d3c7b66")
 	)
 	(gr_rect
 		(start 30 9.48)
@@ -33153,7 +33153,7 @@
 	(gr_text "50 mm - kumpasla olc"
 		(at 105 131 0)
 		(layer "Cmts.User")
-		(uuid "26461367-783c-41d1-b166-012d3b0c12a7")
+		(uuid "b73ecb3a-94c9-428f-9114-bccb906bafcb")
 		(effects
 			(font
 				(size 2 2)
@@ -33282,7 +33282,7 @@
 		)
 	)
 	(gr_text "T6 GÜÇ"
-		(at 191 29.8 0)
+		(at 191 34.2 0)
 		(layer "Eco1.User")
 		(uuid "534b6b1a-1a0e-4fe2-b512-b3a76a14ffa9")
 		(effects
@@ -33293,7 +33293,7 @@
 		)
 	)
 	(gr_text "T14"
-		(at 193 24.8 0)
+		(at 193 28.8 0)
 		(layer "Eco1.User")
 		(uuid "4d3f2c8f-0715-491e-978a-3645df8e5600")
 		(effects

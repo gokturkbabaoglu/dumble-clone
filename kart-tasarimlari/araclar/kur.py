@@ -89,9 +89,9 @@ DRU = """(version 1)
   (constraint edge_clearance (min JAKKENARmm)))
 (rule "On panel jaklari kenar"
   (condition "A.Parent == 'J1' || A.Parent == 'J2' || B.Parent == 'J1' || B.Parent == 'J2'")
-  (constraint edge_clearance (min 0.1mm)))
+  (constraint edge_clearance (min JAKPEDmm)))
 (rule "J2 RN bosta pin"
-  (condition "(A.Parent == 'J2' && A.Pad_Number == 'RN') || (B.Parent == 'J2' && B.Pad_Number == 'RN')")
+  (condition "(A.Parent == 'J2' && A.Pad_Number == 'RN' && B.NetName == 'Net-(C25-Pad2)') || (B.Parent == 'J2' && B.Pad_Number == 'RN' && A.NetName == 'Net-(C25-Pad2)')")
   (constraint clearance (min 0.3mm)))
 (rule "TDA2003 capraz pedler (kullanici ped olcusu 2,6x3,4)"
   (condition "A.Parent == 'U2' && B.Parent == 'U2'")
@@ -178,7 +178,7 @@ def main(dst, placement_file=None):
         elif refs & set(INCE_REFS):
             assign[n] = 'Ince'
     write_project(dst, [('Default', W_DEF), ('Guc', W_GUC), ('Ince', W_INCE)], assign)
-    open(os.path.join(dst, NAME + '.kicad_dru'), 'w').write(DRU.replace('JAKKENAR', '0.2' if os.environ.get('SABIT', '0') == '1' else '0.5').replace("(min 0.3mm)))\n(rule \"TDA", "(min " + DRU_RN + "mm)))\n(rule \"TDA"))
+    open(os.path.join(dst, NAME + '.kicad_dru'), 'w').write(DRU.replace('JAKPED', '0.2' if os.environ.get('SABIT', '0') == '1' else '0.1').replace('JAKKENAR', '0.2' if os.environ.get('SABIT', '0') == '1' else '0.5').replace("(min 0.3mm)))\n(rule \"TDA", "(min " + DRU_RN + "mm)))\n(rule \"TDA"))
 
     old = pcbnew.LoadBoard(os.path.join(SRC, NAME + '.kicad_pcb'))
     pcb_path = os.path.join(dst, NAME + '.kicad_pcb')

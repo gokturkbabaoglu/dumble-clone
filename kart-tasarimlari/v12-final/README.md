@@ -2,7 +2,7 @@
 
 Üretim: 2026-11-29 · Durum: **HOLD** (baskı denenmedi)
 
-v12-final (1. adım), 2. inceleme düzeltmeleri: U1.5'e C14 izi artık pedin yanına değmeden satır arasından gelip ped ucundan giriyor (ovalkontrol.py yandan temas da denetliyor; 8 giriş, 0 hata). D2 altındaki 1,40 mm kaplama boğazı kaldırıldı (D2 altına dolgu yasağı). Kulaklık dönüşü Net-(J2-PadS) 2,0 mm (hoparlör yolu değil). Tel etiketleri kendi teline belirgin biçimde daha yakın. AÇIK KALANLAR: (1) C1 (2200 µF) GND'si tek zil teline bağlı — (143,5; 40)–(153,5; 40) teli; kalın kablo ya da ikinci tel sığmadı; montajda iki ucunu da ölçün. (2) GND kaplamasında pedlerin/montaj deliklerinin kenar şeridiyle buluştuğu yerlerde 1,5 mm'den ince çıkmaz sivri uçlar var (araclar/darserit.py: 8 küçük bölge, 0,17–0,7 mm², bağlantı taşımıyor). (3) Kural dosyasında jak pedi kenar alt sınırı 0,1 mm; gerçek en yakın değer 0,2 mm (J2.S). Kart 185×116,5 mm: küçültme 92–112 mm denendi, sabit genişlikle tam bağlı kart çıkmadı.
+v12-final (1. adım), 2. inceleme düzeltmeleri: U1.5'e C14 izi artık pedin yanına değmeden satır arasından gelip ped ucundan giriyor (ovalkontrol.py yandan temas da denetliyor; 8 giriş, 0 hata). D2 altındaki 1,40 mm kaplama boğazı kaldırıldı (D2 altına dolgu yasağı). Kulaklık dönüşü Net-(J2-PadS) 2,0 mm (hoparlör yolu değil). Tel etiketleri kendi teline belirgin biçimde daha yakın (3. incelemeden sonra T14 ve T6 GÜÇ etiketleri de taşındı). AÇIK KALANLAR: (1) C1 (2200 µF) GND'si tek zil teline bağlı — (143,5; 40)–(153,5; 40) teli; kalın kablo ya da ikinci tel sığmadı; montajda iki ucunu da ölçün. (2) GND kaplamasında pedlerin/montaj deliklerinin kenar şeridiyle buluştuğu yerlerde 1,5 mm'den ince çıkmaz sivri uçlar var (araclar/darserit.py: 8 küçük bölge, 0,17–0,7 mm², bağlantı taşımıyor). Kart 185×116,5 mm: küçültme 92–112 mm denendi, sabit genişlikle tam bağlı kart çıkmadı.
 
 ## Özet
 
@@ -25,13 +25,13 @@ v12-final (1. adım), 2. inceleme düzeltmeleri: U1.5'e C14 izi artık pedin yan
 - 2,54 mm aralıklı parçalarda (U1 DIP-8, TR1 3296W, D2 LED) **oval ped 1,6×3,6 mm**, uzun kenarı bacak sırasına dik; iz 2,0 mm kalır ve pede **uzun ucundan** girer (iz ucu ped merkezinden ~1,6 mm uzakta, ped ucunda biter; merkeze kadar giderse komşu pede 0,74 mm kalırdı). Pinler arasından iz geçmez.
 - TDA2003 (U2) pedi 2,6×3,4 mm oval; aynı sıradaki pedler arası 0,8 mm, çaprazda ~0,76 mm (DRU istisnası 0,7 mm — kullanıcının verdiği ped ölçüsünden). Diğer bütün pedler bağlandıkları izden geniş (J2.R 2,6 mm > 2,5 mm hoparlör izi).
 - Damla birleşimi (teardrop) ve sonradan ped büyütme bu sürümde YOK (tek genişlik ve oval ped kuralı).
-- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince dolgu şeridi 1,5 mm — kartta 1,5 mm altında bakır yok —, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pini kaplamaya doğrudan bağlı (ayrı saplama izi yok).
+- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince dolgu şeridi 1,5 mm — kartta 1,5 mm altında bakır yok; tek istisna aşağıdaki 'açık kalanlar'daki pede yapışık sivri uçlar —, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pini kaplamaya doğrudan bağlı (ayrı saplama izi yok).
 - Teller üst yüzde (F.Cu) çizili. Kural: her tel TEK düz parça, **yalnız yatay ya da dikey**, en fazla 25 mm; hiçbir komponente (gövde + pedler + bacaklar) değmez, altından/üstünden geçmez (`araclar/telkural.py` ile denetlendi).
 
 ## Bilinçli DRC istisnaları
 
 - J1/J2 ön panel jak pedleri kart kenarına 1 mm'den yakın (jak gövdesi panele dayanıyor; fiziksel zorunluluk).
-- J2 (PJ-324M) R–RN pedleri arası < 0,8 mm (R pedi 2,6 mm'ye büyüdü, ~0,15 mm): RN boşta pin; köprü olsa da devre değişmez.
+- J2 (PJ-324M) R–RN pedleri arası < 0,8 mm (R pedi 2,6 mm'ye büyüdü, ~0,10 mm): RN boşta pin; köprü olsa da devre değişmez. Kural dosyasındaki 0,1 mm istisnası yalnız RN ile J2.R'nin ağı (Net-(C25-Pad2)) arasında geçerli; diğer ağlar RN'ye karşı 0,8 mm ile denetlenir.
 - Jak çevresi (J1/J2 courtyard içi) bakır–kenar 0,2 mm: J2.S pedi zaten kenara ~0,25 mm; pede giren iz de o bölgede.
 - U2 (TDA2003) kendi pedleri arası 0,7 mm (çapraz komşu ~0,76 mm).
 - `lib_footprint_mismatch` yok sayıldı: KiCad kütüphanesi ile karttaki ayak izleri arasındaki fark kasıtlı (pedler büyütüldü, ortak delik yok; tüm tel uçları geçiş deliği).
