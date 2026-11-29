@@ -164,3 +164,13 @@ Kurallar YAPILACAKLAR.md'de. Tüm yeni davranış `SABIT=1` ortam değişkeniyle
 - DİKKAT: çalışan bir bash betiğini düzenlemek onu bozar; turlar betiğin kopyasından çalışıyor (deney/v12f/tN/run.sh).
 - Sonuçlar (bitirmeden sonra): 185×100 ve altı 14–18 açık bağlantı; 108 mm 6; 112 mm 3; 116 mm 3. Sık kalan açıklar U2 çevresi
   (U2.1 girişi, U2.4 çıkışı, hoparlör çıkışı).
+
+## 29 Kasım ~10:00 — devir notu (sonraki oturum buradan devam etsin)
+- v12-final yayınlandı (commit 0c5fdc7). İnceleme 1 ve 2: DÜZELTME GEREK → düzeltildi. İnceleme 3 kota yüzünden yarım kaldı;
+  yeniden: `SABIT=1 python3 araclar/inceleme.py calistir v12-final` (ONCEKI_RAPOR = deney/v12f/v12final_rapor2.md, pakette var).
+- Denetimler: `araclar/ovalkontrol.py v12-final` (8 giriş 0 hata), `araclar/darserit.py v12-final` (8 sivri uç), telkural, DRC.
+- Elle düzeltme araçları: elleiz.py (ağı verilen yollarla yeniden çiz, boşluk denetimli), izdentele.py (iz parçasını yatay/dikey tele çevir,
+  GND kaplamasını birleştirmek için), guctel.py ek (kalın tel), acik.py rm (tel sil).
+- Açık: C1 GND tek ince tel; kaplama sivri uçları.
+- 2. adım: deney/adim2 (araclar/adim2.sh; bolge.json bölgeleri; K_RAY ray düzeni). En iyi s2/son_r2b (2 açık, 12 tel).
+  Sonraki: K_RAY 2–3 ile daha çok tohum; ≤8 tel olmazsa YAPILACAKLAR madde 3 (başka yapımcıların düzenleri).
