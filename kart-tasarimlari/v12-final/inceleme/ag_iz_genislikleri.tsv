@@ -10,7 +10,7 @@ Net-(C11-Pad1)	B.Cu	2.00	2.00	12.1
 Net-(C11-Pad2)	B.Cu	2.00	2.00	9.1
 Net-(C11-Pad2)	F.Cu(tel)	1.00	1.00	14.8
 Net-(C13-Pad1)	B.Cu	2.00	2.00	7.3
-Net-(C14-Pad1)	B.Cu	2.00	2.00	20.7
+Net-(C14-Pad1)	B.Cu	2.00	2.00	27.3
 Net-(C14-Pad2)	B.Cu	2.00	2.00	60.9
 Net-(C15-Pad2)	B.Cu	2.00	2.00	16.4
 Net-(C16-Pad1)	B.Cu	2.00	2.00	14.9
@@ -31,7 +31,7 @@ Net-(D1-A)	B.Cu	2.50	2.50	7.4
 Net-(D2-A)	B.Cu	2.00	2.00	17.8
 Net-(D2-A)	F.Cu(tel)	1.00	1.00	10.3
 Net-(J1-PadT)	B.Cu	2.00	2.00	16.7
-Net-(J2-PadS)	B.Cu	2.50	2.50	26.9
+Net-(J2-PadS)	B.Cu	2.00	2.00	26.9
 Net-(JP1-A)	B.Cu	2.00	2.00	14.6
 Net-(P1-Pin_1)	B.Cu	2.00	2.00	10.9
 Net-(P2-Pin_1)	B.Cu	2.00	2.00	40.4

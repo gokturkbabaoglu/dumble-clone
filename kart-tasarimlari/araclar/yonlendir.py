@@ -121,7 +121,7 @@ def export(d):
             continue
         x, y = pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y)
         w_ = 2.5 if pd.GetNetname() in ('/V12', '/V2', '/V3', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pad1)',
-                                        'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)', 'Net-(J2-PadS)') else 2.0
+                                        'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)') else 2.0
         kac.append([r_, n_, x, y, x + float(dx_), y + float(dy_), w_])
         X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
         t = t.replace('  (wiring\n', '  (wiring\n    (wire (path B.Cu %d  %d %d  %d %d)(net "%s")(type fix))\n'

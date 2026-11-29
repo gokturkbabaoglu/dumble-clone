@@ -24,7 +24,8 @@ MM = pcbnew.FromMM
 GUC = ['/V12', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pad1)',
        'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)', 'Net-(J2-PadS)']
 if os.environ.get('SABIT', '0') == '1':   # v12-final: V2/V3 de güç (2,5 mm); ince sınıf yok (W_INCE=2,0)
-    GUC += ['/V3'] + ([] if os.environ.get('V2_DAR', '0') == '1' else ['/V2'])   # V2 2,0 ile yönlenir (U1.6), sabitle 2,5'e çıkarır
+    GUC += ['/V3'] + ([] if os.environ.get('V2_DAR', '0') == '1' else ['/V2'])
+    GUC.remove('Net-(J2-PadS)')   # kulaklık dönüşü: 2,0   # V2 2,0 ile yönlenir (U1.6), sabitle 2,5'e çıkarır
     os.environ.setdefault('W_INCE', '2.0')
 INCE_REFS = ('U1', 'TR1', 'D2')
 W_DEF, W_INCE, W_GUC = (float(os.environ.get(v, d)) for v, d in (('W_DEF', 2.0), ('W_INCE', 1.5), ('W_GUC', 2.5)))

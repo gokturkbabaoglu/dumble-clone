@@ -1,83 +1,87 @@
-# Bağımsız PCB inceleme raporu: kart v12-final
+# Bağımsız PCB inceleme raporu: kart v12-final (inceleme düzeltmeleri sonrası)
 
 ## 1. Özet ve karar
 
-- **Kart şemaya uyuyor.** `netlist.net` (5313–6478) içindeki 50 ağın her düğümünü `pedler.tsv` ile tek tek karşılaştırdım; sapma yok. Pinler, kutuplar, DRC (yalnız 207 serigrafi uyarısı) ve ERC (122 `lib_symbol_issues`, hata yok) temiz. Teller kurala uyuyor: 14 tel, hepsi yatay ya da dikey, en uzunu 21 mm; kesişen ya da başka telin deliğinin üstünden geçen yok.
-- **Asıl sorun hoparlörün GND dönüşü.** TB2.2'nin bulunduğu kaplama adası ana GND'ye yalnız **1,40 mm genişliğinde bir boğazla** bağlı. Bu boğaz D2.2 pedi ile kart kenarı arasında. Akım oradan sonra C25.1'in yanındaki **1,8 mm şeritten** geçip T3'e ulaşıyor. Bu, iki kuralı birden çiğniyor: "ana GND ≥ 2,5 mm ya da GÜÇ TELİ" ve "1,5 mm altında bakır yok". v12'de TB2 için ayrı bir GÜÇ teli vardı; bu sürümde kaldırılmış.
-- **İkinci sorun oval ped girişleri.** U1.1, U1.5, U1.8 ve D2.2'de iz pede "uzun ucundan" girmiyor. Bu dört noktada iz ucu komşu pede tam 0,80 mm kalıyor.
+- **Kart şemaya uyuyor.** `netlist.net` dosyasındaki 50 ağın her düğümünü `pedler.tsv` ile tek tek karşılaştırdım; sapma yok. DRC'de yalnız 207 serigrafi uyarısı var, `unconnected_items` ve `schematic_parity` boş. ERC'de 122 kayıt var, hepsi `lib_symbol_issues` uyarısı. Kartta 17 tel var: hepsi yatay ya da dikey, en uzunu 21 mm, birbirini kesen yok.
+- **Önceki raporun 1. bulgusu (hoparlör GND'si) düzeldi.** TB2.2'nin ped cebi artık doğuya ≈6 mm genişlikte açılıyor. Hoparlör dönüşü T7 ve T15 GÜÇ telleriyle TB1.2/C7 adasına, oradan da T6 GÜÇ teliyle U2.3'e ulaşıyor. Ancak **D2.2'nin altındaki 1,40 mm şerit hâlâ kartta**. Artık tek yol değil, ama "1,5 mm altında bakır yok" kuralını çiğniyor; README de aksini söylüyor.
+- **Önceki 2. bulgu (oval ped girişleri) kısmen düzeldi.** U1.1, U1.8 ve D2.2'de iz pede artık uzun ucundan giriyor. **U1.5'te ise C14 izinin dikey parçası pedin uzun kenarına yandan biniyor**; alttan giren kısa parça bu durumu ortadan kaldırmıyor.
 
-**Karar: DÜZELTME GEREK.** Kart elektriksel olarak doğru. #1 kullanıcının güç kuralını çiğniyor ve kenarda kopma riski taşıyor; #2 de bir kullanıcı kuralını çiğniyor.
+**Karar: DÜZELTME GEREK.** Kart elektriksel olarak doğru. Kalan iki sorun (#1, #2) kullanıcı kuralı ihlali; elektriksel riskleri düşük ve düzeltmeleri küçük.
 
-## 2. Düzeltme kontrolü (ONCEKI_RAPOR.md, v12)
+## 2. Düzeltme kontrolü (ONCEKI_RAPOR.md)
 
 | Önceki # | Konu | Durum | Kanıt |
 |---|---|---|---|
-| 1 | "T1" etiketi T2'nin ucundaydı | **Düzeltildi** | Teller yeniden numaralanmış. "T1" (143,5; 112,3), kendi telinin (y = 114,5) 2,2 mm kuzeyinde (`.kicad_pcb` 33251–33253, 35609–35613). |
-| 2 | T4 ve T6 etiketleri yanlış tele yakındı | **Düzeltildi, yeni küçük sorun var** | "T4" (70,18; 67,23), kendi teli y = 69,43'te. "T6 GÜÇ" (191; 29,8), kendi teli y = 32'de. Yeni sorun: "T12" etiketi T3'e daha yakın (bulgu #3). |
-| 3 | C25-Pad1 izinin bir bölümü 1,8 mm | **Düzeltildi** | 2,5 mm: U2.4 → C25.1 → R27.1. 2,0 mm yalnız U2.4 → R25 geri besleme kolu (34766–34789). |
-| 4 | İnce GND telleri yedeksiz | **Aynı, sayı azaldı** | 8 zorunlu tel 1,0 mm: T5, T7, T8, T9, T10, T11, T13, T14. T12 yedek (`istatistik.json`, README 56–66). |
-| 5 | 0,80 mm sınır boşluklar | **Kısmen** | DIP, TR1 ve LED pedleri arası artık 0,94 mm. Küçük elektrolitlerde hâlâ 0,80. Yeni 0,80'ler iz uçlarında (bulgu #2). |
-| 6 | Gürültü / yerleşim | **Aynı** | Bulgu #6 |
-| 7 | /V12 her yerde 2,0 mm idi | **Düzeltildi** | /V12 2,50 / 2,50 (`ag_iz_genislikleri.tsv` 2) |
-| — | v12'de "doğrulanamadı" kalan GND topolojisi | **İncelendi** | Dolgu poligonlarını izledim. TB2.2 bölgesinde kusur buldum (bulgu #1). |
-| — | Soğutucu ölçüsü | **Doğrulanamadı** | `parca-gorselleri/` klasörü yine yok (Glob listesinde görünmüyor). |
+| 1 | TB2.2 dönüşü 1,40 mm boğazdan geçiyordu | **Düzeldi, ama 1,40 mm şerit duruyor** | • D2-A izinin dikey kısmı T8 zil teli oldu: `.kicad_pcb` 35233–35254.<br>• TB2.2 cebi doğuya açık: T8 deliklerinin boşluk halkaları arasında y 106,85 → 112,92 (39553–39601).<br>• Ada 5 içinde T7 (201; 64) ve T15 (202; 60) var (33430–33443).<br>• D2.2 altında şerit hâlâ var (bulgu #1). |
+| 2 | U1.1, U1.5, U1.8 ve D2.2 girişleri | **Kısmen düzeldi** | • U1.1: 35298–35311, iz y 83,1'de bitiyor.<br>• U1.8: 35441–35463, iz y 72,28'de bitiyor.<br>• D2.2: 35257–35294, iz y 119,4'te bitiyor.<br>• U1.5: yan temas sürüyor (bulgu #2). |
+| 3 | Etiket yanlış tele daha yakın | **Düzelmedi** (etiketin adı değişti) | Teller yeniden numaralanmış; aynı etiket artık "T14" adını taşıyor ve T3'e daha yakın (bulgu #3). |
+| 4 | README'de olmayan "U2.3 saplaması" | **Düzeldi** | README 28: "ayrı saplama izi yok". |
+| 5 | Geri besleme kolu 2,0 mm | Değerlendirme aynı | Bulgu #7 |
+| 6 | Gürültü / R6 uzakta | **Aynı** | R6 hâlâ (46,5; 28,5); Q1-G 64,1 mm (`ag_iz_genislikleri.tsv` 41). |
+| 7 | U1.7 izi DIP satırları arasından geçiyor | **Aynı** | 34798–34812: y 77,48, U1.8'e 0,80 mm. |
+| 8 | J2.S GND'ye bağlı değil | **Aynı** (şemadan geliyor) | `netlist.net` 6086–6105 |
+| — | Soğutucu ölçüsü | **Doğrulanamadı** | `parca-gorselleri/` klasörü pakette yine yok (Glob listesi). |
 
 ## 3. Bulgular
 
 | # | Önem | Bulgu | Kanıt | Öneri |
 |---|---|---|---|---|
-| 1 | **ÖNEMLİ** | **Hoparlör GND dönüşü (TB2.2) 1,40 mm'lik bir boğazdan geçiyor.**<br>• TB2.2 ve D2.1'in bulunduğu ada her yönden kapalı:<br>  – batıda C25-Pad2 izi, R3.2, TB2.1/TB2-Pin_1 izi ve J2 pedleri (J2.S ↔ J2.TN arası 2,87 mm; dolgunun geçmesi için 3,1 mm gerekir),<br>  – doğuda D2-A izi (x = 194,9).<br>• Adanın tek çıkışı D2.2 pedinin altı. Orada ped boşluğu y = 123,60'ta bitiyor, dolgu sınırı y = 125'te. Aradaki bakır 1,40 mm.<br>• Akım sonra sağ kenardan yukarı çıkıyor. C25.1'in yanındaki şerit 1,8 mm (x 212,2 → 214). Oradan T3 GÜÇ teline ve U2.3'e ulaşıyor.<br>• İki kural birden çiğneniyor: ana GND ≥ 2,5 mm / GÜÇ TELİ ve "1,5 mm altında bakır yok".<br>• Boğaz kart kenarından 1 mm içeride. Kenar kesilirken ya da asit fazla yerse koparsa TB2.2 boşta kalır ve hoparlör susar. DRC bunu yakalayamaz. | • `.kicad_pcb` 39367–39369: dolgunun alt kenarı y = 125, x 178,05 → 213,25.<br>• 39404–39416: D2.2 boşluk sınırı, alt noktası y = 123,6005.<br>• 35153–35173: D2-A izi.<br>• 35409–35453: C25-Pad2 izi.<br>• 39391–39400: TB2.1 ve R3.2 sınırları.<br>• 39450–39452 ve 38300: C25.1 yanındaki şerit (x 212,2) ve dolgu dış sınırı (x 214).<br>• `ONCEKI_RAPOR.md` 68–70: v12'de TB2.2 → T9 GÜÇ teli vardı. | • TB2.2 adasını ana GND'ye kalın kabloyla bağlayın: bir GÜÇ teli (Ø3,2 / 1,3 mm delik) ekleyin. Örneğin adanın içinden (≈191; 114) doğudaki dolguya ya da TB1.2/C7 adasına yatay bir tel. Yer uygunluğunu kontrol edin.<br>• Ya da D2-A izini, ada ile doğu arasında ≥ 3,1 mm bırakacak biçimde yeniden yönlendirin.<br>• C25.1 yanındaki 1,8 mm şeridi de bir GÜÇ teliyle atlatın. |
-| 2 | ÖNEMLİ | **Dört oval pedde iz "uzun uçtan" girmiyor.** Kural: iz pede ucundan girer ve ped ucunda biter.<br>• U1.1: iz batıdan, yandan girip ped merkezinde (79,44; 81,5) bitiyor.<br>• U1.5: iz doğudan, yandan girip merkezde (87,18; 73,88) bitiyor.<br>• U1.8: iz uzun uçtan giriyor ama merkeze (79,44; 73,88) kadar uzanıyor.<br>• D2.2: iz çapraz geliyor ve pedin yan kenarında (192,01; 120,26) bitiyor; iz ucu ped dışına taşıyor (x 193,0 > 192,07).<br>• U1.1, U1.5 ve U1.8'de iz ucu ile komşu ped (U1.2 / U1.6 / U1.7) arası tam **0,80 mm**. İz 0,06 mm kaydırılarak sınırda tutulmuş. README 25 bu durumu "0,74 mm kalırdı" diye tarif ediyor; kayan iz ancak 0,80'e çıkıyor.<br>• Doğru girişler: U1.3, U1.6, U1.7 ve TR1.1. | • 35177–35189 (U1.1)<br>• 35513–35541 (U1.5)<br>• 35321–35333 (U1.8)<br>• 35161–35165 (D2.2)<br>• Doğru örnekler: 34238–34239, 34598–34599, 34718–34719, 35241–35242 | İzleri ped ucunda bitirin: U1.1 için y = 83,1, U1.5 ve U1.8 için y = 72,28, D2.2 için y = 119,4. Uç pinlerde (1, 5, 8) iz dışarıdan dikey gelebilir. |
-| 3 | KÜÇÜK | **"T12" etiketi T3'e daha yakın.** Etiket (193; 24,8). T3 teli y = 23'te (1,8 mm uzakta), T12 teli y = 27'de (2,2 mm). Montajcı kalın T3 kablosunun yerine ince teli takabilir. | 33295–33297, 33373–33387 | Etiketi T12'nin güneyine, ≈(193; 29) civarına taşıyın. T6 etiketiyle çakışmamasına dikkat edin. |
-| 4 | KÜÇÜK | **README ile kart uyuşmuyor.** README 28'de "U2.3 pininden aşağı sabit GND saplaması" yazıyor. Kartta böyle bir iz yok: GND alt-yüz izlerinin toplamı 32,4 mm ve U2.3 çevresinde hiç GND izi yok. U2.3'e dolgu alttan yaklaşık 3,5 mm genişlikle bağlanıyor; bu yeterli. | • GND izleri: 33621–33764<br>• `ag_iz_genislikleri.tsv` 5 | README'yi düzeltin. |
-| 5 | NOT | **TDA2003 geri besleme kolu 2,0 mm. İstisnayı uygun buluyorum.**<br>• R25 = 220 Ω olduğundan bu koldan geçen akım tepe değerde ≈ 6 V / 222 Ω ≈ 27 mA. 2,0 mm fazlasıyla yeter.<br>• İz kart kenarından 1,12 mm, U2.2'den 0,98 mm uzakta.<br>• Hoparlör yolunun tamamı 2,5 mm: U2.4 → C25 → J2.T/R → TB2. Zobel kolu da (R27.1) 2,5 mm. | 34766–34821 | Bilgi amaçlı. |
-| 6 | NOT | **Gürültü / yerleşim.**<br>• Giriş zinciri x < 61'de: J1.T (40,75; 103,5) → R5 → Q1. Güç katı x > 140'ta. Aradaki mesafe iyi.<br>• Ancak Q1-G ağı 64,1 mm uzun, çünkü R6 (1 MΩ) Q1'den çok uzakta (46,5; 28,5). Yüksek empedanslı geyt düğümü uğultu toplamaya yatkın.<br>• Q1-D ağı da 122,8 mm. | • `ag_iz_genislikleri.tsv` 39–40<br>• `pedler.tsv` 84, 140–141 | İleride R6'yı Q1'in yanına alın. |
-| 7 | NOT | **U1.7 izi DIP satırlarının arasından geçiyor.** BYPASS izi y = 77,48'de, U1.8'e 0,80 mm, U1.1'e 1,22 mm uzakta. Bu "pinler arası" yasağına girmiyor (komşu pinlerin arası değil), ama kart üzerindeki en dar noktalardan biri. | 34717–34730 | Asitten sonra büyüteçle kontrol edin. |
-| 8 | NOT | **J2.S GND'ye bağlı değil.** J2.S, R28 (10 Ω) ve R29 (330 Ω) üzerinden bağlı; bu şemadan geliyor. Jak gövdesi metal bir panele ve oradan J1'in GND'sine değerse R29 kısa devre olur ve kulaklığa tam çıkış gelir. | `netlist.net` 6086–6105 | Montajda J2'nin panelden yalıtıldığından emin olun. |
+| 1 | **ÖNEMLİ** | **D2.2 altında 1,40 mm GND şeridi duruyor.**<br>• D2.2'nin boşluk halkasının alt ucu y = 123,60'ta, dolgunun alt sınırı y = 125'te; aradaki bakır 1,40 mm.<br>• Bu, kullanıcının "1,5 mm altında bakır YOK (GND kaplamasının en dar şeridi dahil)" kuralını çiğniyor.<br>• README 28'deki "kartta 1,5 mm altında bakır yok" ifadesi yanlış.<br>• Artık tek yol olmadığı için kopması TB2.2'yi boşta bırakmaz. | • `.kicad_pcb` 39530–39535: D2.2 halkası, alt nokta y = 123,6005.<br>• 39512–39513: dolgu alt kenarı y = 125.<br>• 38421: `min_thickness 1.5` var ama şerit dolguda kalmış. | • Kaplama sınırını D2 bölgesinde y ≈ 123'e çekin, ya da D2 altına bir kural alanı (keepout) koyun.<br>• Dolguyu yeniden doldurup DRC'yi tekrar çalıştırın. |
+| 2 | **ÖNEMLİ** | **U1.5'te C14 izi pedin uzun kenarına yandan biniyor.**<br>• C14.1'den inen 2,0 mm iz x = 88,5'te y 61,5 → 73,88 arasında uzanıyor; bakırı x 87,5–89,5.<br>• U1.5 pedi x 86,32–87,92 aralığında.<br>• Sonuç: iz, pedin doğu kenarıyla y ≈ 72,3–74,9 boyunca 0,42 mm üst üste biniyor. Kavşak noktası (88,5; 73,88) pedin yanında.<br>• Alttan giren kısa parça ((87,12; 76,48) → 75,48) kuralın şeklini sağlıyor, ama iz yine de pede yandan değiyor.<br>• Aynı ağ olduğu için DRC bunu görmez. README 5'teki "U1.5 düzeltildi (ovalkontrol.py)" ifadesi yalnız iz uçlarını denetlemiş görünüyor (bu bir tahmin). | • `.kicad_pcb` 35641–35672: dört C14-Pad1 parçası.<br>• `pedler.tsv` 172: U1.5 (87,12; 73,88), ped 1,6 × 3,6. | • Dikey izi x ≥ 89,7'ye kaydırın (ped kenarı 87,92 + 0,8 boşluk + 1,0 yarım iz).<br>• Kavşağı y ≈ 77,5'e, satır arasına indirip pede yalnız alttan girin.<br>• Ya da C14 → R9 → U1.5 bağlantısını tümüyle alt uçtan yapın. |
+| 3 | KÜÇÜK | **"T14" etiketi T3'e daha yakın** (önceki #3'ün aynısı). Etiket (193; 24,8). T3 GÜÇ teli y = 23'te (1,8 mm uzakta), T14 teli y = 27'de (2,2 mm). Montajcı kalın T3 kablosunun yerine ince teli takabilir. | • 33295–33297: etiket.<br>• 33406–33419: iki tel. | Etiketi T14'ün güneyine, ≈(193; 29) civarına taşıyın. "T6 GÜÇ" etiketi (191; 29,8) ile çakışmamasına dikkat edin. |
+| 4 | KÜÇÜK | **Ana elektrolitik C1'in (2200 µF, /V12) GND'si yalnız bir ince tele bağlı.**<br>• C1.2, kendi küçük dolgu adasında (x 133–155, y 36–62). Bu adada başka GND pedi yok.<br>• Adanın tek çıkışı T11 zil teli: 1,0 mm, delik 0,9; R17.2 (U2.3 adası) ile bağlantı.<br>• Brifteki "ana GND dönüşü" listesinde C1 yok, ama C1'in dalgalanma akımı bu telden geçiyor ve tek lehim noktası koparsa C1 boşta kalır.<br>• README T11'i GÜÇ teli değil "ZORUNLU" olarak işaretlemiş. | • `.kicad_pcb` 40186–40246: C1 adası.<br>• 33390–33395: T11 teli.<br>• 33718–33787: C1.2 → (143,5; 40) izi.<br>• README 62 | T11'i GÜÇ teli yapın (Ø3,2 / 1,3 mm delik, ≥ 0,5 mm² kablo) ya da yanına ikinci bir tel ekleyin. |
+| 5 | KÜÇÜK | **Net-(J2-PadS) 2,5 mm.** Kural "geri kalan her şey 2,0 mm" diyor; bu ağ README 24'teki 2,5 mm listesinde de yok. Zararı yok (J2.S pedi 3,0 mm > 2,5), ama kural ve belgeyle tutarsız. | • `ag_iz_genislikleri.tsv` 34<br>• `.kicad_pcb` 35577–35598 | Ya 2,0 mm'ye indirin ya da README'ye istisna olarak yazın (kulaklık dönüş yolu). |
+| 6 | NOT | **T3 GÜÇ teli bir darboğaza bağlanıyor.**<br>• T3'ün doğu ucu (204; 23), U2 çıkış izinin kuzeydoğusundaki köşe bölgede.<br>• Bu bölge hoparlör adasına (ada 5) yalnız C25.1 yanındaki 1,8 mm kenar şeridiyle (x 212,2 → 214) bağlı.<br>• Kural ihlali yok (1,8 ≥ 1,5) ve asıl yol (T6, T7, T15) kalın. Ama T3'ün "güç katı GND akımını taşır" notu abartılı. | • 39645–39653: x 211,55 / 212,2 sınırları.<br>• 33406–33411: T3 teli. | Bilgi amaçlı. İsterseniz README notunu "yedek yol" diye düzeltin. |
+| 7 | NOT | **TDA2003 geri besleme kolu 2,0 mm. İstisnayı uygun buluyorum.**<br>• Yol: U2.4 → y 11,6 → x 169,16 → R25.2.<br>• R25 = 220 Ω; tepe akım ≈ 6 V / 222 Ω ≈ 27 mA. 2,0 mm fazlasıyla yeter.<br>• İz kart kenarından 1,12 mm, U2.2'den 0,98 mm uzakta.<br>• C25-Pad1'in geri kalanı 2,5 mm: 53,7 + 24,7 = 78,4 mm, tablodaki toplamla tutarlı. | 34846–34871, 34838–34902 | — |
+| 8 | NOT | **Gürültü / yerleşim.**<br>• Giriş zinciri x < 61'de: J1.T (40,75; 103,5) → R5 → Q1 (49; 71,5). Güç katı x > 140'ta. Aradaki mesafe iyi.<br>• Q1-G 64,1 mm uzun, çünkü R6 (1 MΩ) (46,5; 28,5)'te.<br>• Ayrıca C1'in dönüşü (#4) U2.3 adasına R17.2 noktasından giriyor. R17 ton yığınının, R24 ise TDA girişinin GND'si; ikisi de aynı adada. | • `pedler.tsv` 84, 139–142, 104, 120<br>• `ag_iz_genislikleri.tsv` 41 | İleride R6'yı Q1'in yanına alın. #4 düzeltilirse C1 telini doğrudan U2.3/C7 bölgesine götürün. |
+| 9 | NOT | **U1.7 (BYPASS) izi DIP satırlarının arasından geçiyor** (y 77,48). U1.8'e 0,80 mm, U1.1'e 1,22 mm uzakta. Komşu pinlerin arasından geçmediği için yasağa girmiyor, ama kartın en dar noktalarından biri. | 34798–34812 | Asitten sonra büyüteçle kontrol edin. |
+| 10 | NOT | **Kural dosyasında jak pedleri için kenar alt sınırı 0,1 mm** ("On panel jaklari kenar"). Brifte istisna 0,2 mm olarak geçiyor. Gerçek değer 0,2 mm: J2.S pedinin alt kenarı 125,8, kart kenarı 126. | • `amfi_yeni.kicad_dru` 15–17<br>• `pedler.tsv` 69 | Kural dosyasını 0,2 mm'ye çekmek tutarlılık sağlar. |
 
 ## 4. Doğru bulunanlar
 
-- **Netlist ↔ ped:** 50 ağın tamamı eşleşiyor.
-  - GND ağında 36 düğüm var; kartta da 36 GND pedi var.
-  - Brifin istediği U1, U2, Q1, J1, J2, RV1–RV4, D1, D2, C1, C7, C25, TB1, TB2 ve F1'in bütün pedleri doğru ağda.
-  - J2.RN boşta.
+- **Netlist ↔ ped:**
+  - 50 ağın tamamı eşleşiyor. GND ağında 36 düğüm var, kartta da 36 GND pedi var.
+  - Brifin istediği U1, U2, Q1, J1, J2, RV1–RV4, D1, D2, C1, C7, C25, TB1, TB2 ve F1'in bütün pedleri doğru ağda. J2.RN boşta.
 - **U1 (LM386):**
-  - Pin–ağ: 1 = R8-Pad1, 2 = GND, 3 = P2 (+IN), 4 = GND, 5 = C14-Pad1 (OUT), 6 = /V2, 7 = BYPASS, 8 = C11-Pad2.
-  - Dizilim: pin 4'ün karşısında pin 5; üstten bakışta saat yönünün tersine sıralı.
-  - Pedlerin gerçek yönü 1,6 × 3,6 (pad açısı 90°), uzun kenar satıra dik.
-- **U2 (TDA2003):** 1 = U2-+, 2 = U2--, 3 = GND, 4 = C25-Pad1, 5 = /V12. Pedler 2,6 × 3,4; aynı sıradakiler arası 0,8 mm, çaprazdakiler arası ≈ 0,76 mm (DRU istisnası 0,7).
-- **Q1:** 1 = G, 2 = S, 3 = D. Hem netlist hem ayak izi pin numaraları tutarlı; pedler arası 1,09 mm. README'deki BF245 bacak sırası uyarısı yerinde (NXP'de 1 = D).
-- **Elektrolitikler:** 12 elektrolitiğin hepsinde ped 1 (+, yuvarlatılmış dikdörtgen) DC olarak yüksek tarafta.
+  - Pin–ağ: 1 = R8-Pad1 (GAIN), 2 = GND (−IN), 3 = P2-Pin_1 (+IN), 4 = GND, 5 = C14-Pad1 (OUT), 6 = /V2, 7 = BYPASS, 8 = C11-Pad2 (GAIN).
+  - Pedler 1,6 × 3,6; uzun kenarları satıra dik.
+- **U2 (TDA2003):** 1 = U2-+, 2 = U2--, 3 = GND, 4 = C25-Pad1, 5 = /V12. Pedler 2,6 × 3,4.
+- **Q1 (BF245B):** 1 = G (49; 71,5), 2 = S (46,46; 68,96), 3 = D (49; 66,42). Netlistteki pin işlevleri (G_1, S_2, D_3) ve serigrafideki G/S/D yazıları tutarlı.
+- **Elektrolitikler:** 12 elektrolitiğin hepsinde ped 1 (+, yuvarlatılmış dikdörtgen) DC olarak yüksek tarafta: C1, C3, C5, C7, C8, C9, C11, C12, C14, C22, C23, C25.
 - **Diyotlar:**
-  - D1: K = /V12, A = P5; besleme sırası TB1 → F1 → P4 → anahtar → P5 → D1.
-  - D2: K = GND, solda.
+  - D1: K = /V12, A = P5.
+  - D2: K = GND, sol ped (188,73).
 - **Teller:**
-  - 14 tel, 28 delik. Her telin iki ucu aynı ağdaki bir deliğe oturuyor.
-  - Hepsi yatay ya da dikey, en uzunu 21 mm, toplam 161,3 mm (`istatistik.json` ile tutarlı).
-  - Kesişme ya da başka telin deliğinin üstünden geçme yok.
-  - Tellerin yakınındaki gövdeleri tek tek ölçtüm (U1 soketi, C1, C2, C13, R16, R17, R20, R26, JP1, pot gövdeleri); temas yok.
-- **İz genişlikleri:**
-  - /V12, /V3, besleme hattı (TB1-Pin_1, P4, D1-A), C25-Pad2, TB2-Pin_1: 2,5 / 2,5.
-  - /V2 2,5; yalnız U1.6'ya giren son 1 mm 2,0.
-  - Diğer bütün sinyal ağları 2,0 / 2,0.
-  - Pedler izden geniş. En dar fark J2.R: 2,6 mm ped, 2,5 mm iz.
-- **TB1.2 ↔ C7.2 ↔ U2.3 yolu:**
-  - TB1.2 ile C7.2 aynı dolgu adasında. En dar yer C24.2 yanında, ≈ 4,6 mm.
-  - U2.3'e dolgu ≈ 3,5 mm genişlikle bağlanıyor.
-  - Bu iki ada T6 GÜÇ teli ile, yedekte T12 ile birbirine bağlı.
-- **DRC / ERC:** DRC'de 207 kayıt var, hepsi `silk_*`; `unconnected_items` ve `schematic_parity` boş. ERC'de hata yok.
+  - 17 tel, 34 delik. Her telin iki ucunda aynı ağdan bir delik var.
+  - Hepsi yatay ya da dikey, en uzunu 21 mm; birbirini kesen ya da başka telin deliğinin üstünden geçen yok.
+  - Halka: delikler 0,85 mm, GÜÇ telleri 0,95 mm.
+  - 85 parçanın 85'inde de F.Cu gövde yasak alanı var (35777–38411) ve DRC temiz. Ayrıca T1, T3, T5–T7, T10–T17 için gövde ve ped mesafelerini elle ölçtüm. En yakınları: T7 deliği ile TB1 gövdesi 0,35 mm; T1 delikleri ile pot gövdeleri 0,7 mm.
+- **Sabit genişlik:**
+  - İz genişliği yalnız 2,0 ve 2,5 mm.
+  - /V12, /V3, TB1-Pin_1, P4, D1-A, C25-Pad2 ve TB2-Pin_1 baştan sona 2,5 mm.
+  - /V2'de tek 2,0 mm parça U1.6'ya giren son 1 mm (34678).
+  - Pedler izden geniş. En dar farklar: U2.4/U2.5 2,6 > 2,5; J2.R 2,6 > 2,5.
+- **Oval ped girişleri ve boşluklar:** U1.1, U1.3, U1.6, U1.7, U1.8, D2.2 ve TR1.1'de iz uzun uçtan giriyor. İz ucu ile komşu ped arası 0,81–0,95 mm.
+- **GND dönüş yolu:**
+  - TB2.2 → (ada 5) → T7 + T15 GÜÇ → TB1.2/C7.2 adası → T6 GÜÇ (+ T14) → U2.3 adası.
+  - U2.3 adası V12 izleriyle (x = 193 ve C7.1 köşegeni) ayrılmış; poligon 40247–40358.
+- **DRC / ERC:**
+  - DRC'de 207 kayıt, hepsi `silk_*`.
+  - Yok sayılan kontroller README 37–39 ile tutarlı.
+  - `.drl` (09:27:38) ve DRC (09:27:40) aynı kart üzerinde.
+  - ERC'de 122 uyarı, hepsi `lib_symbol_issues`.
 - **Diğer:**
-  - Kenar: kart (30; 9,48)–(215; 126), dolgu sınırı 1 mm içeride.
-  - Halka: en küçük 0,4 mm (oval pedler, J2.RN).
-  - Ön panel sırası korunmuş.
-  - `.drl` (09:01:08) ve DRC (09:01:10) aynı kart üzerinde.
-  - Lazer SVG'si aynalı (`scale(-1 1)`).
+  - Kenar: kart (30; 9,48)–(215; 126), kaplama 1 mm içeride. `min_thickness` 1,5, boşluk 0,8.
+  - En küçük halka 0,4 mm (oval pedler, J2.RN).
+  - Lazer SVG'si aynalı (`scale(-1`).
+  - Ön panel sırası korunmuş: J1 42, RV4 64, RV1 86, (SW1 kablo), RV2 129, RV3 153, J2 ≈175, D2 190.
 
 ## 5. Doğrulanamayanlar
 
-- **Kartın geri kalanındaki dolgu boğazları:** 1,5 mm altındaki boğazları yalnız güç yolu boyunca aradım. Başka 1,5 mm altı nokta olup olmadığını bütün kart için tarayamadım. Bulgu #1'deki 1,40 mm'lik boğaz, KiCad'in `min_thickness 1.5` ayarına rağmen dolguda duruyor. Bu yüzden dolguyu yeniden doldurup DRC'yi tekrar çalıştırmanızı öneririm.
-- **Soğutucu ve TO-220 gövdesinin T3 / T6 tellerine mesafesi:** `parca-gorselleri/` klasörü pakette yok.
-- **Veri sayfaları:** BF245B ve TDA2003'ün fiziksel bacak sırasını ve PJ-324M'nin gövde malzemesini (metal mi, plastik mi) dosyalardan doğrulayamadım.
-- **Lazer çıktısı:** 1000 dpi PNG'yi ve PDF'lerin ölçeğini incelemedim.
-- **`sema.pdf`:** Açmadım. Şemanın değişmediğini netlist eşleşmesine ve `schematic_parity: []` kaydına dayanarak söylüyorum.
-- **KiCad DRC:** Kendim çalıştıramadım. `drc.json`'a ve elle yaptığım ölçümlere dayanıyorum.
+- **Kaplamanın geri kalanındaki darboğazlar:** 1,5 mm altını yalnız güç ve dönüş yolu ile D2/C25 çevresinde aradım; 11 dolgu adasının hepsini taramadım.
+- **TB1/C7 adasının poligonu:** Bu adanın (T6, T7, T14 ve T15'in batı uçları) dolgu poligonunu tek tek okumadım. Sürekliliğini iz geometrisinden çıkardım; bunu `unconnected_items: []` ve önceki raporun "C24.2 yanında ≈4,6 mm" ölçümü destekliyor.
+- **Soğutucu:** Ayak izindeki soğutucu çizimi kart içine y 9,48 → 15,98 kadar giriyor ve U2.2/U2.4 pedlerinin üst kısmıyla örtüşüyor. Gerçek soğutucunun pedlere ya da tellere değip değmediğini `parca-gorselleri/` olmadan doğrulayamadım.
+- **Uç bloklarının kablo girişi:** TB1 ve TB2'de kablonun hangi yönden girdiğini ve F1, J2 ve D2'ye çarpıp çarpmadığını doğrulayamadım.
+- **Veri sayfaları:** BF245B ve TDA2003'ün fiziksel bacak sırasını ve PJ-324M'nin gövde malzemesini dosyalardan doğrulayamadım.
+- **Baskı çıktıları:** Lazer PDF'lerinin ölçeğini ve 1000 dpi PNG'yi incelemedim. `sema.pdf`'yi açmadım; şemanın değişmediğini netlist eşleşmesine ve `schematic_parity: []` kaydına dayanarak söylüyorum.
+- **KiCad DRC:** Kendim çalıştıramadım (bu oturumda kabuk erişimi yoktu). `drc.json`'a ve elle yaptığım ölçümlere dayanıyorum.

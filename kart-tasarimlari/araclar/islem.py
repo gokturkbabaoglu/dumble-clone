@@ -22,6 +22,7 @@ SABIT = os.environ.get('SABIT', '0') == '1'      # v12-final: sabit iz 2,0 / 2,5
 TEL_HV = SABIT or os.environ.get('TEL_HV', '0') == '1'
 if SABIT:
     POWER |= {'/V2', '/V3'}
+    POWER.discard('Net-(J2-PadS)')   # kulaklık dönüşü (R28/R29) hoparlör yolu değil: 2,0
 
 
 def net_w(net):

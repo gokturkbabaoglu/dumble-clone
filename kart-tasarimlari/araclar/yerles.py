@@ -33,6 +33,8 @@ W_GUC = float(os.environ.get('W_GUC', '4'))
 # 2. adım: sinyal akışı bölgeleri {ref: [x0, y0, x1, y1]} — parça merkezi dışarı çıktıkça mm başına K_BOLGE ceza
 BOLGE = json.load(open(os.environ['BOLGE'])) if os.environ.get('BOLGE') else {}
 K_BOLGE = float(os.environ.get('K_BOLGE', '20'))
+K_RAY = float(os.environ.get('K_RAY', '0'))
+RAY_Y0, RAY_Y1 = float(os.environ.get('RAY_Y0', '10')), float(os.environ.get('RAY_Y1', '126'))
 for _n in SENS:
     NET_W.setdefault(_n, 2.0)
 
@@ -212,6 +214,12 @@ def cost(parts):
             if a[0] < c[2] + 0.5 and c[0] < a[2] + 0.5 and a[1] < c[3] + 0.5 and c[1] < a[3] + 0.5:
                 ov += 1
     zon = 0.0
+    if K_RAY > 0:   # ray düzeni: GND pedleri aşağı (ön panel GND rayı), besleme pedleri yukarı (besleme rayı)
+        for pd in pads:
+            if pd[2] == 'GND':
+                zon += K_RAY / K_BOLGE * max(0.0, RAY_Y1 - pd[1]) / 10.0
+            elif pd[2] in ('/V12', '/V2', '/V3'):
+                zon += K_RAY / K_BOLGE * max(0.0, pd[1] - RAY_Y0) / 10.0
     if BOLGE:
         for r_, (zx0, zy0, zx1, zy1) in BOLGE.items():
             q = parts.get(r_)

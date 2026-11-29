@@ -2,7 +2,7 @@
 
 Üretim: 2026-11-29 · Durum: **HOLD** (baskı denenmedi)
 
-v12-final (1. adım), inceleme düzeltmeleri: oval pedlerin hepsinde iz pede uzun ucundan girip ped ucunda bitiyor (U1.1, U1.5, U1.8, D2.2 düzeltildi; ovalkontrol.py ile denetlendi); hoparlör GND'si (TB2.2): LED izinin (D2-A) dikey parçası zil teline çevrildi, TB2.2 adası doğudaki geniş kaplamayla birleşti, bu ada TB1/C7 adasına iki GÜÇ teliyle bağlandı (sağ kenardaki 1,8 mm şerit artık tek yol değil). Kart 185×116,5 mm (v12 ile aynı boy): küçültme 92–112 mm denendi, sabit genişlikle tam bağlı kart çıkmadı.
+v12-final (1. adım), 2. inceleme düzeltmeleri: U1.5'e C14 izi artık pedin yanına değmeden satır arasından gelip ped ucundan giriyor (ovalkontrol.py yandan temas da denetliyor; 8 giriş, 0 hata). D2 altındaki 1,40 mm kaplama boğazı kaldırıldı (D2 altına dolgu yasağı). Kulaklık dönüşü Net-(J2-PadS) 2,0 mm (hoparlör yolu değil). Tel etiketleri kendi teline belirgin biçimde daha yakın. AÇIK KALANLAR: (1) C1 (2200 µF) GND'si tek zil teline bağlı — (143,5; 40)–(153,5; 40) teli; kalın kablo ya da ikinci tel sığmadı; montajda iki ucunu da ölçün. (2) GND kaplamasında pedlerin/montaj deliklerinin kenar şeridiyle buluştuğu yerlerde 1,5 mm'den ince çıkmaz sivri uçlar var (araclar/darserit.py: 8 küçük bölge, 0,17–0,7 mm², bağlantı taşımıyor). (3) Kural dosyasında jak pedi kenar alt sınırı 0,1 mm; gerçek en yakın değer 0,2 mm (J2.S). Kart 185×116,5 mm: küçültme 92–112 mm denendi, sabit genişlikle tam bağlı kart çıkmadı.
 
 ## Özet
 
@@ -10,7 +10,7 @@ v12-final (1. adım), inceleme düzeltmeleri: oval pedlerin hepsinde iz pede uzu
 |---|---|
 | Kart boyutu | 185.0 × 116.5 mm |
 | En ince alt iz | 2.0 mm |
-| İz genişliği dağılımı (uzunluk) | 2.0 mm: %71.1, 2.5 mm: %28.9 |
+| İz genişliği dağılımı (uzunluk) | 2.0 mm: %72.8, 2.5 mm: %27.2 |
 | ≥ 2 mm iz oranı | %100.0 |
 | Atlama teli | 17 tel (17 düz parça, toplam 193 mm), 34 tel deliği (Ø2,6 mm ped / 0,9 mm delik; GÜÇ tellerinde Ø3,2 / 1,3 mm) |
 | DRC | 0 ihlal, 0 bağlantısız, şema eşliği 0 |

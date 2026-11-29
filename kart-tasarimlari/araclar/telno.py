@@ -34,6 +34,8 @@ for i, (nl, mn, a, c, guc) in enumerate(ws, 1):
             hit += sum(1 for (p0, p1) in SEGS if TK.seg_box_dist(p0, p1, box) < 0.3)
             own = TK.seg_box_dist(a, c, box)
             hit += sum(1 for (p0, p1) in SEGS if (p0, p1) != (a, c) and TK.seg_box_dist(p0, p1, box) <= own + 0.5)   # başka tele daha yakın olmasın
+            own_c = TK.seg_pt(*a, *c, px, py)   # etiket MERKEZİ de kendi teline belirgin biçimde daha yakın olsun
+            hit += sum(1 for (p0, p1) in SEGS if (p0, p1) != (a, c) and TK.seg_pt(*p0, *p1, px, py) < own_c + 1.0)
             hit += sum(1 for (vx, vy) in VIAS if TK.seg_box_dist((vx, vy), (vx, vy), box) < 1.6)
             sc = hit * 10 + abs(off) * 0.1 + abs(al)
             if best is None or sc < best[0]:

@@ -314,7 +314,7 @@ def ust_uste(P, base):
 
 SABIT = os.environ.get('SABIT', '0') == '1'
 GUC_AG = {'/V12', '/V2', '/V3', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pad1)',
-          'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)', 'Net-(J2-PadS)'}
+          'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)'}
 
 
 def _snap(L, G=0.5):
