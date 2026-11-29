@@ -240,3 +240,11 @@ v12-final commitli (43e4b49), dokunulmuyor. Yeni plan:
   - Tel dağılımı: GND 4, geri kalanı sinyal geçişi (NO_GND=0 ile GND telleri 7–11'den 4'e indi).
   - araclar/ikinci.sh: TOP dışarıdan verilebilir (TOP=1 ile ikinci geçiş tel de önerebiliyor).
 - a2: aynı ayar (NO_GND=0, COSTS 8,15), yeni yerleşim tohumları 81–86.
+
+## Gece planı (2026-11-30 01:05, kullanıcı: "hepsini değerlendir, uygun parçaları atlama gibi kullan")
+1. a2 (NO_GND=0, tohum 81–86) bitince en iyileri elle tamamla (aday_c64 yöntemi).
+2. Şematik yerleşim denemesi: parçalar şematik konumlarından ölçeklenir, ön panel sabit, aynı yönlendirme → kaç tel çıkıyor (kullanıcının sorusu: "şematiği kopyala-yapıştır").
+3. Parçayı atlama gibi kullanmak: eksenel direnç/diyot/film kondansatörün iki bacağı arasından (gövde altından) alt yüz izi geçirmek. Gerekirse eksenel parçaların bacak aralığı büyütülür (10,16 → 12,7/15,24 mm; ayak deseni değişir, şematik ve malzeme listesi aynı). Yerleşimde "köprü parça" gibi kullanılacak.
+4. En iyi tam bağlı aday → v13/ (deney dışı, commitli) + bağımsız inceleme.
+5. Sabah raporu DURUM.md'de.
+Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
