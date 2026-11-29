@@ -1,7 +1,7 @@
 #!/bin/bash
 # ikinci.sh KLASOR : bitmiş kartta eksik bağlantılar için ikinci Freerouting geçişi (mevcut izler sabit, yalnız alt yüz)
 A=$(dirname $(readlink -f $0)); d=$1
-export SABIT=1 IKINCI=1 TOP=0 NO_GND=1 NECK_UM=2500 NECKDOWN=true KANAL=
+export SABIT=1 IKINCI=1 TOP=${TOP:-0} NO_GND=1 NECK_UM=2500 NECKDOWN=true KANAL=
 cp $d/amfi_yeni.kicad_pcb $d/ikinci_once.kicad_pcb
 [ "$SADECE_AL" = 1 ] || python3 $A/yonlendir.py export $d 2>&1 | grep -i "dsn:"
 [ "$SADECE_AL" = 1 ] || python3 $A/yonlendir.py run $d ${COSTS:-10,20} ${GECIS:-60} 2 2>&1 | grep bitti

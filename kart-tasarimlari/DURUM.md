@@ -232,3 +232,11 @@ v12-final commitli (43e4b49), dokunulmuyor. Yeni plan:
   - b64'ün açığı: U2.3 + C23.2 GND adası ana dolgudan kopuk (U2 izleri arasında kapalı; adaya geçiş deliği sığmıyor, sonradan tel eklenemiyor).
 - a1c: b64 yerleşimi sabit, U2.3 → C23.2 → C6.2 GND yolu yönlendirmeden önce sabit 2,5 mm iz (YOL); FR tohumu 64/65/66.
   - yonlendir.py: YOL sıfır uzunluklu parçaları atlıyor. adim4/run.sh: YOL dışarıdan verilebilir.
+- a1c sonuç: c64 1 açık (/V12: C2.1–R1.1 adası), 0 ihlal, 19 tel; c65 3 açık; c66 6 açık. U2 GND adası sorunu YOL ile çözüldü.
+- c64 elle tamamlandı → **deney/adim4/aday_c64: DRC 0/0/0, telkural 0 ihlal, dar 0, 19 tel (232 mm)**. Yeni topolojide ilk tam bağlı kart.
+  - /V12 köprüsü: B.Cu (163,45)→(163,41.5) + geçiş, dikey tel x=163 41.5→34.5, geçiş + B.Cu →(167.13,34.5).
+  - Köprünün yolundaki çapraz GND izi (160.1,37.34)→(171.98,49.22)→(178.5,42.7) silindi; GND dolgu üzerinden bağlı kalıyor.
+  - RV2.2'nin iki paralel telinden 25 mm'lik olanı gereksizdi, silindi (20 → 19 tel).
+  - Tel dağılımı: GND 4, geri kalanı sinyal geçişi (NO_GND=0 ile GND telleri 7–11'den 4'e indi).
+  - araclar/ikinci.sh: TOP dışarıdan verilebilir (TOP=1 ile ikinci geçiş tel de önerebiliyor).
+- a2: aynı ayar (NO_GND=0, COSTS 8,15), yeni yerleşim tohumları 81–86.
