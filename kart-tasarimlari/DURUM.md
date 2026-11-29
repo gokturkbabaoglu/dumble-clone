@@ -217,3 +217,12 @@ Gözlemler:
   2. Kenarda GND çerçevesi topolojisi (sabit R25/U2 üst kenara yakın, zor).
   3. v12-final'de kalmak.
 - Karar bekleniyor. Yeni tur başlatılmadı.
+
+## Yeni aşamalar (2026-11-29, kullanıcı: "v12 kenarda dursun, yeni aşamalara devam")
+v12-final commitli (43e4b49), dokunulmuyor. Yeni plan:
+- 4. aşama: yöntemi değiştir. Şimdiye kadar GND yönlendirilmiyordu (NO_GND=1), kaplama sonradan adalara bölünüp tel ile yamanıyordu.
+  - a1: GND de Freerouting ile izle yönlendirilir (NO_GND=0), geçişleri yönlendirici baştan planlar. deney/adim4/a1.
+  - Olmazsa: önce GND ağacı + güç, sabitlenir; sinyaller ikinci geçişte (IKINCI=1).
+  - Olmazsa: kenarda GND çerçevesi; U2/R25 üst kenar sabitliği gevşetilir (ön panel sabit kalır).
+- 5. aşama: en iyi tam bağlı aday yeni klasöre (v13/), DRC + telkural + bağımsız inceleme. Tel hedefi ≤8; ulaşılamazsa en az tel.
+- 6. aşama: rapor (DURUM.md + klasör README).
