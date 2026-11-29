@@ -155,6 +155,8 @@ def export(d):
         poly = [(xa, ya), (xa, yb), (xb, yb), (xb, yb2)]
         X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
         for (p0, p1) in zip(poly, poly[1:]):
+            if math.dist(p0, p1) < 0.01:
+                continue
             kac.append(['YOL', na, p0[0], p0[1], p1[0], p1[1], w_])
             t = t.replace('  (wiring\n', '  (wiring\n    (wire (path B.Cu %d  %d %d  %d %d)(net "%s")(type fix))\n'
                           % (int(w_ * 1000), X(p0[0]), Y(p0[1]), X(p1[0]), Y(p1[1]), na), 1)

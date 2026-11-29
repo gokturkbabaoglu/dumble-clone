@@ -228,3 +228,7 @@ v12-final commitli (43e4b49), dokunulmuyor. Yeni plan:
 - 6. aşama: rapor (DURUM.md + klasör README).
 - a1 sonuç (tohum 63/71/64): 5–6 açık, 11–13 tel. GND açıkları 1–3'e indi, ama Freerouting her birinde 7 bağlantıyı bitiremedi (tel maliyeti 750–1000 yüksek). a71'de bitirme adımında IndexError (segs[-1]) görüldü, aday yine üretildi.
 - a1b: aynı, COSTS=8,15 (tel maliyeti düşük).
+- a1b sonuç: b64 1 açık, 0 ihlal, 17 tel; b71 6 açık/13 tel; b63 6 açık/16 tel.
+  - b64'ün açığı: U2.3 + C23.2 GND adası ana dolgudan kopuk (U2 izleri arasında kapalı; adaya geçiş deliği sığmıyor, sonradan tel eklenemiyor).
+- a1c: b64 yerleşimi sabit, U2.3 → C23.2 → C6.2 GND yolu yönlendirmeden önce sabit 2,5 mm iz (YOL); FR tohumu 64/65/66.
+  - yonlendir.py: YOL sıfır uzunluklu parçaları atlıyor. adim4/run.sh: YOL dışarıdan verilebilir.
