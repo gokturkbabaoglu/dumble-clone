@@ -128,10 +128,11 @@ def ek(d, p1, p2, r1=6.0, r2=12.0):
     i1, i2 = island_of(b, *p1), island_of(b, *p2)
     def grid(isl, ctr, R):
         n = int(R)
-        return [q for q in ((ctr[0] + gx, ctr[1] + gy) for gx in range(-n, n + 1) for gy in range(-n, n + 1))
+        return [q for q in ((round(ctr[0]) + gx, round(ctr[1]) + gy) for gx in range(-n, n + 1) for gy in range(-n, n + 1))
                 if math.dist(q, ctr) <= R and on_copper(b, *q, VIA_D / 2 + 0.05) and island_of(b, *q) == isl]
     ga, gc = grid(i1, p1, r1), grid(i2, p2, r2)
-    cands = sorted((math.dist(x, y), x, y) for x in ga for y in gc if 2 * VIA_D <= math.dist(x, y) <= TK.TEL_MAX)
+    cands = sorted((math.dist(x, y), x, y) for x in ga for y in gc if 2 * VIA_D <= math.dist(x, y) <= TK.TEL_MAX
+                   and (not TK.TEL_HV or abs(x[0] - y[0]) < 0.01 or abs(x[1] - y[1]) < 0.01))
     print('ek: aday', len(cands), 'ada', i1, i2)
     for n, (Lq, x, y) in enumerate(cands[:150]):
         if try_wire(P, x, y, base):
@@ -230,7 +231,7 @@ def main(d):
             pts = []
             for gx in range(-20, 21):
                 for gy in range(-20, 21):
-                    q = (ctr[0] + gx * 1.0, ctr[1] + gy * 1.0)
+                    q = (round(ctr[0]) + gx * 1.0, round(ctr[1]) + gy * 1.0)
                     if on_copper(b, *q, VIA_D / 2 + 0.05) and island_of(b, *q) == isl:
                         pts.append(q)
             return pts
@@ -239,6 +240,8 @@ def main(d):
         for a2 in ga:
             for c2 in gc:
                 Lq = math.dist(a2, c2)
+                if TK.TEL_HV and abs(a2[0] - c2[0]) > 0.01 and abs(a2[1] - c2[1]) > 0.01:
+                    continue
                 if 2 * VIA_D <= Lq <= TK.TEL_MAX and min(math.dist(a2, a), math.dist(a2, c), math.dist(c2, a), math.dist(c2, c)) >= VIA_D + 1.0:
                     cands.append((Lq, a2, c2))
         cands.sort()

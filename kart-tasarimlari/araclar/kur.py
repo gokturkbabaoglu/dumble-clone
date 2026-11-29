@@ -23,6 +23,9 @@ MM = pcbnew.FromMM
 # Guc: besleme ve hoparlör akım yolu.
 GUC = ['/V12', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pad1)',
        'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)', 'Net-(J2-PadS)']
+if os.environ.get('SABIT', '0') == '1':   # v12-final: V2/V3 de güç (2,5 mm); ince sınıf yok (W_INCE=2,0)
+    GUC += ['/V3'] + ([] if os.environ.get('V2_DAR', '0') == '1' else ['/V2'])   # V2 2,0 ile yönlenir (U1.6), sabitle 2,5'e çıkarır
+    os.environ.setdefault('W_INCE', '2.0')
 INCE_REFS = ('U1', 'TR1', 'D2')
 W_DEF, W_INCE, W_GUC = (float(os.environ.get(v, d)) for v, d in (('W_DEF', 2.0), ('W_INCE', 1.5), ('W_GUC', 2.5)))
 CLR = 0.8
@@ -68,6 +71,7 @@ def write_project(dst, classes, assign):
     json.dump(pro, open(os.path.join(dst, NAME + '.kicad_pro'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
 
 
+DRU_RN = '0.1' if os.environ.get('SABIT', '0') == '1' else '0.3'   # v12-final: R pedi 2,6 mm (RN boşta, köprü zararsız)
 DRU = """(version 1)
 (rule "Genel bosluk"
   (constraint clearance (min 0.8mm)))
@@ -81,13 +85,16 @@ DRU = """(version 1)
   (constraint track_width (min 0.5mm)))
 (rule "On panel jak cevresi kenar"
   (condition "A.intersectsCourtyard('J1') || A.intersectsCourtyard('J2')")
-  (constraint edge_clearance (min 0.5mm)))
+  (constraint edge_clearance (min JAKKENARmm)))
 (rule "On panel jaklari kenar"
   (condition "A.Parent == 'J1' || A.Parent == 'J2' || B.Parent == 'J1' || B.Parent == 'J2'")
   (constraint edge_clearance (min 0.1mm)))
 (rule "J2 RN bosta pin"
   (condition "(A.Parent == 'J2' && A.Pad_Number == 'RN') || (B.Parent == 'J2' && B.Pad_Number == 'RN')")
   (constraint clearance (min 0.3mm)))
+(rule "TDA2003 capraz pedler (kullanici ped olcusu 2,6x3,4)"
+  (condition "A.Parent == 'U2' && B.Parent == 'U2'")
+  (constraint clearance (min 0.7mm)))
 (rule "Halka"
   (constraint annular_width (min 0.35mm)))
 """
@@ -170,7 +177,7 @@ def main(dst, placement_file=None):
         elif refs & set(INCE_REFS):
             assign[n] = 'Ince'
     write_project(dst, [('Default', W_DEF), ('Guc', W_GUC), ('Ince', W_INCE)], assign)
-    open(os.path.join(dst, NAME + '.kicad_dru'), 'w').write(DRU)
+    open(os.path.join(dst, NAME + '.kicad_dru'), 'w').write(DRU.replace('JAKKENAR', '0.2' if os.environ.get('SABIT', '0') == '1' else '0.5').replace("(min 0.3mm)))\n(rule \"TDA", "(min " + DRU_RN + "mm)))\n(rule \"TDA"))
 
     old = pcbnew.LoadBoard(os.path.join(SRC, NAME + '.kicad_pcb'))
     pcb_path = os.path.join(dst, NAME + '.kicad_pcb')

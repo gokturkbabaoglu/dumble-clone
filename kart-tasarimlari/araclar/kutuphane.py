@@ -37,7 +37,42 @@ def shift_graphics(fp, dx, dy=0):
         g.Move(d)
 
 
+SABIT = os.environ.get('SABIT', '0') == '1'   # v12-final kuralları (2026-11-29)
+
+
+def edit_sabit(name, fp):
+    """v12-final: 2,54 mm aralıklı parçalarda oval ped 1,6x3,6 (uzun kenar bacak sırasına dik), TDA2003 2,6x3,4."""
+    P = pads(fp)
+    OV = pcbnew.PAD_SHAPE_OVAL
+    if name.startswith('DIP-8'):
+        for p in P.values():
+            set_pad(p, 3.6, 1.6, OV, drill=0.8)
+        return 'Oval ped 3,6x1,6 mm (uzun kenar sıraya dik), delik 0,8; sıradaki pedler arası 0,94 mm.'
+    if name.startswith('Potentiometer_Bourns_3296W'):
+        for p in P.values():
+            set_pad(p, 1.6, 3.6, OV, drill=0.8)
+        return 'Oval ped 1,6x3,6 mm (uzun kenar sıraya dik), delik 0,8; pedler arası 0,94 mm.'
+    if name.startswith('TO-220-5'):
+        for p in P.values():
+            set_pad(p, 2.6, 3.4, OV)
+        return 'Oval ped 2,6x3,4 mm (aynı sırada 0,8 mm, çaprazda ~0,76 mm boşluk: kullanıcı ped ölçüsü, DRU istisnası).'
+    if name.startswith('PJ-324M'):
+        set_pad(P['RN'], 2.4, 3.2)
+        set_pad(P['R'], 2.6, 3.4)
+        return 'R pedi 2,6x3,4 mm (2,5 mm hoparlör izinden geniş), RN 2,4x3,2; RN boşta, R-RN boşluğu istisna.'
+    note = edit_eski(name, fp)
+    if name.startswith('LED_D5.0mm'):
+        for p in P.values():
+            set_pad(p, 1.6, 3.6, OV, drill=0.8)
+        note = note.replace('Ped 1,74x3,2 mm (2,54 mm aralıkta 0,8 mm boşluk).', 'Oval ped 1,6x3,6 mm (uzun kenar sıraya dik), pedler arası 0,94 mm.')
+    return note
+
+
 def edit(name, fp):
+    return edit_sabit(name, fp) if SABIT else edit_eski(name, fp)
+
+
+def edit_eski(name, fp):
     """Ayak izine göre değişiklik. Dönüş: açıklamaya eklenecek not."""
     P = pads(fp)
     if name.startswith('DIP-8'):

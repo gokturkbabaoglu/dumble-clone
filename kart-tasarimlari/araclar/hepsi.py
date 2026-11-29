@@ -37,16 +37,21 @@ def drc(d):
 
 def finish(d, ses):
     sh(PY, os.path.join(A, 'islem.py'), 'al', d, ses)
+    if os.environ.get('SABIT', '0') == '1':
+        print(sh(PY, os.path.join(A, 'islem.py'), 'ovalucu', d).strip().splitlines()[-1], flush=True)
     t = sh(PY, os.path.join(A, 'islem.py'), 'teller', d)
     sh(PY, os.path.join(A, 'telkural.py'), 'sil', d)
     tm0 = sh(PY, os.path.join(A, 'islem.py'), 'tamamla', d, 'gndsiz')
-    sh(PY, os.path.join(A, 'islem.py'), os.environ.get('GENISLET', 'genislet2'), d)
+    sh(PY, os.path.join(A, 'islem.py'), 'sabitle' if os.environ.get('SABIT', '0') == '1' else os.environ.get('GENISLET', 'genislet2'), d)
     sh(PY, os.path.join(A, 'islem.py'), 'kaplama', d)
     tm = sh(PY, os.path.join(A, 'islem.py'), 'tamamla', d)
     sh(PY, os.path.join(A, 'islem.py'), 'buda', d)
-    e2 = dict(os.environ, IT_TUR='6', IT_R='6')
-    sh(PY, os.path.join(A, 'islem.py'), 'itele', d, env=e2)
-    sh(PY, os.path.join(A, 'islem.py'), 'genislet2', d)
+    if os.environ.get('SABIT', '0') == '1':   # v12-final: itele yok, sabit genişlik
+        sh(PY, os.path.join(A, 'islem.py'), 'sabitle', d)
+    else:
+        e2 = dict(os.environ, IT_TUR='6', IT_R='6')
+        sh(PY, os.path.join(A, 'islem.py'), 'itele', d, env=e2)
+        sh(PY, os.path.join(A, 'islem.py'), 'genislet2', d)
     sh(PY, os.path.join(A, 'islem.py'), 'kaplama', d)
     st = json.loads(sh(PY, os.path.join(A, 'islem.py'), 'istatistik', d).strip().splitlines()[-1])
     r = drc(d)
@@ -60,6 +65,8 @@ def finish(d, ses):
 
 def score(r):
     thin = sum(v for k, v in r['genislik_dagilimi_yuzde'].items() if float(k) < 2.0)
+    if os.environ.get('SABIT', '0') == '1':
+        thin = 5 * r.get('dar_iz', 0)
     return (r['baglantisiz'] + r.get('tel_ihlal', 0), r['ihlal'] + r['esleme'], r.get('tel_toplam_mm', 0) + 3 * r['gecis_deligi'] + 2 * thin)
 
 

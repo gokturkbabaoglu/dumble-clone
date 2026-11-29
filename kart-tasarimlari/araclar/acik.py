@@ -92,7 +92,7 @@ def try_wire(P, net, a, c, base, sa=None, sc=None):
     b2.Add(t)
     for q, s in ((a, sa), (c, sc)):
         if s:
-            t = pcbnew.PCB_TRACK(b2); t.SetStart(V(*q)); t.SetEnd(V(*s)); t.SetWidth(FM(2.0)); t.SetLayer(pcbnew.B_Cu); t.SetNet(n); b2.Add(t)
+            t = pcbnew.PCB_TRACK(b2); t.SetStart(V(*q)); t.SetEnd(V(*s)); t.SetWidth(FM(2.5 if (SABIT and net in GUC_AG) else 2.0)); t.SetLayer(pcbnew.B_Cu); t.SetNet(n); b2.Add(t)
     pcbnew.ZONE_FILLER(b2).Fill(b2.Zones()); b2.Save(P)
     rows, bad = TK.check(P); r = drc(P)
     if not bad and iyi(r, base):
@@ -312,6 +312,25 @@ def ust_uste(P, base):
     return base
 
 
+SABIT = os.environ.get('SABIT', '0') == '1'
+GUC_AG = {'/V12', '/V2', '/V3', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pad1)',
+          'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)', 'Net-(J2-PadS)'}
+
+
+def _snap(L, G=0.5):
+    """yatay/dikey tel için adayları ızgaraya oturt: (nokta, saplama) — saplama yoksa asıl nokta saplama olur"""
+    out = {}
+    for x, s in L:
+        q = (round(x[0] / G) * G, round(x[1] / G) * G)
+        if q not in out:
+            out[q] = (q, s if s is not None else (x if math.dist(x, q) > 1e-6 else None))
+    return list(out.values())
+
+
+def _hv(x, y):
+    return abs(x[0] - y[0]) < 0.01 or abs(x[1] - y[1]) < 0.01
+
+
 def main(d):
     P = os.path.join(d, 'amfi_yeni.kicad_pcb')
     base = drc(P)
@@ -334,7 +353,7 @@ def main(d):
             B = [x for x in B if x.m_Uuid.AsString() not in ida]
             dc = sorted((math.dist(x, y), x, y) for x in anchors(A) for y in anchors(B) if math.dist(x, y) <= IZ_MAX)
             for L, x, y in dc[:40]:
-                for w in (2.0, 1.5):
+                for w in (((2.5,) if net in GUC_AG else (2.0,)) if SABIT else (2.0, 1.5)):
                     r = try_track(P, net, x, y, w, base)
                     if r:
                         print(f'acik: alt iz {net} {w} mm {[round(v,2) for v in x]} -> {[round(v,2) for v in y]} {L:.1f} mm; kalan bag {r[1]}')
@@ -346,7 +365,11 @@ def main(d):
                 break
             for X, Y in ((A, B), (B, A)):
                 for q, fixed in loose_vias(b, X):
-                    ys = sorted((math.dist(q, y), y) for y in samples(b, Y) if 2 * VD <= math.dist(fixed, y) <= TK.TEL_MAX - 0.1)
+                    sy = samples(b, Y)
+                    if TK.TEL_HV:   # öteki uçla aynı hizaya oturt (0,4 mm içindekiler)
+                        sy = [(fixed[0], y[1]) if abs(y[0] - fixed[0]) < 0.4 else (y[0], fixed[1]) for y in sy
+                              if abs(y[0] - fixed[0]) < 0.4 or abs(y[1] - fixed[1]) < 0.4]
+                    ys = sorted((math.dist(q, y), y) for y in sy if 2 * VD <= math.dist(fixed, y) <= TK.TEL_MAX - 0.1)
                     for L, y in ys[:DENEME // 2]:
                         r = try_move(P, q, fixed, y, base)
                         if r:
@@ -355,7 +378,8 @@ def main(d):
                             break
                     if done:
                         break
-                    sp = sorted((math.dist(fixed, g), g, pc) for g, pc in stub_spots(b, net, Y) if 2 * VD <= math.dist(fixed, g) <= TK.TEL_MAX - 0.1)
+                    sp = sorted((math.dist(fixed, g), g, pc) for g, pc in stub_spots(b, net, Y) if 2 * VD <= math.dist(fixed, g) <= TK.TEL_MAX - 0.1
+                                and (not TK.TEL_HV or _hv(fixed, g)))
                     print(f'acik: saplamali aday {len(sp)}')
                     for L, g, pc in sp[:DENEME]:
                         r = try_move(P, q, fixed, g, base, pc, net)
@@ -371,7 +395,10 @@ def main(d):
                 break
             pa = [(x, None) for x in samples(b, A)] + stub_spots(b, net, A)
             pb = [(y, None) for y in samples(b, B)] + stub_spots(b, net, B)
-            cands = sorted(((math.dist(x, y), x, y, sx, sy) for x, sx in pa for y, sy in pb if 2 * VD <= math.dist(x, y) <= TK.TEL_MAX - 0.1), key=lambda c: (c[0], c[3] is not None, c[4] is not None))
+            if TK.TEL_HV:
+                pa, pb = _snap(pa), _snap(pb)
+            cands = sorted(((math.dist(x, y), x, y, sx, sy) for x, sx in pa for y, sy in pb if 2 * VD <= math.dist(x, y) <= TK.TEL_MAX - 0.1
+                            and (not TK.TEL_HV or _hv(x, y))), key=lambda c: (c[0], c[3] is not None, c[4] is not None))
             print(f'acik: {net} kume {len(A)}/{len(B)} aday {len(cands)}', f'en kisa {cands[0][0]:.1f}' if cands else '')
             seen = []
             k = 0

@@ -67,7 +67,8 @@ def paket(d, prev=None):
             shutil.copytree(src, os.path.join(o, 'parca-gorselleri'))
     if prev and os.path.exists(prev):
         shutil.copy(prev, os.path.join(o, 'ONCEKI_RAPOR.md'))
-    shutil.copy(os.path.join(A, 'BRIF.md'), os.path.join(o, 'BRIF.md'))
+    brif = 'BRIF_v12f.md' if os.environ.get('SABIT', '0') == '1' else 'BRIF.md'
+    shutil.copy(os.path.join(A, brif), os.path.join(o, 'BRIF.md'))
     print('paket:', o)
 
 

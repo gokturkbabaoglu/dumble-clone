@@ -146,3 +146,21 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
   - 185×96 en iyi iki deneme: k16_r4 (0 ihlal / 1 bağlantısız) ve k16_r7 (0 / 2). Yalnız KiCad dosyaları, DRC, yerleşim, route; log ve ara kartlar yok.
   - Bütün turların `ozet.tsv` dosyaları (`ozetler/<tur>.tsv`) ve `guc_tohum.json`.
 - Kök `README.md` güncellendi: v12 durumu, v1–v12 sürüm tablosu, klasörler, sıradaki adımlar.
+
+## 29 Kasım 05:30– — gece akışı, 1. adım (v12-final)
+Kurallar YAPILACAKLAR.md'de. Tüm yeni davranış `SABIT=1` ortam değişkeniyle açılıyor (eski sürümlerin araçları değişmedi).
+- `kutuphane.py`: U1/TR1/D2 oval ped 1,6×3,6 (uzun kenar sıraya dik, delik 0,8), U2 2,6×3,4, J2.R 2,6×3,4.
+- `kur.py`: V2/V3 güç sınıfında (2,5); ince sınıf yok. DRU: U2 kendi pedleri arası 0,7 (2,6×3,4 pedlerde çapraz boşluk ~0,76),
+  J2 RN istisnası 0,1, jak çevresi kenar 0,2 (J2.S pedi zaten kenara 0,25).
+- `islem.py ovalucu` (yeni): Freerouting oval/U2 pedlerine daraltarak (neckdown) bağlanır; ovalucu daralan kuyruğu siler / izi ped
+  içine uzatır / gerekirse eksen yönünde ped ucuna giren yeni yol çizer. Neden: 2,0 mm iz oval pedin merkezine giderse komşu pede
+  0,74 mm kalıyor; iz ped ucunda (merkezden ≥1,56 mm) bitmeli.
+- `islem.py sabitle` (yeni, genislet2 yerine): her iz ağının sabit genişliğinde (güç 2,5 / sinyal 2,0; V2→U1.6 son parça 2,0).
+- Teller yalnız yatay/dikey: tamamla (`hv_pairs`), guctel, acik; telkural çapraz teli ihlal sayar.
+- tamamla'ya "bakır + tel" (iki yönlü bakır taşkını + tek yatay/dikey tel) eklendi.
+- `sikistir.py`: v12 yerleşimini dikeyde sıkıştırır (yönler/sıra/X aynı, ön panel sabit). `v12f.sh`, `v12f_bitir.sh`, `v12f_turbitir.sh`.
+- yonlendir `KACIS="REF:PIN:dx:dy"`: pinden sabit kaçış izi (U2.1/U2.2 sola).
+- Son işlemde ped büyütme ve damla kapalı (oval ped ve tek genişlik kuralını bozarlar).
+- DİKKAT: çalışan bir bash betiğini düzenlemek onu bozar; turlar betiğin kopyasından çalışıyor (deney/v12f/tN/run.sh).
+- Sonuçlar (bitirmeden sonra): 185×100 ve altı 14–18 açık bağlantı; 108 mm 6; 112 mm 3; 116 mm 3. Sık kalan açıklar U2 çevresi
+  (U2.1 girişi, U2.4 çıkışı, hoparlör çıkışı).

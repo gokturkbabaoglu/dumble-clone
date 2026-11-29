@@ -44,13 +44,25 @@ def main(d, note):
     L.append('')
     L.append('## Kurallar (kullanıcı) ve uygulanışı\n')
     L.append('- Şema ve parça listesi değişmedi: `amfi_yeni.kicad_sch` kaynaktan aynen kopyalandı; DRC şema eşliği 0.')
-    L.append('- Boşluk ≥ 0,8 mm (genişletmede önce ≥ 1,0 mm denendi), kenar ≥ 1 mm, halka ≥ 0,35 mm (`amfi_yeni.kicad_dru`).')
-    L.append('- İzler 1,5 mm ile yönlendirildi, sonra sığan yerde genişletildi: besleme/hoparlör ağları için hedef 3,0 mm, diğerleri 2,5 mm; sığmayan yerlerde daha ince kalır (gerçek değerler: `inceleme/ag_iz_genislikleri.tsv`).')
+    SAB = os.environ.get('SABIT', '0') == '1'
+    if SAB:
+        L.append('- Boşluk ≥ 0,8 mm, kenar ≥ 1 mm, halka ≥ 0,35 mm (`amfi_yeni.kicad_dru`).')
+        L.append('- **Sabit iz genişliği** (boğum yok, her iz baştan sona tek genişlik): güç izleri 2,5 mm (V12, V2, V3, besleme girişi TB1→F1→anahtar→D1, TDA2003 çıkışı → C25 → hoparlör/J2/TB2), geri kalan her şey 2,0 mm. İstisnalar: V2\'nin U1.6 pedine giren son parçası 2,0 mm; TDA2003 geri besleme kolu U2.4 → R25 (akımı ihmal edilir, hoparlör yolu değil) 2,0 mm, U2\'nin üst sırasının üstünden geçer.')
+        L.append('- 2,54 mm aralıklı parçalarda (U1 DIP-8, TR1 3296W, D2 LED) **oval ped 1,6×3,6 mm**, uzun kenarı bacak sırasına dik; iz 2,0 mm kalır ve pede **uzun ucundan** girer (iz ucu ped merkezinden ~1,6 mm uzakta, ped ucunda biter; merkeze kadar giderse komşu pede 0,74 mm kalırdı). Pinler arasından iz geçmez.')
+        L.append('- TDA2003 (U2) pedi 2,6×3,4 mm oval; aynı sıradaki pedler arası 0,8 mm, çaprazda ~0,76 mm (DRU istisnası 0,7 mm — kullanıcının verdiği ped ölçüsünden). Diğer bütün pedler bağlandıkları izden geniş (J2.R 2,6 mm > 2,5 mm hoparlör izi).')
+        L.append('- Damla birleşimi (teardrop) ve sonradan ped büyütme bu sürümde YOK (tek genişlik ve oval ped kuralı).')
+    else:
+        L.append('- Boşluk ≥ 0,8 mm (genişletmede önce ≥ 1,0 mm denendi), kenar ≥ 1 mm, halka ≥ 0,35 mm (`amfi_yeni.kicad_dru`).')
+    if not SAB:
+        L.append('- İzler 1,5 mm ile yönlendirildi, sonra sığan yerde genişletildi: besleme/hoparlör ağları için hedef 3,0 mm, diğerleri 2,5 mm; sığmayan yerlerde daha ince kalır (gerçek değerler: `inceleme/ag_iz_genislikleri.tsv`).')
     L.append('- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince dolgu şeridi 1,5 mm — kartta 1,5 mm altında bakır yok —, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı sabit GND saplaması (yönlendirmede 2 mm ayrılır, sonra genişletilebilir): sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.')
-    L.append('- Teller üst yüzde (F.Cu) çizili. Kural: her tel TEK düz parça, en fazla 25 mm; hiçbir komponente (gövde + pedler + bacaklar) değmez, altından/üstünden geçmez (`araclar/telkural.py` ile denetlendi).\n')
+    L.append('- Teller üst yüzde (F.Cu) çizili. Kural: her tel TEK düz parça' + (', **yalnız yatay ya da dikey**' if SAB else '') + ', en fazla 25 mm; hiçbir komponente (gövde + pedler + bacaklar) değmez, altından/üstünden geçmez (`araclar/telkural.py` ile denetlendi).\n')
     L.append('## Bilinçli DRC istisnaları\n')
     L.append('- J1/J2 ön panel jak pedleri kart kenarına 1 mm\'den yakın (jak gövdesi panele dayanıyor; fiziksel zorunluluk).')
-    L.append('- J2 (PJ-324M) R–RN pedleri arası < 0,8 mm: RN boşta pin; köprü olsa da devre değişmez.')
+    L.append('- J2 (PJ-324M) R–RN pedleri arası < 0,8 mm' + (' (R pedi 2,6 mm\'ye büyüdü, ~0,15 mm)' if SAB else '') + ': RN boşta pin; köprü olsa da devre değişmez.')
+    if SAB:
+        L.append('- Jak çevresi (J1/J2 courtyard içi) bakır–kenar 0,2 mm: J2.S pedi zaten kenara ~0,25 mm; pede giren iz de o bölgede.')
+        L.append('- U2 (TDA2003) kendi pedleri arası 0,7 mm (çapraz komşu ~0,76 mm).')
     MISM = len(L); L.append('')
     L.append('- Ayrıca yok sayılanlar: `missing_courtyard` (vida delikleri ve tel pedleri gibi gövdesiz öğeler), `track_not_centered_on_via` (tel deliğine bağlanan alt saplama eksenden kayık ama bakırla tam örtüşüyor), `footprint_filters_mismatch` / `footprint_type_mismatch` (kütüphane meta verisi; şema eşliğini etkilemez).')
     shared = []; thick = set()
@@ -84,7 +96,10 @@ def main(d, note):
     L.append('## Montaj notları (ayak izi geometrisi değişenler)\n')
     L.append('- **Q1 BF245B (TO-92) — DİKKAT, bacak sırası:** şema sembolü G-S-D (1=G, 2=S, 3=D); kartta pedlerin yanında **G / S / D** yazar. BF245\'in bacak sırası üreticiye göre değişir (NXP/Philips BF245A/B/C: düz yüz önde 1=D, 2=S, 3=G). Takmadan önce elinizdeki parçanın veri sayfasına bakın ve **D bacağını D pedine, G bacağını G pedine** takın; gerekirse transistörü 180° çevirin. S her zaman ortadaki (2,54 mm geriye bükülen) bacaktır. Üçgen dizilim, ped Ø2,5 mm.')
     L.append('- **Küçük elektrolitikler (Ø5 / Ø6,3):** bacak aralığı 3,5 mm (bacaklar hafifçe açılır). Ayak izi adları şemayla eşleşsin diye eski adlarıyla duruyor.')
-    L.append('- DIP-8, 3296W trimer ve LED: 2,54 mm aralıkta ped 1,74 mm (aradaki boşluk tam 0,8 mm).\n')
+    if SAB:
+        L.append('- DIP-8 (U1), 3296W trimer (TR1) ve LED (D2): oval ped 1,6×3,6 mm, delik 0,8 mm (pedler arası 0,94 mm). LED: K (kısa bacak) SOLDA.\n')
+    else:
+        L.append('- DIP-8, 3296W trimer ve LED: 2,54 mm aralıkta ped 1,74 mm (aradaki boşluk tam 0,8 mm).\n')
     L.append('## Atlama telleri (fiziksel tel bazında, üstten bakış, mm)\n')
     L.append('Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil teli). Montajdan sonra her GND telinin iki ucunu multimetreyle kontrol edin. Uçların ikisi de geçiş deliği; teller düz (büküm yok). Tel numaraları `06-teller-ustten.pdf` içinde tellerin yanında yazar.\n')
     L.append('| # | Ağ | Uç 1 | Büküm noktaları | Uç 2 | Uzunluk | Not |\n|---|---|---|---|---|---|---|')

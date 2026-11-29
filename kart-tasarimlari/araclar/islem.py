@@ -18,6 +18,19 @@ EDGE_CLR = 1.0
 JUMPER_W = 1.0           # telin kartta çizilen genişliği (zil teli + yalıtım ≈ 1 mm)
 POWER = {'/V12', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pad1)',
          'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)', 'Net-(J2-PadS)'}
+SABIT = os.environ.get('SABIT', '0') == '1'      # v12-final: sabit iz 2,0 / 2,5, yalnız yatay-dikey tel
+TEL_HV = SABIT or os.environ.get('TEL_HV', '0') == '1'
+if SABIT:
+    POWER |= {'/V2', '/V3'}
+
+
+def net_w(net):
+    """sabit iz genişliği: güç 2,5, diğerleri 2,0"""
+    return 2.5 if net in POWER else 2.0
+
+
+def hv(a, c, tol=0.02):
+    return abs(a[0] - c[0]) < tol or abs(a[1] - c[1]) < tol
 
 
 def P(d):
@@ -74,12 +87,39 @@ def cmd_al(d, ses):
                 q = pd.GetPosition()
                 t = pcbnew.PCB_TRACK(b); t.SetStart(q); t.SetEnd(pcbnew.VECTOR2I(q.x + MM(dx), q.y + MM(dy)))
                 t.SetLayer(pcbnew.B_Cu); t.SetWidth(MM(STUB_W)); t.SetNet(pd.GetNet()); t.SetLocked(True); b.Add(t)
+    kj = os.path.join(os.path.dirname(os.path.abspath(ses)), 'kacis.json')
+    if os.path.exists(kj):
+        for r_, n_, x0_, y0_, x1_, y1_, w_ in json.load(open(kj)):
+            if r_ == 'YOL':   # sabit yol: kilitli (sabitle/ovalucu dokunmaz; genişlik istisnası README'de)
+                ni = b.FindNet(n_); lock = True
+            else:
+                fp = b.FindFootprintByReference(r_)
+                ni = [q for q in fp.Pads() if q.GetNumber() == n_][0].GetNet(); lock = False
+            t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(MM(x0_), MM(y0_))); t.SetEnd(pcbnew.VECTOR2I(MM(x1_), MM(y1_)))
+            t.SetLayer(pcbnew.B_Cu); t.SetWidth(MM(w_)); t.SetNet(ni); t.SetLocked(lock); b.Add(t)
+    # T birleşimi: bir izin ucu aynı ağdaki başka bir izin ORTASINA düşüyorsa o izi böl (KiCad yalnız uçlardan bağlar)
+    trs = [x for x in b.GetTracks() if x.Type() == pcbnew.PCB_TRACE_T]
+    nsplit = 0
+    for e_t in trs:
+        for E in (xy(e_t.GetStart()), xy(e_t.GetEnd())):
+            for s_t in trs:
+                if s_t is e_t or s_t.GetNetname() != e_t.GetNetname() or s_t.GetLayer() != e_t.GetLayer():
+                    continue
+                a_, c_ = xy(s_t.GetStart()), xy(s_t.GetEnd())
+                if min(math.dist(E, a_), math.dist(E, c_)) < 0.01:
+                    continue
+                if seg_pt(*a_, *c_, *E) < 0.01:
+                    n_t = pcbnew.PCB_TRACK(b); n_t.SetStart(pcbnew.VECTOR2I(MM(E[0]), MM(E[1]))); n_t.SetEnd(s_t.GetEnd())
+                    n_t.SetLayer(s_t.GetLayer()); n_t.SetWidth(s_t.GetWidth()); n_t.SetNet(s_t.GetNet()); n_t.SetLocked(s_t.IsLocked()); b.Add(n_t)
+                    s_t.SetEnd(pcbnew.VECTOR2I(MM(E[0]), MM(E[1])))
+                    trs.append(n_t); nsplit += 1
+                    break
     # kırıntılar
     for t in list(b.GetTracks()):
         if t.Type() == pcbnew.PCB_TRACE_T and t.GetLength() < MM(0.01):
             b.Remove(t)
     b.Save(P(d))
-    print('al', ok)
+    print('al', ok, 'T bolme', nsplit)
 
 
 # ---------------------------------------------------------------- teller
@@ -126,7 +166,7 @@ def cmd_teller(d):
         straight = None
         if len(ends) == 2:
             a, c = ends
-            okk = True
+            okk = (not TEL_HV) or hv(a, c)
             for nm, poly in areas:
                 if seg_poly(a, c, poly) < JUMPER_W / 2 + 0.05:
                     okk = False; break
@@ -351,6 +391,197 @@ def cmd_genislet2(d):
     b.Save(P(d))
     print('genislet2:', sum(1 for v in out.values() if not isinstance(v, str)), 'tek tip,',
           {k: v for k, v in out.items() if isinstance(v, str)})
+
+
+def cmd_ovalucu(d):
+    """v12-final: 2,54 mm aralıklı oval pedlerde (U1, TR1, D2) iz pede UZUN UCUNDAN girer.
+    Freerouting'in pede yaklaşırken daralttığı / merkeze giden son parçalar sökülür, yerine ped ucunda
+    (merkezden 1,6 mm) biten 2,0 mm iz konur: düz ya da önce eksen hizasına gelip eksen boyunca giren (2 parça).
+    Uygun yol yoksa eski parçalar yerinde kalır (raporlanır)."""
+    b = load(d)
+    edge = edge_box(b)
+    obs = build_obstacles(b, pcbnew.B_Cu)
+    R_SOK = float(os.environ.get('OVAL_R', '7.0'))
+    OVAL_REFS = os.environ.get('OVAL_REFS', 'U1,TR1,D2,U2').split(',')
+    tr = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == pcbnew.B_Cu and not t.IsLocked()]
+    def ends_at(q):
+        k = (round(q[0], 3), round(q[1], 3))
+        return [t for t in tr if (round(xy(t.GetStart())[0], 3), round(xy(t.GetStart())[1], 3)) == k or
+                (round(xy(t.GetEnd())[0], 3), round(xy(t.GetEnd())[1], 3)) == k]
+    vias = {(round(xy(v.GetPosition())[0], 3), round(xy(v.GetPosition())[1], 3)) for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T}
+    allpads = list(b.GetPads())
+    ok_n, fail = 0, []
+    removed = set()
+    for p in allpads:
+        fp = p.GetParentFootprint()
+        if fp.GetReference() not in OVAL_REFS or p.GetNetname() in ('GND', '') or p.GetNetname().startswith('unconnected'):
+            continue
+        c = xy(p.GetPosition())
+        bb = p.GetBoundingBox()
+        u = (1.0, 0.0) if bb.GetWidth() > bb.GetHeight() else (0.0, 1.0)
+        net = p.GetNetname()
+        EW = 2.0 if fp.GetReference() in ('U1', 'TR1', 'D2') else net_w(net)   # giriş genişliği
+        TIP = max(TM(bb.GetWidth()), TM(bb.GetHeight())) / 2 - 0.2
+        for t0 in [t for t in tr if t.GetNetname() == net and id(t) not in removed and (p.HitTest(t.GetStart()) or p.HitTest(t.GetEnd()))]:
+            if id(t0) in removed:
+                continue
+            # zinciri yürü
+            a0, b0 = xy(t0.GetStart()), xy(t0.GetEnd())
+            near_s = math.dist(a0, c) <= math.dist(b0, c)   # pede bakan uç: merkeze yakın olan
+            cur = b0 if near_s else a0
+            chain = [t0]
+            split = None
+            while math.dist(cur, c) < R_SOK:
+                k = (round(cur[0], 3), round(cur[1], 3))
+                if k in vias:
+                    break
+                if any(q.HitTest(pcbnew.VECTOR2I(MM(cur[0]), MM(cur[1]))) for q in allpads if q is not p):
+                    break
+                nx = [t for t in ends_at(cur) if t not in chain]
+                if len(nx) != 1:
+                    break
+                t1 = nx[0]
+                s1, e1 = xy(t1.GetStart()), xy(t1.GetEnd())
+                far = e1 if math.dist(s1, cur) < 1e-3 else s1
+                if math.dist(far, c) > R_SOK + 0.5:
+                    # parça sınırı aşıyor: R_SOK noktasında böl (kalan kısım yerinde kalır)
+                    lo, hi = 0.0, 1.0
+                    for _ in range(30):
+                        mid = (lo + hi) / 2
+                        X = (cur[0] + (far[0] - cur[0]) * mid, cur[1] + (far[1] - cur[1]) * mid)
+                        if math.dist(X, c) < R_SOK:
+                            lo = mid
+                        else:
+                            hi = mid
+                    X = (round(cur[0] + (far[0] - cur[0]) * hi, 4), round(cur[1] + (far[1] - cur[1]) * hi, 4))
+                    split = (t1, X, far)
+                    cur = X
+                    break
+                chain.append(t1)
+                cur = far
+            Q = cur
+            # daralmamış ve zaten uçtan giren tek parça: dokunma
+            skip = {id(t) for t in chain}
+            obs2 = [o for o in obs if not (o.kind == 'trk' and o.ref in chain)]
+            w_ok = all(TM(t.GetWidth()) >= EW - 1e-6 for t in chain) and \
+                all(clearance_ok(xy(t.GetStart()), xy(t.GetEnd()), TM(t.GetWidth()), net, obs2, 0.8, edge) for t in chain)
+            if w_ok:
+                continue
+            # 1) pedden başlayan dar kuyruk: sonrası geniş iz ve birleşim noktası ped içindeyse kuyruğu sil;
+            #    değilse geniş izin ucunu kendi doğrultusunda ped içine uzat
+            nar = []
+            jp = None
+            pos = a0 if near_s else b0
+            for t in chain:
+                s_, e_ = xy(t.GetStart()), xy(t.GetEnd())
+                far = e_ if math.dist(s_, pos) < 1e-3 else s_
+                if TM(t.GetWidth()) < EW - 1e-6:
+                    nar.append(t); pos = far
+                else:
+                    jp = (t, pos, far); break
+            if nar and jp:
+                W, J, F = jp
+                inside = lambda q: p.HitTest(pcbnew.VECTOR2I(MM(q[0]), MM(q[1])))
+                newJ = None
+                if inside(J):
+                    newJ = J
+                else:
+                    dx, dy = J[0] - F[0], J[1] - F[1]; Lw = math.hypot(dx, dy)
+                    if Lw > 1e-6:
+                        ux_, uy_ = dx / Lw, dy / Lw
+                        sk = {id(W)} | {id(x) for x in nar}
+                        o3 = [o for o in obs if not (o.kind == 'trk' and (o.ref in nar or o.ref == W))]
+                        for k in range(1, 31):
+                            q = (J[0] + ux_ * 0.1 * k, J[1] + uy_ * 0.1 * k)
+                            if inside(q):
+                                if clearance_ok(F, q, TM(W.GetWidth()), net, o3, 0.8, edge):
+                                    newJ = q
+                                break
+                if newJ is not None:
+                    for x in nar:
+                        removed.add(id(x)); b.Remove(x)
+                    obs = [o for o in obs if not (o.kind == 'trk' and o.ref in nar)]
+                    if newJ != J:
+                        if math.dist(xy(W.GetStart()), J) < 1e-3:
+                            W.SetStart(pcbnew.VECTOR2I(MM(newJ[0]), MM(newJ[1])))
+                        else:
+                            W.SetEnd(pcbnew.VECTOR2I(MM(newJ[0]), MM(newJ[1])))
+                        for o in obs:
+                            if o.kind == 'trk' and o.ref == W:
+                                o.a, o.b = xy(W.GetStart()), xy(W.GetEnd()); o.bb = bbox_pts([o.a, o.b], o.w / 2)
+                    ok_n += 1
+                    continue
+            best = None
+            for s in (1, -1):
+                T = (c[0] + s * TIP * u[0], c[1] + s * TIP * u[1])
+                paths = [[Q, T]]
+                for kk in [x * 0.5 for x in range(2, 16)]:
+                    M = (T[0] + s * kk * u[0], T[1] + s * kk * u[1])
+                    paths.append([Q, M, T])
+                    # L: Q -> eksen hizası -> M -> T
+                    paths.append([Q, (M[0], Q[1]), M, T])
+                    paths.append([Q, (Q[0], M[1]), M, T])
+                for pts in paths:
+                    Ltot = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+                    if best and Ltot >= best[0]:
+                        continue
+                    segs = [(pts[i], pts[i + 1]) for i in range(len(pts) - 1) if math.dist(pts[i], pts[i + 1]) > 1e-3]
+                    # son parça eksen boyunca (ya da eksene en çok 30 derece) girmeli
+                    a_, c_ = segs[-1]
+                    vx, vy = c_[0] - a_[0], c_[1] - a_[1]; L_ = math.hypot(vx, vy)
+                    if L_ < 1e-6 or abs(vx * u[0] + vy * u[1]) / L_ < 0.86:
+                        continue
+                    if all(clearance_ok(x, y, EW, net, obs2, 0.8, edge) for x, y in segs):
+                        best = (Ltot, segs)
+            if not best:
+                fail.append(f'{fp.GetReference()}.{p.GetNumber()}'); continue
+            ni = p.GetNet()
+            for t in chain:
+                removed.add(id(t)); b.Remove(t)
+            obs = obs2
+            if split:
+                st_, X_, far_ = split
+                st_.SetStart(pcbnew.VECTOR2I(MM(X_[0]), MM(X_[1]))); st_.SetEnd(pcbnew.VECTOR2I(MM(far_[0]), MM(far_[1])))
+                for o in obs:
+                    if o.kind == 'trk' and o.ref == st_:
+                        o.a, o.b = X_, far_; o.bb = bbox_pts([o.a, o.b], o.w / 2)
+            for x, y in best[1]:
+                nt = pcbnew.PCB_TRACK(b); nt.SetStart(pcbnew.VECTOR2I(MM(x[0]), MM(x[1]))); nt.SetEnd(pcbnew.VECTOR2I(MM(y[0]), MM(y[1])))
+                nt.SetLayer(pcbnew.B_Cu); nt.SetWidth(MM(EW)); nt.SetNet(ni); b.Add(nt)
+                o = Obs(); o.kind = 'trk'; o.net = net; o.a = x; o.b = y; o.w = EW; o.bb = bbox_pts([x, y], EW / 2); o.ref = nt; obs.append(o)
+            ok_n += 1
+    b.Save(P(d))
+    print(f'ovalucu: {ok_n} giris duzeltildi, basarisiz {fail}')
+
+
+def cmd_sabitle(d):
+    """v12-final: her alt yüz izi ağının sabit genişliğine (güç 2,5 / sinyal 2,0) getirilir.
+    Kalın olan inceltilir; ince olan (Freerouting boğumu) sığıyorsa genişletilir, sığmıyorsa raporlanır.
+    İstisna: V2'nin U1.6 pedine değen son parçası 2,0 kalır."""
+    b = load(d)
+    edge = edge_box(b)
+    obs = build_obstacles(b, pcbnew.B_Cu)
+    u16 = None
+    for p in b.GetPads():
+        if p.GetParentFootprint().GetReference() == 'U1' and p.GetNumber() == '6':
+            u16 = p
+    def at_u16(o):
+        return u16 is not None and o.net == '/V2' and any(u16.HitTest(pcbnew.VECTOR2I(MM(q[0]), MM(q[1]))) for q in (o.a, o.b))
+    dar = []
+    trk = [o for o in obs if o.kind == 'trk' and o.net != 'GND' and not o.ref.IsLocked()]
+    for o in trk:   # önce incelt (yer açar)
+        w = 2.0 if at_u16(o) else net_w(o.net)
+        if o.w > w + 1e-6:
+            o.w = w; o.bb = bbox_pts([o.a, o.b], w / 2); o.ref.SetWidth(MM(w))
+    for o in trk:
+        w = 2.0 if at_u16(o) else net_w(o.net)
+        if o.w < w - 1e-6:
+            if clearance_ok(o.a, o.b, w, o.net, obs, 0.8, edge, o):
+                o.w = w; o.bb = bbox_pts([o.a, o.b], w / 2); o.ref.SetWidth(MM(w))
+            else:
+                dar.append((o.net, round(o.w, 2), round(math.dist(o.a, o.b), 1)))
+    b.Save(P(d))
+    print('sabitle: dar kalan', len(dar), dar[:20])
 
 
 def _ang(a, b):
@@ -615,6 +846,33 @@ def near_pairs(A, B, maxd, limit, mind=4.0):
     return [(x[0], x[3], x[4]) for x in out]
 
 
+def hv_pairs(A, B, maxd, limit, mind=4.0, G=0.5):
+    """Yalnız yatay/dikey çiftler: A ve B noktaları G ızgarasına oturtulur, aynı x ya da aynı y olanlar eşlenir.
+    Ped ('PAD') adayları yerinde kalır; ızgaraya oturan nokta (v, stub) olarak döner: stub = asıl nokta (iz parçası)."""
+    def snap(L):
+        out = {}
+        for v, s in L:
+            if s == 'PAD':
+                k = (round(v[0], 3), round(v[1], 3)); out[k] = (v, s); continue
+            q = (round(v[0] / G) * G, round(v[1] / G) * G)
+            st = s if s is not None else (v if math.dist(v, q) > 1e-6 else None)
+            if q not in out:
+                out[q] = (q, st)
+        return list(out.values())
+    A = snap(A); B = snap(B)
+    bx, by = {}, {}
+    for bb in B:
+        bx.setdefault(round(bb[0][0], 2), []).append(bb); by.setdefault(round(bb[0][1], 2), []).append(bb)
+    out = []
+    for a in A:
+        for bb in bx.get(round(a[0][0], 2), []) + by.get(round(a[0][1], 2), []):
+            dd = math.dist(a[0], bb[0])
+            if mind <= dd <= maxd:
+                out.append((dd, a, bb))
+    out.sort(key=lambda x: x[0])
+    return out[:limit]
+
+
 def cmd_tamamla(d, skip_gnd=False):
     b = load(d)
     edge = edge_box(b)
@@ -779,11 +1037,14 @@ def cmd_tamamla(d, skip_gnd=False):
         return out
 
     def inside(q):
-        m = EDGE_CLR + CU_W / 2
+        m = EDGE_CLR + (2.5 if SABIT else CU_W) / 2
         return edge[0] + m <= q[0] <= edge[2] - m and edge[1] + m <= q[1] <= edge[3] - m
 
+    def cw(net):
+        return net_w(net) if SABIT else CU_W
+
     def cu_seg_ok(a, c, net):
-        return clearance_ok(a, c, CU_W, net, obs, 0.8, big_edge)
+        return clearance_ok(a, c, cw(net), net, obs, 0.8, big_edge)
 
     def copper_try(groups, net):
         # önce gruplar arası en kısa düz / L bağlantı (herhangi iki grup)
@@ -879,6 +1140,121 @@ def cmd_tamamla(d, skip_gnd=False):
                 return ((0, gi), segs)
         return None
 
+    def bakir_tel(groups, net, t_net):
+        """iki yönlü: her iki gruptan alt yüz bakır taşkını (en çok CU_FLOOD mm), ulaşılan iki nokta arasında tek yatay/dikey tel"""
+        import heapq
+        G = 0.5
+        FL = float(os.environ.get('CU_FLOOD', '40'))
+        def flood(g, x0, y0, x1, y1):
+            free = {}
+            def okc(k):
+                if k not in free:
+                    q = (x0 + k[0] * G, y0 + k[1] * G)
+                    free[k] = inside(q) and cu_seg_ok(q, q, net)
+                return free[k]
+            starts = {}
+            for s_ in cu_pts(g):
+                k = (int(round((s_[0][0] - x0) / G)), int(round((s_[0][1] - y0) / G)))
+                starts[k] = s_[0]
+            dist = {k: 0.0 for k in starts}; prev = {}
+            pq = [(0.0, k) for k in starts]; heapq.heapify(pq); order = []
+            while pq:
+                dcur, k = heapq.heappop(pq)
+                if dcur > dist.get(k, 1e9):
+                    continue
+                order.append(k)
+                for di, dj, w in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)):
+                    n2 = (k[0] + di, k[1] + dj); nd = dcur + w * G
+                    if nd > FL or n2[0] < 0 or n2[1] < 0 or x0 + n2[0] * G > x1 or y0 + n2[1] * G > y1:
+                        continue
+                    if nd < dist.get(n2, 1e9) and okc(n2):
+                        dist[n2] = nd; prev[n2] = k; heapq.heappush(pq, (nd, n2))
+            return starts, dist, prev, order
+        def path_of(k, starts, prev, x0, y0):
+            cells = [k]
+            while cells[-1] in prev:
+                cells.append(prev[cells[-1]])
+            v = (x0 + k[0] * G, y0 + k[1] * G)
+            if k in starts:
+                return []
+            pts = [v] + [(x0 + c[0] * G, y0 + c[1] * G) for c in cells[1:-1]] + [starts[cells[-1]]]
+            segs = []; i = 0
+            while i < len(pts) - 1:
+                j = len(pts) - 1
+                while j > i + 1 and not cu_seg_ok(pts[i], pts[j], net):
+                    j -= 1
+                if not cu_seg_ok(pts[i], pts[j], net):
+                    return None
+                segs.append((pts[i], pts[j])); i = j
+            return segs
+        best = None
+        for gi in range(1, len(groups)):
+            if time.time() - t_net > float(os.environ.get('TAMAMLA_SN', '120')):
+                break
+            allp = [s_[0] for g in (groups[0], groups[gi]) for s_ in cu_pts(g)]
+            if not allp:
+                continue
+            M_ = FL + 3
+            x0 = math.floor((min(p[0] for p in allp) - M_) / G) * G; y0 = math.floor((min(p[1] for p in allp) - M_) / G) * G
+            x1 = max(p[0] for p in allp) + M_; y1 = max(p[1] for p in allp) + M_
+            SA = flood(groups[0], x0, y0, x1, y1)
+            SB = flood(groups[gi], x0, y0, x1, y1)
+            vok = {}
+            def vcan(k):
+                if k not in vok:
+                    vok[k] = via_ok((x0 + k[0] * G, y0 + k[1] * G), net)
+                return vok[k]
+            bx, by = {}, {}
+            for k in SB[3]:
+                if k in SB[0]:
+                    continue
+                bx.setdefault(k[0], []).append(k); by.setdefault(k[1], []).append(k)
+            nmax = int(TK.TEL_MAX / G)
+            npair = nline = 0
+            for ka in SA[3]:
+                if ka in SA[0]:
+                    continue
+                da = SA[1][ka]
+                if best and da >= best[0]:
+                    break
+                if not vcan(ka):
+                    continue
+                for kb in bx.get(ka[0], []) + by.get(ka[1], []):
+                    L = math.hypot(ka[0] - kb[0], ka[1] - kb[1]) * G
+                    if L < 4.0 or L > TK.TEL_MAX:
+                        continue
+                    tot = da + SB[1][kb] + L
+                    if best and tot >= best[0]:
+                        continue
+                    if not vcan(kb):
+                        continue
+                    npair += 1
+                    va = (x0 + ka[0] * G, y0 + ka[1] * G); vb = (x0 + kb[0] * G, y0 + kb[1] * G)
+                    if not line_ok(va, vb, net):
+                        nline += 1; continue
+                    pa = path_of(ka, SA[0], SA[2], x0, y0); pb = path_of(kb, SB[0], SB[2], x0, y0)
+                    if pa is None or pb is None:
+                        continue
+                    best = (tot, gi, pa, pb, va, vb)
+                if npair > 20000:
+                    break
+            if os.environ.get('BT_DEBUG'):
+                print('bakir_tel', net, gi, 'A', len(SA[3]), 'B', len(SB[3]), 'cift', npair, 'cizgi_red', nline, 'bulundu', bool(best), flush=True)
+        if not best:
+            return None
+        tot, gi, pa, pb, va, vb = best
+        return (0, gi, pa + pb, va, (vb, None), tot)
+
+    def hv_snap(L, G=0.5):
+        out = {}
+        for v, s in L:
+            if s == 'PAD':
+                out[(round(v[0], 3), round(v[1], 3))] = (v, s); continue
+            q = (round(v[0] / G) * G, round(v[1] / G) * G)
+            if q not in out:
+                out[q] = (q, s if s is not None else (v if math.dist(v, q) > 1e-6 else None))
+        return list(out.values())
+
     once = os.environ.get('TAMAMLA_ONCE', '').split(',')
     order = sorted(isl.items(), key=lambda kv: (kv[0] not in once, kv[0]))
     for net, groups in order:
@@ -894,9 +1270,9 @@ def cmd_tamamla(d, skip_gnd=False):
                 ni = b.FindNet(net)
                 for (p0, p1) in segs:
                     t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(MM(p0[0]), MM(p0[1])))
-                    t.SetEnd(pcbnew.VECTOR2I(MM(p1[0]), MM(p1[1]))); t.SetLayer(pcbnew.B_Cu); t.SetWidth(MM(CU_W)); t.SetNet(ni); b.Add(t)
-                    o = Obs(); o.kind = 'trk'; o.net = net; o.a = p0; o.b = p1; o.w = CU_W
-                    o.bb = bbox_pts([p0, p1], CU_W / 2); o.ref = t; obs.append(o)
+                    t.SetEnd(pcbnew.VECTOR2I(MM(p1[0]), MM(p1[1]))); t.SetLayer(pcbnew.B_Cu); t.SetWidth(MM(cw(net))); t.SetNet(ni); b.Add(t)
+                    o = Obs(); o.kind = 'trk'; o.net = net; o.a = p0; o.b = p1; o.w = cw(net)
+                    o.bb = bbox_pts([p0, p1], cw(net) / 2); o.ref = t; obs.append(o)
                     groups[gk]['tracks'].append(t)
                 added.append((net, round(sum(math.dist(*sg) for sg in segs), 1), 'bakir'))
                 g1 = groups.pop(gi)
@@ -910,7 +1286,7 @@ def cmd_tamamla(d, skip_gnd=False):
             for gi in range(1, len(groups)):
                 g1 = groups[gi]
                 B = cands(g1, net, c0)
-                pairs = near_pairs(A, B, TK.TEL_MAX + 0.01, 60000)
+                pairs = (hv_pairs if TEL_HV else near_pairs)(A, B, TK.TEL_MAX + 0.01, 60000)
                 cache = {}
                 for L, a, bb in pairs[:60000]:
                     if best and L >= best[0]:
@@ -921,11 +1297,11 @@ def cmd_tamamla(d, skip_gnd=False):
                     for (v, stub) in (a, bb):
                         if stub == 'PAD':
                             continue
-                        k = (round(v[0], 2), round(v[1], 2))
+                        k = (round(v[0], 2), round(v[1], 2), None if stub is None else (round(stub[0], 2), round(stub[1], 2)))
                         if k not in cache:
                             r = via_ok(v, net)
                             if r and stub is not None:
-                                r = clearance_ok(stub, v, CU_W, net, obs, 0.8, edge)
+                                r = clearance_ok(stub, v, cw(net), net, obs, 0.8, edge)
                             cache[k] = r
                         if not cache[k]:
                             okk = False; break
@@ -934,6 +1310,38 @@ def cmd_tamamla(d, skip_gnd=False):
                     if line_ok(a[0], bb[0], net):
                         best = (L, a, bb, gi)
                         break
+            if not best and TEL_HV and os.environ.get('BAKIR_TEL', '1') == '1':
+                bt = bakir_tel(groups, net, t_net)
+                if bt:
+                    gsrc, gdst, path, v, tgt, Ltot = bt
+                    ni = b.FindNet(net); W_ = cw(net)
+                    for (p0, p1) in path:
+                        tt = pcbnew.PCB_TRACK(b); tt.SetStart(pcbnew.VECTOR2I(MM(p0[0]), MM(p0[1])))
+                        tt.SetEnd(pcbnew.VECTOR2I(MM(p1[0]), MM(p1[1]))); tt.SetLayer(pcbnew.B_Cu); tt.SetWidth(MM(W_)); tt.SetNet(ni); b.Add(tt)
+                        o = Obs(); o.kind = 'trk'; o.net = net; o.a = p0; o.b = p1; o.w = W_; o.bb = bbox_pts([p0, p1], W_ / 2); o.ref = tt; obs.append(o)
+                    for (q, stub) in ((v, None), tgt):
+                        if stub == 'PAD':
+                            for pp in b.GetPads():
+                                if math.dist(xy(pp.GetPosition()), q) < 0.01:
+                                    pp.SetDrillSize(pcbnew.VECTOR2I(MM(1.2), MM(1.2)))
+                                    shared.append(pp.GetParentFootprint().GetReference() + '.' + pp.GetNumber())
+                            vias.append(q); continue
+                        via = pcbnew.PCB_VIA(b); via.SetPosition(pcbnew.VECTOR2I(MM(q[0]), MM(q[1])))
+                        via.SetWidth(MM(VIA_D)); via.SetDrill(MM(VIA_DR)); via.SetNet(ni); b.Add(via); vias.append(q)
+                        o = Obs(); o.kind = 'via'; o.net = net; o.a = q; o.b = q; o.w = VIA_D
+                        o.bb = (q[0] - R, q[1] - R, q[0] + R, q[1] + R); o.ref = via; obs.append(o)
+                        if stub is not None:
+                            tt = pcbnew.PCB_TRACK(b); tt.SetStart(pcbnew.VECTOR2I(MM(stub[0]), MM(stub[1])))
+                            tt.SetEnd(pcbnew.VECTOR2I(MM(q[0]), MM(q[1]))); tt.SetLayer(pcbnew.B_Cu); tt.SetWidth(MM(W_)); tt.SetNet(ni); b.Add(tt)
+                            o = Obs(); o.kind = 'trk'; o.net = net; o.a = stub; o.b = q; o.w = W_; o.bb = bbox_pts([stub, q], W_ / 2); o.ref = tt; obs.append(o)
+                    tt = pcbnew.PCB_TRACK(b); tt.SetStart(pcbnew.VECTOR2I(MM(v[0]), MM(v[1]))); tt.SetEnd(pcbnew.VECTOR2I(MM(tgt[0][0]), MM(tgt[0][1])))
+                    tt.SetLayer(pcbnew.F_Cu); tt.SetWidth(MM(JUMPER_W)); tt.SetNet(ni); b.Add(tt); jl.append((v, tgt[0]))
+                    added.append((net, round(Ltot, 1), 'bakir+tel'))
+                    ga, gb = sorted((gsrc, gdst))
+                    g1 = groups.pop(gb)
+                    for k in groups[ga]:
+                        groups[ga][k] += g1[k]
+                    continue
             bend = None
             if not best and os.environ.get('TEL_KIVRIK', '0') != '1':
                 fails.append(net); break
@@ -993,9 +1401,9 @@ def cmd_tamamla(d, skip_gnd=False):
                 o.bb = (v[0] - R, v[1] - R, v[0] + R, v[1] + R); o.ref = via; obs.append(o)
                 if stub is not None:
                     t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(MM(stub[0]), MM(stub[1])))
-                    t.SetEnd(pcbnew.VECTOR2I(MM(v[0]), MM(v[1]))); t.SetLayer(pcbnew.B_Cu); t.SetWidth(MM(CU_W)); t.SetNet(ni); b.Add(t)
-                    o = Obs(); o.kind = 'trk'; o.net = net; o.a = stub; o.b = v; o.w = CU_W
-                    o.bb = bbox_pts([stub, v], CU_W / 2); o.ref = t; obs.append(o)
+                    t.SetEnd(pcbnew.VECTOR2I(MM(v[0]), MM(v[1]))); t.SetLayer(pcbnew.B_Cu); t.SetWidth(MM(cw(net))); t.SetNet(ni); b.Add(t)
+                    o = Obs(); o.kind = 'trk'; o.net = net; o.a = stub; o.b = v; o.w = cw(net)
+                    o.bb = bbox_pts([stub, v], cw(net) / 2); o.ref = t; obs.append(o)
             segs = [(a[0], bb[0])] if not bend else [(a[0], bend[4]), (bend[4], bb[0])]
             for (p0, p1) in segs:
                 t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(MM(p0[0]), MM(p0[1])))
@@ -1177,7 +1585,20 @@ def cmd_istatistik(d):
         minw = min(minw, w)
     vias = [xy(v.GetPosition()) for v in b.GetTracks() if v.Type() == pcbnew.PCB_VIA_T]
     bb = b.GetBoardEdgesBoundingBox()
+    # sabit genişlik denetimi: ağın genişliğinden farklı alt iz (V2 -> U1.6 son parçası 2,0 istisna)
+    u16 = [p for p in b.GetPads() if p.GetParentFootprint().GetReference() == 'U1' and p.GetNumber() == '6']
+    dar = []
+    for t in b.GetTracks():
+        if t.Type() != pcbnew.PCB_TRACE_T or t.GetLayer() != pcbnew.B_Cu or t.GetNetname() == 'GND' or t.IsLocked():
+            continue
+        w = round(TM(t.GetWidth()), 2); n = t.GetNetname()
+        hedef = net_w(n)
+        if n == '/V2' and u16 and (u16[0].HitTest(t.GetStart()) or u16[0].HitTest(t.GetEnd())):
+            hedef = 2.0
+        if abs(w - hedef) > 0.01:
+            dar.append((n, w, round(TM(t.GetLength()), 1)))
     st = {
+        'dar_iz': len(dar), 'dar_iz_liste': dar[:30],
         'kart_mm': [round(TM(bb.GetWidth()) - 0.1, 1), round(TM(bb.GetHeight()) - 0.1, 1)],
         'alt_iz_toplam_mm': round(total, 1),
         'en_ince_iz_mm': minw,
@@ -1211,5 +1632,9 @@ if __name__ == '__main__':
         cmd_itele(sys.argv[2])
     elif c == 'genislet2':
         cmd_genislet2(sys.argv[2])
+    elif c == 'sabitle':
+        cmd_sabitle(sys.argv[2])
+    elif c == 'ovalucu':
+        cmd_ovalucu(sys.argv[2])
     elif c == 'ortakdelik':
         cmd_ortakdelik(sys.argv[2])

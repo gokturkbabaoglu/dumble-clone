@@ -22,17 +22,26 @@ GND_STUBS = [('U2', '3', 0, 11.0)]  # (ref, pin, dx, dy mm)
 for _e in os.environ.get('EXTRA_STUBS', '').split(';'):
     if _e.count(':') == 3:
         _r, _n, _x, _y = _e.split(':'); GND_STUBS.append((_r, _n, float(_x), float(_y)))
-STUB_W = 2.0
+STUB_W = 2.5 if os.environ.get('SABIT', '0') == '1' else 2.0
 
 
 def export(d):
     import pcbnew
     rd = os.path.join(d, 'route'); os.makedirs(rd, exist_ok=True)
     bos = os.path.join(d, NAME + '_bos.kicad_pcb')
-    b = pcbnew.LoadBoard(bos if os.path.exists(bos) else os.path.join(d, NAME + '.kicad_pcb'))
+    ikinci = os.environ.get('IKINCI', '0') == '1'   # ikinci geçiş: mevcut kart, izler sabit (fix), yalnız eksikler
+    if ikinci:
+        b = pcbnew.LoadBoard(os.path.join(d, NAME + '.kicad_pcb'))
+        for tr in b.GetTracks():
+            tr.SetLocked(True)
+    else:
+        b = pcbnew.LoadBoard(bos if os.path.exists(bos) else os.path.join(d, NAME + '.kicad_pcb'))
     dsn = os.path.join(rd, 'base.dsn')
     pcbnew.ExportSpecctraDSN(b, dsn)
     t = open(dsn, encoding='utf-8').read()
+    if ikinci:
+        t = re.sub(r'\n\s*\(plane GND \(polygon[^)]*\)\)', '', t)
+        GND_STUBS.clear()
     # pin padstack'lerinden F.Cu şekillerini sil (via padstack'i kalsın)
     out, i = [], 0
     for m in re.finditer(r'\(padstack "([^"]+)"(.*?)\n    \)', t, re.S):
@@ -96,12 +105,44 @@ def export(d):
             pp.append((pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y), max(pcbnew.ToMM(pd.GetSize(pcbnew.B_Cu).x), pcbnew.ToMM(pd.GetSize(pcbnew.B_Cu).y)) / 2))
         (xa, ya, ra), (xb, yb, rb) = pp
         L = math.hypot(xb - xa, yb - ya); ux, uy = (xb - xa) / L, (yb - ya) / L; nx, ny = -uy, ux
-        hw = 1.0   # 2 mm iz yarısı
+        hw = 1.25 if os.environ.get('SABIT', '0') == '1' else 1.0   # iz yarısı (v12-final: 2,5 mm güç izi)
         xa, ya = xa + ux * ra, ya + uy * ra; xb, yb = xb - ux * rb, yb - uy * rb
         X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
         pts = [(xa + nx * hw, ya + ny * hw), (xb + nx * hw, yb + ny * hw), (xb - nx * hw, yb - ny * hw), (xa - nx * hw, ya - ny * hw)]
         ko += '    (keepout "kanal" (polygon B.Cu 0  ' + '  '.join(f'{X(px)} {Y(py)}' for px, py in pts + pts[:1]) + '))\n'
     t = t.replace('    (keepout', ko + '    (keepout', 1)
+    # KACIS: "REF:PIN:dx:dy;..." pinden sabit kaçış izi (Freerouting ucuna bağlanır; al'da karta eklenir)
+    kac = []
+    for e_ in [x for x in os.environ.get('KACIS', '').split(';') if x.count(':') == 3]:
+        r_, n_, dx_, dy_ = e_.split(':')
+        fp = b.FindFootprintByReference(r_)
+        pd = [q for q in fp.Pads() if q.GetNumber() == n_][0] if fp else None
+        if pd is None:
+            continue
+        x, y = pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y)
+        w_ = 2.5 if pd.GetNetname() in ('/V12', '/V2', '/V3', 'Net-(D1-A)', 'Net-(P4-Pin_1)', 'Net-(TB1-Pin_1)', 'Net-(C25-Pad1)',
+                                        'Net-(C25-Pad2)', 'Net-(TB2-Pin_1)', 'Net-(J2-PadS)') else 2.0
+        kac.append([r_, n_, x, y, x + float(dx_), y + float(dy_), w_])
+        X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
+        t = t.replace('  (wiring\n', '  (wiring\n    (wire (path B.Cu %d  %d %d  %d %d)(net "%s")(type fix))\n'
+                      % (int(w_ * 1000), X(x), Y(y), X(x + float(dx_)), Y(y + float(dy_)), pd.GetNetname()), 1)
+    # YOL: "REF.PIN>REF.PIN:W:YBUS;..." sabit L yol (A -> (A.x,YBUS) -> (B.x,YBUS) -> B), genişlik W (ör. geri besleme kolu)
+    for e_ in [x for x in os.environ.get('YOL', '').split(';') if '>' in x]:
+        ab, w_, yb = e_.split(':'); w_ = float(w_); yb = float(yb)
+        pts = []
+        for rp in ab.split('>'):
+            r_, n_ = rp.split('.')
+            fp = b.FindFootprintByReference(r_)
+            pd = [q for q in fp.Pads() if q.GetNumber() == n_][0]
+            pts.append((pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y), pd.GetNetname()))
+        (xa, ya, na), (xb, yb2, nb) = pts
+        poly = [(xa, ya), (xa, yb), (xb, yb), (xb, yb2)]
+        X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
+        for (p0, p1) in zip(poly, poly[1:]):
+            kac.append(['YOL', na, p0[0], p0[1], p1[0], p1[1], w_])
+            t = t.replace('  (wiring\n', '  (wiring\n    (wire (path B.Cu %d  %d %d  %d %d)(net "%s")(type fix))\n'
+                          % (int(w_ * 1000), X(p0[0]), Y(p0[1]), X(p1[0]), Y(p1[1]), na), 1)
+    json.dump(kac, open(os.path.join(rd, 'kacis.json'), 'w'))
     # net sınıfı açıklığı KiCad'de 0,3 (istisna kuralı çalışsın diye); asıl kural 0,8 mm DRU'da
     t = re.sub(r'\(clearance 300\)', '(clearance %d)' % ROUTE_CLR, t)
     guc = [x for x in os.environ.get('GUC_GND', '').split(',') if x]
@@ -168,7 +209,7 @@ def run_one(d, cost, passes, threads):
     ses = dsn[:-4] + '.ses'
     log = dsn[:-4] + '.log'
     cmd = [FR_JAVA, '-Xmx900m', '-jar', FR_JAR, '-de', dsn, '-do', ses, '--gui.enabled=false',
-           '--router.fanout.enabled=false', '--router.automatic_neckdown=false',
+           '--router.fanout.enabled=false', '--router.automatic_neckdown=' + os.environ.get('NECKDOWN', 'false'),
            '--router.neck_width_um=' + os.environ.get('NECK_UM', '2000'), '--router.copper_to_edge_clearance_um=1000',
            f'--router.item_order_seed={SEED + int(cost * 7)}',
            f'--router.autorouter.max_passes={passes}', '--router.autorouter.stagnation_pass_limit=80', '--router.optimizer.max_passes=2', '-mt', str(threads)]

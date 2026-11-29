@@ -14,6 +14,7 @@ JW = 1.0                      # tel + yalıtım
 JW_GUC = 2.4                  # ≥0,5 mm² yalıtımlı kablo (dış çap ~2,1–2,4 mm)
 TEL_PAY = float(os.environ.get('TEL_PAY', '0.5'))   # tel kenarı ile parça kutusu arası
 TM = pcbnew.ToMM
+TEL_HV = os.environ.get('SABIT', '0') == '1' or os.environ.get('TEL_HV', '0') == '1'   # v12-final: yalnız yatay/dikey tel
 
 
 def xy(v):
@@ -128,6 +129,8 @@ def check(path):
             why.append(f'{len(segs)} parca (kivrik)')
         if L > TEL_MAX + 1e-6:
             why.append(f'{L:.1f} mm > {TEL_MAX:.0f}')
+        if TEL_HV and any(abs(s[0][0] - s[1][0]) > 0.02 and abs(s[0][1] - s[1][1]) > 0.02 for s in segs):
+            why.append('capraz (yatay/dikey degil)')
         for s in segs:
             for q in s:
                 if not any(math.dist(q, v) < 0.05 for v in vias) and key(q) not in padat and not any(pp.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(q[0]), pcbnew.FromMM(q[1]))) for _, pp in padat.values()) and sum(1 for j in comp for e in (key(xy(top[j].GetStart())), key(xy(top[j].GetEnd()))) if e == key(q)) == 1:
