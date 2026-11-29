@@ -206,3 +206,14 @@ Gözlemler:
   - Bulgu: U1.6 /V2 saplaması bağlanamayınca temizleniyor.
 - t3: U1.1/U1.3 saplamaları ~10° dışa açık, U1.6 saplaması 4,5 mm. Çalışıyor.
 - islem.py: oval ped uçları (merkezden 1,6) tamamlama başlangıç noktası olarak eklendi.
+- t3: v71 1 açık (U2-+), 0 ihlal, 20 tel. U2-+ ağında hiç iz kalmamış: C22.1–U2.1 arası 35 mm, R25/R26/R24 gövdeleri tel yolunu kapatıyor. Kapatılamadı.
+- t4 (t3 ayarı, tohum 91–96): en iyi 2 açık / 20 tel. İyileşme yok.
+
+### Değerlendirme (3. aşama, ~60 deneme sonrası)
+- Tam bağlı 2. adım kartı yok. En iyi: 1 açık (f63, g64, v71), ama 14–20 tel.
+- ≤8 tel hedefi bu yöntemle tutmuyor. Bağlantı iyileştikçe tel arttı. Tellerin çoğu GND adası birleştirme teli: sabit 2,0/2,5 izler tek yüzde dolguyu bölüyor.
+- Kullanıcıya sunulan seçenekler:
+  1. Tel hedefini gevşetmek (ör. ≤15).
+  2. Kenarda GND çerçevesi topolojisi (sabit R25/U2 üst kenara yakın, zor).
+  3. v12-final'de kalmak.
+- Karar bekleniyor. Yeni tur başlatılmadı.
