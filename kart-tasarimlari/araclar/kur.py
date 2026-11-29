@@ -198,6 +198,15 @@ def main(dst, placement_file=None):
         name = str(of.GetFPID().GetLibItemName())
         fp = io.FootprintLoad(lib, name)
         fp.SetFPID(pcbnew.LIB_ID(NAME, name))
+        # R_ARALIK: eksenel dirençlerin bacak aralığı (ör. 15.24): gövde altından daha çok iz geçsin (parça köprü gibi)
+        if name.startswith('R_Axial') and os.environ.get('R_ARALIK'):
+            pit = float(os.environ['R_ARALIK']); dx = MM((pit - 10.16) / 2)
+            for p in fp.Pads():
+                if p.GetNumber() == '2':
+                    p.SetPosition(pcbnew.VECTOR2I(MM(pit), 0))
+            for g in fp.GraphicalItems():
+                g.Move(pcbnew.VECTOR2I(dx, 0))
+            fp.Reference().Move(pcbnew.VECTOR2I(dx, 0)); fp.Value().Move(pcbnew.VECTOR2I(dx, 0))
         fp.SetReference(ref)
         fp.SetValue(of.GetValue())
         fp.SetPath(of.GetPath())

@@ -248,3 +248,6 @@ v12-final commitli (43e4b49), dokunulmuyor. Yeni plan:
 4. En iyi tam bağlı aday → v13/ (deney dışı, commitli) + bağımsız inceleme.
 5. Sabah raporu DURUM.md'de.
 Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
+- sema (01:10): şematik konumları ölçeklenerek yerleşim (deney/adim4/sema/sema_yer.json; ön panel/U2/R25/MH sabit, dönüşler v12f'den), K_BOLGE=0, az tavlama (15k/30k tur). e1, e2, e3.
+- kur.py R_ARALIK: eksenel dirençlerin bacak aralığı (ör. 15,24 mm); pad 2 kaydırılır, gövde çizimi ortalanır. Ayak deseni adı P10.16 kalıyor (yalnız ad).
+- r15: a1b ayarı + R_ARALIK=15.24 (tohum 63/64/71); sema bitince başlar.
