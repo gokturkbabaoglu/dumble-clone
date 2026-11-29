@@ -2,7 +2,7 @@
 
 Üretim: 2026-11-29 · Durum: **HOLD** (baskı denenmedi)
 
-v12-final (1. adım): v12 yerleşimi, yeni kurallar — sabit iz 2,0/2,5 mm (boğum yok), oval ped 1,6×3,6 (U1/TR1/D2), TDA2003 pedi 2,6×3,4, yalnız yatay/dikey tel. Küçültme denendi (185×92–112 mm): sabit genişlikle tam bağlı kart yalnız 185×116,5'te çıktı (v12 ile aynı boy).
+v12-final (1. adım), inceleme düzeltmeleri: oval pedlerin hepsinde iz pede uzun ucundan girip ped ucunda bitiyor (U1.1, U1.5, U1.8, D2.2 düzeltildi; ovalkontrol.py ile denetlendi); hoparlör GND'si (TB2.2): LED izinin (D2-A) dikey parçası zil teline çevrildi, TB2.2 adası doğudaki geniş kaplamayla birleşti, bu ada TB1/C7 adasına iki GÜÇ teliyle bağlandı (sağ kenardaki 1,8 mm şerit artık tek yol değil). Kart 185×116,5 mm (v12 ile aynı boy): küçültme 92–112 mm denendi, sabit genişlikle tam bağlı kart çıkmadı.
 
 ## Özet
 
@@ -10,9 +10,9 @@ v12-final (1. adım): v12 yerleşimi, yeni kurallar — sabit iz 2,0/2,5 mm (bo�
 |---|---|
 | Kart boyutu | 185.0 × 116.5 mm |
 | En ince alt iz | 2.0 mm |
-| İz genişliği dağılımı (uzunluk) | 2.0 mm: %71.2, 2.5 mm: %28.8 |
+| İz genişliği dağılımı (uzunluk) | 2.0 mm: %71.1, 2.5 mm: %28.9 |
 | ≥ 2 mm iz oranı | %100.0 |
-| Atlama teli | 14 tel (14 düz parça, toplam 161 mm), 28 tel deliği (Ø2,6 mm ped / 0,9 mm delik; GÜÇ tellerinde Ø3,2 / 1,3 mm) |
+| Atlama teli | 17 tel (17 düz parça, toplam 193 mm), 34 tel deliği (Ø2,6 mm ped / 0,9 mm delik; GÜÇ tellerinde Ø3,2 / 1,3 mm) |
 | DRC | 0 ihlal, 0 bağlantısız, şema eşliği 0 |
 | Serigrafi uyarısı | 207 (baskıda serigrafi yok; yalnız yerleşim PDF'ini etkiler) |
 | Freerouting | seçilen üst yüz maliyeti 30 (2 deneme) |
@@ -25,7 +25,7 @@ v12-final (1. adım): v12 yerleşimi, yeni kurallar — sabit iz 2,0/2,5 mm (bo�
 - 2,54 mm aralıklı parçalarda (U1 DIP-8, TR1 3296W, D2 LED) **oval ped 1,6×3,6 mm**, uzun kenarı bacak sırasına dik; iz 2,0 mm kalır ve pede **uzun ucundan** girer (iz ucu ped merkezinden ~1,6 mm uzakta, ped ucunda biter; merkeze kadar giderse komşu pede 0,74 mm kalırdı). Pinler arasından iz geçmez.
 - TDA2003 (U2) pedi 2,6×3,4 mm oval; aynı sıradaki pedler arası 0,8 mm, çaprazda ~0,76 mm (DRU istisnası 0,7 mm — kullanıcının verdiği ped ölçüsünden). Diğer bütün pedler bağlandıkları izden geniş (J2.R 2,6 mm > 2,5 mm hoparlör izi).
 - Damla birleşimi (teardrop) ve sonradan ped büyütme bu sürümde YOK (tek genişlik ve oval ped kuralı).
-- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince dolgu şeridi 1,5 mm — kartta 1,5 mm altında bakır yok —, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı sabit GND saplaması (yönlendirmede 2 mm ayrılır, sonra genişletilebilir): sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.
+- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince dolgu şeridi 1,5 mm — kartta 1,5 mm altında bakır yok —, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pini kaplamaya doğrudan bağlı (ayrı saplama izi yok).
 - Teller üst yüzde (F.Cu) çizili. Kural: her tel TEK düz parça, **yalnız yatay ya da dikey**, en fazla 25 mm; hiçbir komponente (gövde + pedler + bacaklar) değmez, altından/üstünden geçmez (`araclar/telkural.py` ile denetlendi).
 
 ## Bilinçli DRC istisnaları
@@ -55,14 +55,17 @@ Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil t
 | T4 | Net-(C11-Pad2) | 77.6, 69.4 | — | 62.8, 69.4 | 14.8 |  |
 | T5 | GND | 156.0, 19.5 | — | 156.0, 31.5 | 12.0 | ZORUNLU: GND adalarını birleştirir |
 | T6 | GND | 197.0, 32.0 | — | 185.0, 32.0 | 12.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır |
-| T7 | GND | 130.0, 111.5 | — | 140.0, 111.5 | 10.0 | ZORUNLU: GND adalarını birleştirir |
-| T8 | GND | 153.5, 40.0 | — | 143.5, 40.0 | 10.0 | ZORUNLU: GND adalarını birleştirir |
-| T9 | GND | 66.0, 109.5 | — | 56.5, 109.5 | 9.5 | ZORUNLU: GND adalarını birleştirir |
-| T10 | GND | 80.0, 85.5 | — | 88.0, 85.5 | 8.0 | ZORUNLU: GND adalarını birleştirir |
-| T11 | GND | 114.0, 77.5 | — | 122.0, 77.5 | 8.0 | ZORUNLU: GND adalarını birleştirir |
-| T12 | GND | 197.0, 27.0 | — | 189.0, 27.0 | 8.0 | YEDEK — bir GÜÇ TELİ ile aynı iki GND adasını bağlar (ince zil teli yeterli; sökmeyin) |
-| T13 | GND | 100.0, 22.0 | — | 100.0, 29.5 | 7.5 | ZORUNLU: GND adalarını birleştirir |
-| T14 | GND | 105.5, 81.5 | — | 112.0, 81.5 | 6.5 | ZORUNLU: GND adalarını birleştirir |
+| T7 | GND | 201.0, 64.0 | — | 190.0, 64.0 | 11.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır |
+| T8 | Net-(D2-A) | 196.4, 104.8 | — | 196.4, 115.0 | 10.3 |  |
+| T9 | GND | 80.0, 97.5 | — | 90.0, 97.5 | 10.0 | ZORUNLU: GND adalarını birleştirir |
+| T10 | GND | 130.0, 111.5 | — | 140.0, 111.5 | 10.0 | ZORUNLU: GND adalarını birleştirir |
+| T11 | GND | 153.5, 40.0 | — | 143.5, 40.0 | 10.0 | ZORUNLU: GND adalarını birleştirir |
+| T12 | GND | 66.0, 109.5 | — | 56.5, 109.5 | 9.5 | ZORUNLU: GND adalarını birleştirir |
+| T13 | GND | 114.0, 77.5 | — | 122.0, 77.5 | 8.0 | ZORUNLU: GND adalarını birleştirir |
+| T14 | GND | 197.0, 27.0 | — | 189.0, 27.0 | 8.0 | ZORUNLU: GND adalarını birleştirir |
+| T15 | GND | 202.0, 60.0 | — | 194.0, 60.0 | 8.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır |
+| T16 | GND | 100.0, 22.0 | — | 100.0, 29.5 | 7.5 | ZORUNLU: GND adalarını birleştirir |
+| T17 | GND | 105.5, 81.5 | — | 112.0, 81.5 | 6.5 | ZORUNLU: GND adalarını birleştirir |
 
 ## Dosyalar
 

@@ -30,6 +30,9 @@ SIG_D = float(os.environ.get('SIG_D', '8'))
 # Güç GND'si: bu pedler arası MST ayrı bir "ağ" gibi ağır ağırlıkla sayılır (kesişme = güç teli demek)
 GUC_GND = set(x for x in os.environ.get('GUC_GND', '').split(',') if x)
 W_GUC = float(os.environ.get('W_GUC', '4'))
+# 2. adım: sinyal akışı bölgeleri {ref: [x0, y0, x1, y1]} — parça merkezi dışarı çıktıkça mm başına K_BOLGE ceza
+BOLGE = json.load(open(os.environ['BOLGE'])) if os.environ.get('BOLGE') else {}
+K_BOLGE = float(os.environ.get('K_BOLGE', '20'))
 for _n in SENS:
     NET_W.setdefault(_n, 2.0)
 
@@ -208,7 +211,14 @@ def cost(parts):
             c = boxes[k]
             if a[0] < c[2] + 0.5 and c[0] < a[2] + 0.5 and a[1] < c[3] + 0.5 and c[1] < a[3] + 0.5:
                 ov += 1
-    return cross * K_CROSS + thru * K_THRU + total * 0.04 + ov * 500 + sig * K_SIG, cross, thru, total
+    zon = 0.0
+    if BOLGE:
+        for r_, (zx0, zy0, zx1, zy1) in BOLGE.items():
+            q = parts.get(r_)
+            if q is None:
+                continue
+            zon += max(0.0, zx0 - q.x) + max(0.0, q.x - zx1) + max(0.0, zy0 - q.y) + max(0.0, q.y - zy1)
+    return cross * K_CROSS + thru * K_THRU + total * 0.04 + ov * 500 + sig * K_SIG + zon * K_BOLGE, cross, thru, total
 
 
 def legal(parts, p, edge, x, y, a, margin=1.0):

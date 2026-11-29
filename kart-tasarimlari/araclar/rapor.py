@@ -55,7 +55,18 @@ def main(d, note):
         L.append('- Boşluk ≥ 0,8 mm (genişletmede önce ≥ 1,0 mm denendi), kenar ≥ 1 mm, halka ≥ 0,35 mm (`amfi_yeni.kicad_dru`).')
     if not SAB:
         L.append('- İzler 1,5 mm ile yönlendirildi, sonra sığan yerde genişletildi: besleme/hoparlör ağları için hedef 3,0 mm, diğerleri 2,5 mm; sığmayan yerlerde daha ince kalır (gerçek değerler: `inceleme/ag_iz_genislikleri.tsv`).')
-    L.append('- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince dolgu şeridi 1,5 mm — kartta 1,5 mm altında bakır yok —, pedlere tam bağlantı — termal kol yok). U2.3 (TDA2003 GND) pininden aşağı sabit GND saplaması (yönlendirmede 2 mm ayrılır, sonra genişletilebilir): sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.')
+    sap = False
+    try:
+        import pcbnew as _pc
+        _b = _pc.LoadBoard(os.path.join(d, NAME + '.kicad_pcb'))
+        _p = [q for q in _b.FindFootprintByReference('U2').Pads() if q.GetNumber() == '3'][0]
+        sap = any(x.Type() == _pc.PCB_TRACE_T and x.GetNetname() == 'GND' and x.GetLayer() == _pc.B_Cu and
+                  (_p.HitTest(x.GetStart()) or _p.HitTest(x.GetEnd())) for x in _b.GetTracks())
+    except Exception:
+        pass
+    L.append('- GND: alt yüz bakır kaplama (boşluk 0,8 mm, en ince dolgu şeridi 1,5 mm — kartta 1,5 mm altında bakır yok —, pedlere tam bağlantı — termal kol yok). ' +
+             ('U2.3 (TDA2003 GND) pininden aşağı sabit GND saplaması: sıkışık TO-220 pin dizisinde kaplamanın pine ulaşmasını garanti eder.' if sap else
+              'U2.3 (TDA2003 GND) pini kaplamaya doğrudan bağlı (ayrı saplama izi yok).'))
     L.append('- Teller üst yüzde (F.Cu) çizili. Kural: her tel TEK düz parça' + (', **yalnız yatay ya da dikey**' if SAB else '') + ', en fazla 25 mm; hiçbir komponente (gövde + pedler + bacaklar) değmez, altından/üstünden geçmez (`araclar/telkural.py` ile denetlendi).\n')
     L.append('## Bilinçli DRC istisnaları\n')
     L.append('- J1/J2 ön panel jak pedleri kart kenarına 1 mm\'den yakın (jak gövdesi panele dayanıyor; fiziksel zorunluluk).')

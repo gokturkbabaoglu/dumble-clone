@@ -463,7 +463,20 @@ def cmd_ovalucu(d):
             # daralmamış ve zaten uçtan giren tek parça: dokunma
             skip = {id(t) for t in chain}
             obs2 = [o for o in obs if not (o.kind == 'trk' and o.ref in chain)]
-            w_ok = all(TM(t.GetWidth()) >= EW - 1e-6 for t in chain) and \
+            OVR = fp.GetReference() in ('U1', 'TR1', 'D2')
+            def entry_ok(P_, F_):
+                """oval ped kuralı: iz eksen boyunca dışarıdan gelir ve ped UCUNDA biter"""
+                if not OVR:
+                    return True
+                dx_, dy_ = P_[0] - c[0], P_[1] - c[1]
+                proj = dx_ * u[0] + dy_ * u[1]; perp = abs(dx_ * u[1] - dy_ * u[0])
+                vx, vy = P_[0] - F_[0], P_[1] - F_[1]; Lv = math.hypot(vx, vy)
+                if Lv < 1e-6:
+                    return False
+                cosd = (vx * u[0] + vy * u[1]) / Lv
+                return abs(proj) >= 1.4 and perp <= 0.25 and abs(cosd) >= 0.86 and cosd * proj < 0
+            P0 = a0 if near_s else b0; F0 = b0 if near_s else a0
+            w_ok = entry_ok(P0, F0) and all(TM(t.GetWidth()) >= EW - 1e-6 for t in chain) and \
                 all(clearance_ok(xy(t.GetStart()), xy(t.GetEnd()), TM(t.GetWidth()), net, obs2, 0.8, edge) for t in chain)
             if w_ok:
                 continue
@@ -497,6 +510,8 @@ def cmd_ovalucu(d):
                                 if clearance_ok(F, q, TM(W.GetWidth()), net, o3, 0.8, edge):
                                     newJ = q
                                 break
+                if newJ is not None and not entry_ok(newJ, F):
+                    newJ = None   # kısayol oval ped kuralına uymuyor: yeniden çiz
                 if newJ is not None:
                     for x in nar:
                         removed.add(id(x)); b.Remove(x)
