@@ -226,3 +226,5 @@ v12-final commitli (43e4b49), dokunulmuyor. Yeni plan:
   - Olmazsa: kenarda GND çerçevesi; U2/R25 üst kenar sabitliği gevşetilir (ön panel sabit kalır).
 - 5. aşama: en iyi tam bağlı aday yeni klasöre (v13/), DRC + telkural + bağımsız inceleme. Tel hedefi ≤8; ulaşılamazsa en az tel.
 - 6. aşama: rapor (DURUM.md + klasör README).
+- a1 sonuç (tohum 63/71/64): 5–6 açık, 11–13 tel. GND açıkları 1–3'e indi, ama Freerouting her birinde 7 bağlantıyı bitiremedi (tel maliyeti 750–1000 yüksek). a71'de bitirme adımında IndexError (segs[-1]) görüldü, aday yine üretildi.
+- a1b: aynı, COSTS=8,15 (tel maliyeti düşük).
