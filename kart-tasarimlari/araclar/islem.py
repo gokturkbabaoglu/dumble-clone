@@ -1043,6 +1043,13 @@ def cmd_tamamla(d, skip_gnd=False):
         for p in g['pads']:
             if p.IsOnLayer(pcbnew.B_Cu):
                 out.append((xy(p.GetPosition()), 'PAD'))
+                # oval ped: iz uzun ucundan girer (merkezden komşu pinlere 0,74 mm kalır) -> uç noktaları da başlangıç
+                sx, sy = TM(p.GetSize().x), TM(p.GetSize().y)
+                if p.GetShape() == pcbnew.PAD_SHAPE_OVAL and max(sx, sy) > 1.8 * min(sx, sy):
+                    c = xy(p.GetPosition()); a = math.radians(p.GetOrientation().AsDegrees())
+                    ux, uy = (math.cos(a), -math.sin(a)) if sx > sy else (math.sin(a), math.cos(a))
+                    for sg in (1, -1):
+                        out.append(((c[0] + sg * 1.6 * ux, c[1] + sg * 1.6 * uy), None))
         for t in g['tracks']:
             if t.GetClass() == 'PCB_VIA' or t.GetLayer() != pcbnew.B_Cu:
                 continue

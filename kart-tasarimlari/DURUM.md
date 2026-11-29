@@ -200,3 +200,9 @@ Gözlemler:
 
 ## 3. aşama (YAPILACAKLAR madde 3): yapımcı topolojileri — deney/adim3
 - T1 (Fender/Dumble tipi): GND barası üstte, beslemeler aşağıda sinyal tarafında (RAY_TERS=1, K_RAY 2 ve 4). Çalışıyor.
+- T1 sonuç (adim3/t1): f63 ve g64 1 açık (U1.7 BYPASS kapalı kaldı), ama 14–19 tel. T1 açık sayısını düşürdü, teli düşürmedi.
+- t2: T1 + U1 sabit oval kaçış (KACIS2: ped ucundan çok parçalı saplama; ROT_SABIT=U1). Dar iz 0'a indi. En iyiler u63/u71: 2 açık, 16 tel.
+  - Bulgu: düz U1.1/U1.3 saplamaları U1.2 (GND) güneyinde 1,48 mm'lik dolgu boğazı bırakıyor (en az 1,5).
+  - Bulgu: U1.6 /V2 saplaması bağlanamayınca temizleniyor.
+- t3: U1.1/U1.3 saplamaları ~10° dışa açık, U1.6 saplaması 4,5 mm. Çalışıyor.
+- islem.py: oval ped uçları (merkezden 1,6) tamamlama başlangıç noktası olarak eklendi.

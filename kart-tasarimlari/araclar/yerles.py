@@ -18,7 +18,7 @@ TM = pcbnew.ToMM
 W_GND = float(os.environ.get('W_GND', '0.35'))
 K_CROSS = float(os.environ.get('K_CROSS', '10'))
 NET_W = {kv.split('=')[0]: float(kv.split('=')[1]) for kv in os.environ.get('NET_W', '').split(';') if '=' in kv}
-ROT_FIXED = {'TB1', 'TB2'}
+ROT_FIXED = {'TB1', 'TB2'} | set(x for x in os.environ.get('ROT_SABIT', '').split(',') if x)
 MOVABLE = set(os.environ['MOVABLE'].split(',')) if os.environ.get('MOVABLE') else None  # klemens tel ağzı özgün yönde kalsın
 K_THRU = float(os.environ.get('K_THRU', '6'))
 # Sinyal koruma: hassas giriş ağları ile güç/hoparlör ağlarının MST çizgileri arası mesafe < SIG_D ise ceza

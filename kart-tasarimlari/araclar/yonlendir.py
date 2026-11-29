@@ -126,6 +126,22 @@ def export(d):
         X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
         t = t.replace('  (wiring\n', '  (wiring\n    (wire (path B.Cu %d  %d %d  %d %d)(net "%s")(type fix))\n'
                       % (int(w_ * 1000), X(x), Y(y), X(x + float(dx_)), Y(y + float(dy_)), pd.GetNetname()), 1)
+    # KACIS2: "REF:PIN:T:dx,dy|dx,dy|...;..." oval ped ucundan (ilk parça yönünde merkezden T mm) başlayan çok parçalı sabit kaçış
+    for e_ in [x for x in os.environ.get('KACIS2', '').split(';') if x.count(':') == 3]:
+        r_, n_, T_, path_ = e_.split(':')
+        fp = b.FindFootprintByReference(r_)
+        pd = [q for q in fp.Pads() if q.GetNumber() == n_][0] if fp else None
+        if pd is None:
+            continue
+        x, y = pcbnew.ToMM(pd.GetPosition().x), pcbnew.ToMM(pd.GetPosition().y)
+        rel = [tuple(float(v) for v in q.split(',')) for q in path_.split('|')]
+        L0 = math.hypot(*rel[0]); pts = [(x + rel[0][0] * float(T_) / L0, y + rel[0][1] * float(T_) / L0)] + [(x + q[0], y + q[1]) for q in rel]
+        w_ = 2.0   # oval ped girişi (U1.6'ya giren /V2 son parçası da 2,0: kullanıcı istisnası)
+        X = lambda v: int(round(v * 1000)); Y = lambda v: int(round(-v * 1000))
+        for (pa, pb) in zip(pts, pts[1:]):
+            kac.append([r_, n_, pa[0], pa[1], pb[0], pb[1], w_])
+            t = t.replace('  (wiring\n', '  (wiring\n    (wire (path B.Cu %d  %d %d  %d %d)(net "%s")(type fix))\n'
+                          % (int(w_ * 1000), X(pa[0]), Y(pa[1]), X(pb[0]), Y(pb[1]), pd.GetNetname()), 1)
     # YOL: "REF.PIN>REF.PIN:W:YBUS;..." sabit L yol (A -> (A.x,YBUS) -> (B.x,YBUS) -> B), genişlik W (ör. geri besleme kolu)
     for e_ in [x for x in os.environ.get('YOL', '').split(';') if '>' in x]:
         ab, w_, yb = e_.split(':'); w_ = float(w_); yb = float(yb)
