@@ -251,3 +251,5 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
 - sema (01:10): şematik konumları ölçeklenerek yerleşim (deney/adim4/sema/sema_yer.json; ön panel/U2/R25/MH sabit, dönüşler v12f'den), K_BOLGE=0, az tavlama (15k/30k tur). e1, e2, e3.
 - kur.py R_ARALIK: eksenel dirençlerin bacak aralığı (ör. 15,24 mm); pad 2 kaydırılır, gövde çizimi ortalanır. Ayak deseni adı P10.16 kalıyor (yalnız ad).
 - r15: a1b ayarı + R_ARALIK=15.24 (tohum 63/64/71); sema bitince başlar.
+- a2 sonuç: d81 1 açık (U2-+: C22.1–U2.1, 38 mm), 17 tel; d86 3 açık; diğerleri 4–6 açık. İkinci geçiş (ikinci.sh TOP=1) d81'de U2-+ için yol bulamadı.
+  - U2-+ ağı tekrar eden sorun (t3 v71, a2 d81). r15'te NET_W'ye Net-(U2-+)=15, Net-(U2--)=8 eklendi (C22 U2'ye yakın dursun).
