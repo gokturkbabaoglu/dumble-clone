@@ -253,3 +253,6 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
 - r15: a1b ayarı + R_ARALIK=15.24 (tohum 63/64/71); sema bitince başlar.
 - a2 sonuç: d81 1 açık (U2-+: C22.1–U2.1, 38 mm), 17 tel; d86 3 açık; diğerleri 4–6 açık. İkinci geçiş (ikinci.sh TOP=1) d81'de U2-+ için yol bulamadı.
   - U2-+ ağı tekrar eden sorun (t3 v71, a2 d81). r15'te NET_W'ye Net-(U2-+)=15, Net-(U2--)=8 eklendi (C22 U2'ye yakın dursun).
+- **sema sonuç (şematik kopyala-yapıştır): e1 16 açık/13 tel, e2 16 açık/11 tel, e3 12 açık/20 tel.** Beklendiği gibi en kötü sonuç: GND/besleme etiketleri ve bacak sırası şematikte görünmüyor, kartta kesişmeye dönüşüyor.
+- r15 sonuç (R_ARALIK=15,24): r63 3 açık/13 tel, r64 4 açık/12 tel, r71 8 açık/9 tel. Aynı tohumlu a1b'ye göre tel 3–4 az. Üçünde de GND dolgu adası açığı.
+- r15b (02:55): r15 + U2.3 için 7 mm sabit GND kaçışı (KACIS U2:3:0:7) ve önüne YASAK kutusu; tohum 81–86. run.sh KACIS dışarıdan verilebilir.
