@@ -34,6 +34,8 @@ W_GUC = float(os.environ.get('W_GUC', '4'))
 BOLGE = json.load(open(os.environ['BOLGE'])) if os.environ.get('BOLGE') else {}
 K_BOLGE = float(os.environ.get('K_BOLGE', '20'))
 K_RAY = float(os.environ.get('K_RAY', '0'))
+YASAK = [tuple(float(v) for v in b_.split(',')) for b_ in os.environ.get('YASAK', '').split(';') if b_.count(',') == 3]   # parça giremez (tel koridoru)
+RAY_TERS = os.environ.get('RAY_TERS', '0') == '1'
 RAY_Y0, RAY_Y1 = float(os.environ.get('RAY_Y0', '10')), float(os.environ.get('RAY_Y1', '126'))
 for _n in SENS:
     NET_W.setdefault(_n, 2.0)
@@ -213,12 +215,19 @@ def cost(parts):
             c = boxes[k]
             if a[0] < c[2] + 0.5 and c[0] < a[2] + 0.5 and a[1] < c[3] + 0.5 and c[1] < a[3] + 0.5:
                 ov += 1
+    for a in boxes:
+        for c in YASAK:
+            if a[0] < c[2] and c[0] < a[2] and a[1] < c[3] and c[1] < a[3]:
+                ov += 1
     zon = 0.0
     if K_RAY > 0:   # ray düzeni: GND pedleri aşağı (ön panel GND rayı), besleme pedleri yukarı (besleme rayı)
         for pd in pads:
-            if pd[2] == 'GND':
+            g_ = pd[2] == 'GND'; v_ = pd[2] in ('/V12', '/V2', '/V3')
+            if RAY_TERS:   # Fender/Dumble tipi: GND barası üstte, beslemeler aşağıda sinyal tarafında
+                g_, v_ = v_, g_
+            if g_:
                 zon += K_RAY / K_BOLGE * max(0.0, RAY_Y1 - pd[1]) / 10.0
-            elif pd[2] in ('/V12', '/V2', '/V3'):
+            elif v_:
                 zon += K_RAY / K_BOLGE * max(0.0, pd[1] - RAY_Y0) / 10.0
     if BOLGE:
         for r_, (zx0, zy0, zx1, zy1) in BOLGE.items():

@@ -180,3 +180,23 @@ Kurallar YAPILACAKLAR.md'de. Tüm yeni davranış `SABIT=1` ortam değişkeniyle
 - "J2 RN bosta pin" 0,1 mm istisnası artık yalnız RN ↔ Net-(C25-Pad2) (J2.R'nin ağı) için geçerli. Daraltınca hoparlör izinin RN'ye 0,198 mm olduğu görüldü; bu aynı ağ köprüsü, yani zararsız. DRC 0/0/0.
 - README tutarlılığı düzeltildi (sivri uç istisnası, RN ~0,10 mm). Rapor: deney/v12f/v12final_rapor3.md.
 - 1. adım KAPANDI. 2. adım: deney/adim2/s3 (K_RAY 2 ve 3, tohum 21–28) çalışıyor.
+
+## 2. adım turları s3–s6 (2026-11-29 öğleden sonra)
+| Tur | Değişiklik | En iyi | Not |
+|---|---|---|---|
+| s3 | K_RAY 2 ve 3, 8 tohum | k2a/k2d: 5 açık, 11–12 tel | r2b'yi (2 açık, 12 tel) geçen yok |
+| s4 | yerleşim 120k tur, K_SIG 4/8 | a32: 4 açık, 10 tel | — |
+| s5 | NET_W: çıkış/hoparlör ağlarına uzunluk ağırlığı | w46: 3 açık, 13 tel | C25.1 (çıkış) açığı kayboldu |
+| s6 | + RV2.2→RV3.3 planlı tel koridoru (KACIS saplamaları, YASAK), iki tele kadar tamamlama | y53: 2 açık, 17 tel; y52: 3 açık, 11 tel | RV2 açığı kayboldu |
+
+Gözlemler:
+- RV2.2 → RV3.3 bağlantısı yapısal olarak en az bir tel istiyor (aradaki RV2.3/RV3.1/RV3.2 pinleri). s6'daki saplama + y = 111 koridoru bunu çözdü.
+- Tellerin çoğu (7–11) GND adası birleştirme teli. 8 tel hedefinin asıl engeli, 2,0/2,5 mm sabit izlerin GND dolgusunu adalara bölmesi.
+- Yeni araçlar:
+  - islem.py `bakir_tel2`: BAKIR_TEL2=1 ile iki tele kadar bakır+tel araması.
+  - yerles.py YASAK (parça giremez kutular).
+  - yerles.py RAY_TERS (ray düzenini ters çevirir).
+  - kur.py: jak kenarı 0,2; RN istisnası yalnız J2.R ağına.
+
+## 3. aşama (YAPILACAKLAR madde 3): yapımcı topolojileri — deney/adim3
+- T1 (Fender/Dumble tipi): GND barası üstte, beslemeler aşağıda sinyal tarafında (RAY_TERS=1, K_RAY 2 ve 4). Çalışıyor.

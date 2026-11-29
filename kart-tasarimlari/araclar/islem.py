@@ -1261,6 +1261,141 @@ def cmd_tamamla(d, skip_gnd=False):
         tot, gi, pa, pb, va, vb = best
         return (0, gi, pa + pb, va, (vb, None), tot)
 
+    def bakir_tel2(groups, net, t_net):
+        """bakır → tel → bakır → tel → bakır (en çok TEL2_N tel). Durum (hücre, tel sayısı) üzerinde Dijkstra;
+        bakır adımı G, tel atlaması L + TEL2_CEZA. Hedef: B grubunun bakır taşkınına ulaşmak.
+        Dönüş: (gi, bakir_parcalari, [(va, vb), ...], toplam) ya da None."""
+        import heapq
+        G = 0.5
+        FL = float(os.environ.get('CU_FLOOD', '40'))
+        NT = int(os.environ.get('TEL2_N', '2')); CEZA = float(os.environ.get('TEL2_CEZA', '8'))
+        CUMAX = float(os.environ.get('TEL2_CUMAX', '160'))
+        for gi in range(1, len(groups)):
+            allp = [s_[0] for g in (groups[0], groups[gi]) for s_ in cu_pts(g)]
+            if not allp:
+                continue
+            M_ = 20
+            x0 = math.floor((min(p[0] for p in allp) - M_) / G) * G; y0 = math.floor((min(p[1] for p in allp) - M_) / G) * G
+            x1 = max(p[0] for p in allp) + M_; y1 = max(p[1] for p in allp) + M_
+            nx, ny = int((x1 - x0) / G), int((y1 - y0) / G)
+            P = lambda k: (x0 + k[0] * G, y0 + k[1] * G)
+            free = {}; vok = {}
+            def okc(k):
+                if k not in free:
+                    q = P(k); free[k] = 0 <= k[0] <= nx and 0 <= k[1] <= ny and inside(q) and cu_seg_ok(q, q, net)
+                return free[k]
+            def vcan(k):
+                if k not in vok:
+                    vok[k] = via_ok(P(k), net)
+                return vok[k]
+            # B tarafı: tek yönlü bakır taşkını (hedef kümesi)
+            sB = {}
+            for s_ in cu_pts(groups[gi]):
+                sB[(int(round((s_[0][0] - x0) / G)), int(round((s_[0][1] - y0) / G)))] = s_[0]
+            dB = {k: 0.0 for k in sB}; pB = {}; pq = [(0.0, k) for k in sB]; heapq.heapify(pq)
+            while pq:
+                dc, k = heapq.heappop(pq)
+                if dc > dB.get(k, 1e9):
+                    continue
+                for di, dj, w in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)):
+                    n2 = (k[0] + di, k[1] + dj); nd = dc + w * G
+                    if nd <= FL and nd < dB.get(n2, 1e9) and okc(n2):
+                        dB[n2] = nd; pB[n2] = k; heapq.heappush(pq, (nd, n2))
+            # A tarafı: (hücre, tel) durumları
+            sA = {}
+            for s_ in cu_pts(groups[0]):
+                sA[(int(round((s_[0][0] - x0) / G)), int(round((s_[0][1] - y0) / G)))] = s_[0]
+            dist = {(k, 0): 0.0 for k in sA}; cu = {(k, 0): 0.0 for k in sA}; prev = {}
+            pq = [(0.0, k, 0) for k in sA]; heapq.heapify(pq)
+            best = None; nlin = 0
+            while pq:
+                if time.time() - t_net > float(os.environ.get('TAMAMLA_SN', '120')):
+                    break
+                dc, k, w = heapq.heappop(pq)
+                if dc > dist.get((k, w), 1e9):
+                    continue
+                if best and dc >= best[0]:
+                    break
+                if w > 0 and k in dB:
+                    tot = dc + dB[k]
+                    if not best or tot < best[0]:
+                        best = (tot, (k, w))
+                    continue
+                # bakır adımları
+                for di, dj, ww in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)):
+                    n2 = (k[0] + di, k[1] + dj); nd = dc + ww * G; nc = cu[(k, w)] + ww * G
+                    if nc <= CUMAX and nd < dist.get((n2, w), 1e9) and okc(n2):
+                        dist[(n2, w)] = nd; cu[(n2, w)] = nc; prev[(n2, w)] = ((k, w), 'cu'); heapq.heappush(pq, (nd, n2, w))
+                # tel atlamaları
+                if w >= NT or k in sA or prev.get((k, w), (None, ''))[1] == 'tel' or not vcan(k):
+                    continue
+                for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    for st in range(int(4.0 / G), int(TK.TEL_MAX / G) + 1):
+                        n2 = (k[0] + di * st, k[1] + dj * st); L = st * G; nd = dc + L + CEZA
+                        if nd >= dist.get((n2, w + 1), 1e9) or (best and nd >= best[0]):
+                            continue
+                        if not okc(n2) or not vcan(n2):
+                            continue
+                        if not line_ok(P(k), P(n2), net):
+                            nlin += 1; continue
+                        dist[(n2, w + 1)] = nd; cu[(n2, w + 1)] = cu[(k, w)]; prev[(n2, w + 1)] = ((k, w), 'tel')
+                        heapq.heappush(pq, (nd, n2, w + 1))
+            if os.environ.get('BT_DEBUG'):
+                print('bakir_tel2', net, gi, 'durum', len(dist), 'cizgi_red', nlin, 'bulundu', bool(best), flush=True)
+            if not best:
+                continue
+            # geri izleme: bakır koşuları ve teller
+            st_ = best[1]; runs = [[st_[0]]]; wires = []
+            while st_ in prev:
+                ps, kind = prev[st_]
+                if kind == 'tel':
+                    wires.append((P(ps[0]), P(st_[0]))); runs.append([ps[0]])
+                else:
+                    runs[-1].append(ps[0])
+                st_ = ps
+            def simp(pts):
+                segs = []; i = 0
+                while i < len(pts) - 1:
+                    j = len(pts) - 1
+                    while j > i + 1 and not cu_seg_ok(pts[i], pts[j], net):
+                        j -= 1
+                    if not cu_seg_ok(pts[i], pts[j], net):
+                        return None
+                    if math.dist(pts[i], pts[j]) > 1e-6:
+                        segs.append((pts[i], pts[j]))
+                    i = j
+                return segs
+            segs = []
+            for ri, r in enumerate(runs):
+                pts = [P(c) for c in r]
+                if ri == len(runs) - 1 and r[-1] in sA:
+                    pts[-1] = sA[r[-1]]
+                s2 = simp(pts)
+                if s2 is None:
+                    return None
+                segs += s2
+            kb = best[1][0]; cells = [kb]
+            while cells[-1] in pB:
+                cells.append(pB[cells[-1]])
+            if len(cells) > 1 or kb not in sB:
+                pts = [P(c) for c in cells]
+                if cells[-1] in sB:
+                    pts[-1] = sB[cells[-1]]
+                s2 = simp(pts)
+                if s2 is None:
+                    return None
+                segs += s2
+            # yeni teller birbirine ve öteki telin deliklerine yeterince uzak mı
+            for i in range(len(wires)):
+                for j in range(i + 1, len(wires)):
+                    if seg_seg(*wires[i], *wires[j]) < 0.8 + JUMPER_W:
+                        return None
+                    for q in wires[j]:
+                        if seg_pt(*wires[i][0], *wires[i][1], *q) < R + 0.8 + JUMPER_W / 2:
+                            return None
+            return (gi, segs, wires, best[0])
+        return None
+
     def hv_snap(L, G=0.5):
         out = {}
         for v, s in L:
@@ -1357,6 +1492,28 @@ def cmd_tamamla(d, skip_gnd=False):
                     g1 = groups.pop(gb)
                     for k in groups[ga]:
                         groups[ga][k] += g1[k]
+                    continue
+            if not best and TEL_HV and os.environ.get('BAKIR_TEL2', '0') == '1':
+                bt2 = bakir_tel2(groups, net, t_net)
+                if bt2:
+                    gdst, path, wires, Ltot = bt2
+                    ni = b.FindNet(net); W_ = cw(net)
+                    for (p0, p1) in path:
+                        tt = pcbnew.PCB_TRACK(b); tt.SetStart(pcbnew.VECTOR2I(MM(p0[0]), MM(p0[1])))
+                        tt.SetEnd(pcbnew.VECTOR2I(MM(p1[0]), MM(p1[1]))); tt.SetLayer(pcbnew.B_Cu); tt.SetWidth(MM(W_)); tt.SetNet(ni); b.Add(tt)
+                        o = Obs(); o.kind = 'trk'; o.net = net; o.a = p0; o.b = p1; o.w = W_; o.bb = bbox_pts([p0, p1], W_ / 2); o.ref = tt; obs.append(o)
+                    for (va_, vb_) in wires:
+                        for q in (va_, vb_):
+                            via = pcbnew.PCB_VIA(b); via.SetPosition(pcbnew.VECTOR2I(MM(q[0]), MM(q[1])))
+                            via.SetWidth(MM(VIA_D)); via.SetDrill(MM(VIA_DR)); via.SetNet(ni); b.Add(via); vias.append(q)
+                            o = Obs(); o.kind = 'via'; o.net = net; o.a = q; o.b = q; o.w = VIA_D
+                            o.bb = (q[0] - R, q[1] - R, q[0] + R, q[1] + R); o.ref = via; obs.append(o)
+                        tt = pcbnew.PCB_TRACK(b); tt.SetStart(pcbnew.VECTOR2I(MM(va_[0]), MM(va_[1]))); tt.SetEnd(pcbnew.VECTOR2I(MM(vb_[0]), MM(vb_[1])))
+                        tt.SetLayer(pcbnew.F_Cu); tt.SetWidth(MM(JUMPER_W)); tt.SetNet(ni); b.Add(tt); jl.append((va_, vb_))
+                    added.append((net, round(Ltot, 1), f'bakir+{len(wires)}tel'))
+                    g1 = groups.pop(gdst)
+                    for k in groups[0]:
+                        groups[0][k] += g1[k]
                     continue
             bend = None
             if not best and os.environ.get('TEL_KIVRIK', '0') != '1':
