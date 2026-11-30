@@ -280,3 +280,7 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
   - V12 kaynağı (TB1, F1, P4/P5, D1, C7.1) hoparlör döngüsünün İÇİNE konursa kesişme yok, ama gidiş-dönüş yan yana olamaz (döngü büyük).
   - Gidiş-dönüş yan yana (küçük döngü) istenirse V12 ya da hoparlör dönüşü bir kez kesişir → 1 kalın GÜÇ TELİ gerekir.
   - Önerim: U2 altında dikey GND omurgası (U2.3 → C6.2/C23.2 → C7.2 → TB1.2, 2,5 mm), V12 omurganın doğusunda, hoparlör gidiş-dönüşü doğu kenarda yan yana, dönüş omurgaya 1 kalın telle. Bu, güç bölümünün elle yerleştirilmesini gerektiriyor (tavlama bunu bulmuyor).
+- g1 (06:05): güç bölümü ELLE + kalanı tavlama. Sabit: C23 [182.12,27.5,0], C6 [190.62,35,180], C7 [190.62,44.5,180], D1 [190.62,55,0], P5/P4 doğuda, F1 [194,76,0], TB1 [191,88,0], TB2 [198,108,0], C25 [207,20,-90], C1 [205,42,180] (deney/adim4/g1/g1_yer.json).
+  - YOL ile sabit 2,5 mm: GND omurgası x=185,62 (U2.3→C23.2→C6.2→C7.2→(185,62;93)→TB1.2) ve V12 sütunu x=190,62 (U2.5→C6.1→C7.1→D1.1).
+  - Besleme zinciri TB1.1→F1→P4/P5→D1 tamamen omurganın doğusunda (kesişme yok). Hoparlör gidiş ve dönüş doğu şeridinde yan yana olabilir.
+  - run.sh: SABITLER ve EXTRA_STUBS dışarıdan verilebilir.
