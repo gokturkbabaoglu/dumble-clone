@@ -256,3 +256,10 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
 - **sema sonuç (şematik kopyala-yapıştır): e1 16 açık/13 tel, e2 16 açık/11 tel, e3 12 açık/20 tel.** Beklendiği gibi en kötü sonuç: GND/besleme etiketleri ve bacak sırası şematikte görünmüyor, kartta kesişmeye dönüşüyor.
 - r15 sonuç (R_ARALIK=15,24): r63 3 açık/13 tel, r64 4 açık/12 tel, r71 8 açık/9 tel. Aynı tohumlu a1b'ye göre tel 3–4 az. Üçünde de GND dolgu adası açığı.
 - r15b (02:55): r15 + U2.3 için 7 mm sabit GND kaçışı (KACIS U2:3:0:7) ve önüne YASAK kutusu; tohum 81–86. run.sh KACIS dışarıdan verilebilir.
+- r15b sonuç (U2.3 kaçışı + YASAK): 4–7 açık, 11–17 tel. Daha kötü (U2-- kaçışı her birinde açık). Bu yol bırakıldı.
+- **v13/ (commit 48e03e1): aday_c64 + elle düzeltmeler** → DRC 0/0/0, telkural 0, ovalkontrol 16 giriş 0 hata, en ince iz 2,0, 19 tel / 232 mm.
+  - Oval pedlere giren GND izleri silindi (dolgu bağlıyor); 1,6 mm GND kırıntıları silindi.
+  - U1.5 (C14) kuzey dalı x=96'dan saplama köşesine; U1.8 kuzey ucundan 1,5 mm dik çıkış; D2.2 güney ucundan aşağı, y=123,9 boyunca, x=197,43 dikeye.
+  - darserit: 9 küçük bölge (en büyüğü C8 pedleri arası 2,5 mm²).
+  - İnceleme: araclar/BRIF_v13.md (2. adım ses/parazit maddeleri ÖNEMLİ), inceleme.py BRIF env. claude -p çalışıyor.
+- r15c (04:50): r15 ayarı, tohum 91–96.
