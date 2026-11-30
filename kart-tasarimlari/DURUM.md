@@ -263,3 +263,10 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
   - darserit: 9 küçük bölge (en büyüğü C8 pedleri arası 2,5 mm²).
   - İnceleme: araclar/BRIF_v13.md (2. adım ses/parazit maddeleri ÖNEMLİ), inceleme.py BRIF env. claude -p çalışıyor.
 - r15c (04:50): r15 ayarı, tohum 91–96.
+- **v13 inceleme 1: DÜZELTME GEREK** (kritik yok). Rapor: v13/inceleme/RAPOR.md.
+  - Yerleşimden gelenler (ÖNEMLİ): TDA2003 çevresi dağınık (C22/R24/C21, R25/R26/C23, R27/C24 U2'den 25–45 mm), GND yıldız değil, hoparlör gidiş-dönüş ayrık (~600 mm² döngü), giriş katı (Q1-G 45 mm, C12–U1.7 55 mm) uzun, 19 tel.
+  - Yayın adımları atlanmıştı (yayinla.sh: etiket.py G/S/D, telno.py) → README Q1/GÜÇ teli metni karta uymuyor. Sonraki yayında yayinla.sh kullanılacak.
+  - Güç/hoparlör telleri zil teli (T3, T4) → yeni araclar/gucteli.py: güç ağı tellerinde delik 3,2/1,3, tel 1,6; DRC bozulursa geri alır (v13 denemesinde 5 telin 2'si sığdı).
+  - Ana GND dönüşü 2,0 mm izler (NO_GND=0 GND'yi 2,0 sınıfında yönlendiriyor) → GND güç pedleri arası 2,5 gerekli.
+  - Küçükler: mükerrer izler, F1.2–/V12 0,80 mm.
+- n1 (05:00): r15 ayarı + yerleşimde kritik küçük sinyal ağlarına yüksek ağırlık (U2± 20/15, C23/C24 15, Q1-G 12, J1-T 10, U1-BYPASS 12, C21 8, Q1-D 6) → inceleyicinin "parçaları U2/Q1/U1 dibine al" önerisi.
