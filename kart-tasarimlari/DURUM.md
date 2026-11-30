@@ -270,3 +270,6 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
   - Ana GND dönüşü 2,0 mm izler (NO_GND=0 GND'yi 2,0 sınıfında yönlendiriyor) → GND güç pedleri arası 2,5 gerekli.
   - Küçükler: mükerrer izler, F1.2–/V12 0,80 mm.
 - n1 (05:00): r15 ayarı + yerleşimde kritik küçük sinyal ağlarına yüksek ağırlık (U2± 20/15, C23/C24 15, Q1-G 12, J1-T 10, U1-BYPASS 12, C21 8, Q1-D 6) → inceleyicinin "parçaları U2/Q1/U1 dibine al" önerisi.
+- n1 sonuç: n71 3 açık/16 tel, n63 4 açık/12 tel, n64 6 açık/13 tel. r15c: q93 2 açık/21 tel, q92 5/11, q91 6/13. Tekrarlayan açıklar: U2-- kaçışı, U1-BYPASS (C12). İkinci geçiş n71'de yol bulamadı.
+- **v13 güncellendi (commit c7c039d)**: mükerrer 6 iz, ana GND TB1.2→C7.2 ve U2.3→C6.2 2,5 mm (TB1→TB2 zincirinde sığmayan 3 parça 2,0), T3 hoparlör ve T16 V12 GÜÇ TELİ, yayinla.sh ile (Q1 G/S/D, tel numaraları). DRC 0/0/0, telkural 0, ovalkontrol 0. 2. inceleme çalışıyor.
+- n2 (05:15): n1 ayarı, tohum 81–86.
