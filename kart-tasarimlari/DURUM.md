@@ -284,3 +284,7 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
   - YOL ile sabit 2,5 mm: GND omurgası x=185,62 (U2.3→C23.2→C6.2→C7.2→(185,62;93)→TB1.2) ve V12 sütunu x=190,62 (U2.5→C6.1→C7.1→D1.1).
   - Besleme zinciri TB1.1→F1→P4/P5→D1 tamamen omurganın doğusunda (kesişme yok). Hoparlör gidiş ve dönüş doğu şeridinde yan yana olabilir.
   - run.sh: SABITLER ve EXTRA_STUBS dışarıdan verilebilir.
+- n2 sonuç: m81 1 açık/13 tel/0 ihlal; m86 3/15; m84 4/18; m85 4/14; m82 5/18; m83 10/15.
+  - m81 açığı U2.2 (U2--): U2± izleri silinip ikinci geçişle (TOP=1) yeniden yönlendirildi → telsiz kapandı. Sonra oval/GND düzeltmeleri (v13 yöntemi).
+- **v14/ (commit, 07:10): m81 → DRC 0/0/0, telkural 0, ovalkontrol 0, en ince 2,0, 13 tel.** darserit 4 bölge. Hoparlör teli GÜÇ TELİ deliğine sığmadı. İnceleme çalışıyor (ONCEKI_RAPOR = v13 2. rapor, kontrol listesi olarak).
+- g1 sonuç: montaj delikleri (MH2, MH5) C25 ve F1 ile çakıştı (benim hatam) → 8–12 açık. g2: C25 [200,24,-90], F1 [194,70,0], P4 [204,62.5], P5 [210,60.5] ile yeniden (çalışıyor).
