@@ -2,7 +2,7 @@
 
 Üretim: 2026-11-30 · Durum: **HOLD** (baskı denenmedi)
 
-v13 (2. adım, sinyal akışı topolojisi, 4. aşama yöntemi): GND de yönlendiriciye verildi (NO_GND=0), U2.3 → C23.2 → C6.2 GND yolu baştan sabit 2,5 mm (YOL), U1 oval kaçışları sabit. Kaynak: deney/adim4/a1c c64 + elle düzeltmeler: /V12 köprüsü (x=163 teli); köprü yolundaki çapraz GND izi silindi (GND dolgudan bağlı); gereksiz paralel RV2.2 teli silindi; oval pedlere (U1.2/U1.4/TR1.2/TR1.3/D2.1) giren GND izleri silindi (dolgu bağlıyor); 1,6 mm'lik üç GND kırıntısı silindi; U1.5 (C14) ve D2.2 yandan temas, U1.8 yandan giriş elle düzeltildi (ovalkontrol 16 giriş, 0 hata). AÇIK KALANLAR: (1) tel sayısı 19 (hedef ≤8 tutmadı; v12-final 17). (2) GND kaplamasında 1,5 mm altında 9 küçük bölge (darserit.py); en büyüğü C8 pedleri arasında 5,2×1,1 mm (2,5 mm²), pede yapışık, bağlantı taşımıyor. İnceleme bekleniyor.
+v13 (2. adım, sinyal akışı topolojisi, 4. aşama yöntemi), 1. inceleme düzeltmeleri: mükerrer 6 iz silindi; ana GND dönüşü TB1.2→C24.2→C7.2 ve U2.3→C23.2→C6.2 2,5 mm (TB1.2→TB2.2 zincirinde yalnız sığan parçalar 2,5, kalanı 2,0 — R3/F1/TB2 pedlerine 0,8 mm kalmıyor); hoparlör teli T(C25-Pad2) ve V12 köprü teli GÜÇ TELİ (Ø3,2/1,3 delik, 1,6 mm) — V12'nin 18 mm teli (C1 tarafı) ve iki V2 teli sığmadı, zil teli; Q1 G/S/D ve tel numaraları kart üstünde (yayinla.sh). Kaynak: deney/adim4/a1c c64 + elle düzeltmeler (/V12 köprüsü x=163; oval pedlere giren GND izleri ve 1,6 mm kırıntılar silindi; U1.5/U1.8/D2.2 girişleri). AÇIK KALANLAR (yerleşimden, bu sürümde düzeltilmedi): (1) tel 19 (hedef ≤8); (2) TDA2003 çevresi dağınık (C22/R24/C21, R25/R26/C23, R27/C24 U2'den uzak); (3) GND yıldız değil, hoparlör gidiş-dönüş ayrık; (4) giriş katı yolları uzun (Q1-G, C12–U1.7); (5) GND kaplamasında 1,5 mm altında 9 küçük bölge (en büyüğü C8 pedleri arası 2,5 mm²).
 
 ## Özet
 
@@ -10,7 +10,7 @@ v13 (2. adım, sinyal akışı topolojisi, 4. aşama yöntemi): GND de yönlendi
 |---|---|
 | Kart boyutu | 185.0 × 116.5 mm |
 | En ince alt iz | 2.0 mm |
-| İz genişliği dağılımı (uzunluk) | 2.0 mm: %81.0, 2.5 mm: %19.0 |
+| İz genişliği dağılımı (uzunluk) | 2.0 mm: %80.1, 2.5 mm: %19.9 |
 | ≥ 2 mm iz oranı | %100.0 |
 | Atlama teli | 19 tel (19 düz parça, toplam 232 mm), 37 tel deliği (Ø2,6 mm ped / 0,9 mm delik; GÜÇ tellerinde Ø3,2 / 1,3 mm) |
 | DRC | 0 ihlal, 0 bağlantısız, şema eşliği 0 |
@@ -54,7 +54,7 @@ Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil t
 |---|---|---|---|---|---|---|
 | T1 | Net-(Q1-D) | 59.5, 72.5 | — | 37.5, 72.5 | 22.0 |  |
 | T2 | Net-(RV2-Pad2) | 126.5, 109.0 | — | 148.5, 109.0 | 22.0 |  |
-| T3 | Net-(C25-Pad2) | 201.0, 103.5 | — | 182.0, 103.5 | 19.0 |  |
+| T3 | Net-(C25-Pad2) | 201.0, 103.5 | — | 182.0, 103.5 | 19.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır |
 | T4 | /V12 | 181.0, 45.0 | — | 163.0, 45.0 | 18.0 |  |
 | T5 | Net-(C21-Pad1) | 139.0, 52.0 | — | 139.0, 34.5 | 17.5 |  |
 | T6 | /V2 | 114.0, 24.5 | — | 129.0, 24.5 | 15.0 |  |
@@ -67,7 +67,7 @@ Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil t
 | T13 | GND | 65.0, 110.5 | — | 73.0, 110.5 | 8.0 | ZORUNLU: GND adalarını birleştirir |
 | T14 | GND | 84.0, 83.5 | — | 92.0, 83.5 | 8.0 | ZORUNLU: GND adalarını birleştirir |
 | T15 | GND | 145.5, 99.5 | — | 138.0, 99.5 | 7.5 | ZORUNLU: GND adalarını birleştirir |
-| T16 | /V12 | 163.0, 41.5 | — | 163.0, 34.5 | 7.0 |  |
+| T16 | /V12 | 163.0, 41.5 | — | 163.0, 34.5 | 7.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır |
 | T17 | Net-(C19-Pad1) | 151.2, 65.7 | — | 151.2, 58.8 | 6.9 |  |
 | T18 | Net-(C10-Pad2) | 89.2, 111.6 | — | 82.8, 111.6 | 6.3 |  |
 | T19 | Net-(C19-Pad1) | 128.8, 79.2 | — | 122.6, 79.2 | 6.2 |  |
