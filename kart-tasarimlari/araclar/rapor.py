@@ -166,7 +166,7 @@ def main(d, note):
         guc = order and (round(order[0][1], 1), round(order[0][2], 1)) in thick
         yed = order and any({(round(order[0][1], 1), round(order[0][2], 1)), (round(order[-1][1], 1), round(order[-1][2], 1))} ==
                             {(round(y[0], 1), round(y[1], 1)), (round(y[2], 1), round(y[3], 1))} for y in YEDEK)
-        note = ('**GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır' if guc
+        note = ('**GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), ' + ('güç katı GND akımını taşır' if n == 'GND' else ('hoparlör akımını taşır' if n in ('Net-(C25-Pad2)', 'Net-(C25-Pad1)', 'Net-(TB2-Pin_1)') else 'besleme akımını taşır')) if guc
                 else ('YEDEK — bir GÜÇ TELİ ile aynı iki GND adasını bağlar (ince zil teli yeterli; sökmeyin)' if yed
                       else (gnd_note if n == "GND" else "")))
         L.append(f'| T{i2} | {n} | {e1} | {bk} | {e2} | {length:.1f} | {note} |')

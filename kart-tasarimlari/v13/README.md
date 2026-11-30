@@ -54,7 +54,7 @@ Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil t
 |---|---|---|---|---|---|---|
 | T1 | Net-(Q1-D) | 59.5, 72.5 | — | 37.5, 72.5 | 22.0 |  |
 | T2 | Net-(RV2-Pad2) | 126.5, 109.0 | — | 148.5, 109.0 | 22.0 |  |
-| T3 | Net-(C25-Pad2) | 201.0, 103.5 | — | 182.0, 103.5 | 19.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır |
+| T3 | Net-(C25-Pad2) | 201.0, 103.5 | — | 182.0, 103.5 | 19.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), hoparlör akımını taşır |
 | T4 | /V12 | 181.0, 45.0 | — | 163.0, 45.0 | 18.0 |  |
 | T5 | Net-(C21-Pad1) | 139.0, 52.0 | — | 139.0, 34.5 | 17.5 |  |
 | T6 | /V2 | 114.0, 24.5 | — | 129.0, 24.5 | 15.0 |  |
@@ -67,7 +67,7 @@ Her satır tek parça teldir (GÜÇ TELİ yazanlar kalın kablo, ötekiler zil t
 | T13 | GND | 65.0, 110.5 | — | 73.0, 110.5 | 8.0 | ZORUNLU: GND adalarını birleştirir |
 | T14 | GND | 84.0, 83.5 | — | 92.0, 83.5 | 8.0 | ZORUNLU: GND adalarını birleştirir |
 | T15 | GND | 145.5, 99.5 | — | 138.0, 99.5 | 7.5 | ZORUNLU: GND adalarını birleştirir |
-| T16 | /V12 | 163.0, 41.5 | — | 163.0, 34.5 | 7.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), güç katı GND akımını taşır |
+| T16 | /V12 | 163.0, 41.5 | — | 163.0, 34.5 | 7.0 | **GÜÇ TELİ** — ≥0,5 mm² kablo (delik Ø1,3), besleme akımını taşır |
 | T17 | Net-(C19-Pad1) | 151.2, 65.7 | — | 151.2, 58.8 | 6.9 |  |
 | T18 | Net-(C10-Pad2) | 89.2, 111.6 | — | 82.8, 111.6 | 6.3 |  |
 | T19 | Net-(C19-Pad1) | 128.8, 79.2 | — | 122.6, 79.2 | 6.2 |  |
