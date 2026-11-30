@@ -273,3 +273,10 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
 - n1 sonuç: n71 3 açık/16 tel, n63 4 açık/12 tel, n64 6 açık/13 tel. r15c: q93 2 açık/21 tel, q92 5/11, q91 6/13. Tekrarlayan açıklar: U2-- kaçışı, U1-BYPASS (C12). İkinci geçiş n71'de yol bulamadı.
 - **v13 güncellendi (commit c7c039d)**: mükerrer 6 iz, ana GND TB1.2→C7.2 ve U2.3→C6.2 2,5 mm (TB1→TB2 zincirinde sığmayan 3 parça 2,0), T3 hoparlör ve T16 V12 GÜÇ TELİ, yayinla.sh ile (Q1 G/S/D, tel numaraları). DRC 0/0/0, telkural 0, ovalkontrol 0. 2. inceleme çalışıyor.
 - n2 (05:15): n1 ayarı, tohum 81–86.
+- **v13 inceleme 2: DÜZELTME GEREK** (deney/adim4/v13_rapor2.md). Düzelenler: Q1 G/S/D, T3 hoparlör GÜÇ TELİ, TB1→C7 GND 2,5.
+  - YENİ ÖNEMLİ: TDA2003 toprağı (U2.3/C6.2/C23.2) ana dönüşe (C7.2/TB1.2) /V12 hattı yüzünden kısa yoldan bağlı değil (~110–140 mm dolaşıyor). Kurala uygun tek tel köprü yok (adaylar C6/C7 pedi üstünden geçiyor). → güç bölümü yeniden yerleşmeli.
+  - Benim hatam: TB1→TB2 zincirini 2,5 yapan parçalar DRC yüzünden geri alınmıştı, README "sığanlar 2,5" diyordu → README düzeltildi. T16 değil T4 kalın olmalıydı (T4 sığmadı) → README'ye yazıldı.
+- **Güç bölümü analizi (gündüz kullanıcıyla):** U2 pinlerinin çevre sırası 1(+IN) 3(GND) 5(V12) 4(OUT) 2(−IN). Hoparlör döngüsü OUT→C25→hoparlör→GND, V12'yi ya içine alır ya da keser:
+  - V12 kaynağı (TB1, F1, P4/P5, D1, C7.1) hoparlör döngüsünün İÇİNE konursa kesişme yok, ama gidiş-dönüş yan yana olamaz (döngü büyük).
+  - Gidiş-dönüş yan yana (küçük döngü) istenirse V12 ya da hoparlör dönüşü bir kez kesişir → 1 kalın GÜÇ TELİ gerekir.
+  - Önerim: U2 altında dikey GND omurgası (U2.3 → C6.2/C23.2 → C7.2 → TB1.2, 2,5 mm), V12 omurganın doğusunda, hoparlör gidiş-dönüşü doğu kenarda yan yana, dönüş omurgaya 1 kalın telle. Bu, güç bölümünün elle yerleştirilmesini gerektiriyor (tavlama bunu bulmuyor).
