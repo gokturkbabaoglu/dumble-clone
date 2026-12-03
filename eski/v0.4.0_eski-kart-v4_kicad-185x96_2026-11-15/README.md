@@ -1,6 +1,6 @@
 # Kart v4 — KiCad + Freerouting, 185 × 96 mm (arşiv)
 
-> **Eski sürüm.** Yerini kart v5 aldı: [`../v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`](../v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/). Bu klasör yalnızca arşiv içindir.
+> **Eski sürüm.** Yerini kart v5 aldı: [`../../kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`](../../kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/). Bu klasör yalnızca arşiv içindir.
 
 KiCad 10'da `../v2_v3/araclar/design2.py` netlistinden üretilen, Freerouting ile yönlendirilen kart. GND dolgusu, 2 tel köprü (K1, K2). 18 Kasım'da yerleşim aynı kalarak yollar 1–2,5 mm'ye kalınlaştırıldı (eski PR #12, `kalin-yollar` dalı). Toner transferde sorun çıkınca kart v5'e geçildi.
 

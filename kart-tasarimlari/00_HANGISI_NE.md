@@ -2,7 +2,8 @@
 
 **Ana dizin (`~/Projects/dumble-clone/`):**
 - `guncel/`: **en güncel kartlar ve güçlü adaylar (kopya)**: E8, E7, v12-final, v7, v14.
-- `kart-tasarimlari/`: **bütün kart tasarımları** (v0, v1, v2), yedekler, deneyler, araçlar, notlar (bu dosya).
+- `kart-tasarimlari/`: süren çalışma: elle kartın bütün dönüm noktaları (v2.x, `yedekler/`), ana şematik v0.5.0, deneyler, araçlar, notlar (bu dosya).
+- `eski/`: eski kart sürümleri: v0.1–v0.4 ve bütün v1.x otomatik kartlar.
 - `simulasyonlar-microcap/`: devre simülasyonları. `parca-gorselleri/`: jak/anahtar/soğutucu çizimleri.
 
 Bütün kart klasörleri sürüm numarasıyla adlandırıldı. Klasör adında eski adı da duruyor (ör. `v1.12.1_oto-v12-final_…`). Her klasörün içinde `SURUM_NOTU.txt` var: ne olduğu, kim yaptı, tarih, puanları.
@@ -45,27 +46,27 @@ Not: v1.4.0–v1.7.0'ın "DRC 0" sonucu sahte (kural dosyasındaki "Termal kol" 
 
 ## Bütün sürümler
 
-### v1: otomatik (Claude)
+### v1: otomatik (Claude) — hepsi `../eski/` altında
 | Sürüm | Klasör | Kısaca |
 |---|---|---|
-| v1.1.0 | `v1.1.0_oto-v1_ilk-gecerli_2026-11-27/` | İlk geçerli otomatik kart, 185×96 |
-| v1.2.0 | `v1.2.0_oto-v2_2026-11-27/` | v1 düzeltmeleri |
-| v1.3.0 | `v1.3.0_oto-v3_2026-11-27/` | Q1 etiketleri, tel tablosu |
-| v1.4.0 | `v1.4.0_oto-v4_bogulma-cozuldu_2026-11-28/` | Boğulma çözüldü, 19 tel |
-| v1.5.0 | `v1.5.0_oto-v5_2026-11-28/` | Kaplama kenardan 1 mm içeri |
-| v1.6.0 | `v1.6.0_oto-v6_2026-11-28/` | Güç katı yeniden yerleşti |
-| v1.7.0 | `v1.7.0_oto-v7_185x96-son-tam_2026-11-28/` | 185×96'nın son tam bağlı kartı |
-| v1.7.1 | `v1.7.1_oto-k16-r4_…/` | Yeni kurallarla 185×96 en iyi (1 açık) |
-| v1.7.2 | `v1.7.2_oto-k16-r7_…/` | Yeni kurallarla 185×96 ikinci (2 açık) |
-| v1.8.0 | `v1.8.0_oto-v8_185x116-yeni-kurallar_2026-11-28/` | Yeni kurallar, kart 185×116 |
-| v1.9.0 | `v1.9.0_oto-v9_2026-11-28/` | Güç kat GND telleri |
-| v1.10.0 | `v1.10.0_oto-v10_dru-duzeltmesi_2026-11-28/` | Sahte DRC sorunu düzeltildi |
-| v1.11.0 | `v1.11.0_oto-v11_2026-11-28/` | Hoparlör dönüşü |
-| v1.12.0 | `v1.12.0_oto-v12_ilk-GECTI_2026-11-28/` | İlk GEÇTİ alan kart |
-| v1.12.1 | `v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` | Otomatiklerin en temizi, ev-baskisi/ hazır |
-| v1.13.0 | `v1.13.0_oto-v13_sinyal-akisi_2026-11-30/` | Sinyal akışı düzeni, 19 tel |
-| v1.14.0 | `v1.14.0_oto-v14_son-oto-aday_2026-11-30/` | Son otomatik aday, 13 tel |
-| v1.15.0 | `v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/` | Yarım, BIRAK |
+| v1.1.0 | `../eski/v1.1.0_oto-v1_ilk-gecerli_2026-11-27/` | İlk geçerli otomatik kart, 185×96 |
+| v1.2.0 | `../eski/v1.2.0_oto-v2_2026-11-27/` | v1 düzeltmeleri |
+| v1.3.0 | `../eski/v1.3.0_oto-v3_2026-11-27/` | Q1 etiketleri, tel tablosu |
+| v1.4.0 | `../eski/v1.4.0_oto-v4_bogulma-cozuldu_2026-11-28/` | Boğulma çözüldü, 19 tel |
+| v1.5.0 | `../eski/v1.5.0_oto-v5_2026-11-28/` | Kaplama kenardan 1 mm içeri |
+| v1.6.0 | `../eski/v1.6.0_oto-v6_2026-11-28/` | Güç katı yeniden yerleşti |
+| v1.7.0 | `../eski/v1.7.0_oto-v7_185x96-son-tam_2026-11-28/` | 185×96'nın son tam bağlı kartı |
+| v1.7.1 | `../eski/v1.7.1_oto-k16-r4_185x96-yeni-kurallar_2026-11-28/` | Yeni kurallarla 185×96 en iyi (1 açık) |
+| v1.7.2 | `../eski/v1.7.2_oto-k16-r7_185x96-yeni-kurallar_2026-11-28/` | Yeni kurallarla 185×96 ikinci (2 açık) |
+| v1.8.0 | `../eski/v1.8.0_oto-v8_185x116-yeni-kurallar_2026-11-28/` | Yeni kurallar, kart 185×116 |
+| v1.9.0 | `../eski/v1.9.0_oto-v9_2026-11-28/` | Güç kat GND telleri |
+| v1.10.0 | `../eski/v1.10.0_oto-v10_dru-duzeltmesi_2026-11-28/` | Sahte DRC sorunu düzeltildi |
+| v1.11.0 | `../eski/v1.11.0_oto-v11_2026-11-28/` | Hoparlör dönüşü |
+| v1.12.0 | `../eski/v1.12.0_oto-v12_ilk-GECTI_2026-11-28/` | İlk GEÇTİ alan kart |
+| v1.12.1 | `../eski/v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` | Otomatiklerin en temizi, ev-baskisi/ hazır |
+| v1.13.0 | `../eski/v1.13.0_oto-v13_sinyal-akisi_2026-11-30/` | Sinyal akışı düzeni, 19 tel |
+| v1.14.0 | `../eski/v1.14.0_oto-v14_son-oto-aday_2026-11-30/` | Son otomatik aday, 13 tel |
+| v1.15.0 | `../eski/v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/` | Yarım, BIRAK |
 
 ### v2: elle çizilen kart
 | Sürüm | Klasör | Kısaca |
@@ -89,12 +90,12 @@ Not: v1.4.0–v1.7.0'ın "DRC 0" sonucu sahte (kural dosyasındaki "Termal kol" 
 | ara anlar | `yedekler/ara-anlar_v2.*/` | Tek dosyalık ara kayıtlar |
 
 ### v0: eski dönem
-`v0.1.0_eski-kart-v1_2026-11-09/`, `v0.2.0_eski-kart-v2-v3_2026-11/`, `v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/`; ana şematik `v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/` (v0.5.0; eskiden `guncel/kicad/`, araçlar artık bu yola bakıyor). Eski dönemin açıklaması: `v0-ESKI-DONEM_OKU_BENI.md`.
+`../eski/v0.1.0_eski-kart-v1_2026-11-09/`, `../eski/v0.2.0_eski-kart-v2-v3_2026-11/`, `../eski/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/`; ana şematik `v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/` (v0.5.0; eskiden `guncel/kicad/`, araçlar artık bu yola bakıyor). Eski dönemin açıklaması: `../eski/README.md`.
 
 ### Diğer
 - `deney/v1-oto-akis-denemeleri_2026-11-27_12-01/`: otomatik akışın yüzlerce ara denemesi (k8…k17, h*, sa*, gece, adim2–4 …), adları araçların verdiği kısaltmalar; açıklama içindeki `OKU_BENI.txt` ve `DURUM.md`.
 - `deney/v1.15.0-deney_oto-akis-turu_2026-12-01/`: v1.15.0'ı üreten otomatik tur. `deney/v2.*`: elle kartın deneyleri ve çalışma kaynakları.
-- `v1-oto-deney-ozetleri/`: otomatik deneme turlarının özet tabloları (git'te).
+- `../eski/v1-oto-deney-ozetleri/`: otomatik deneme turlarının özet tabloları (git'te).
 - `araclar/`: otomatik akış betikleri (ana şematik ve parça görselleri yolları güncellendi; deney/ klasör adları eski).
 - `degerlendirme/`: iki bağımsız puanlama raporu.
-- Geri alma: önce `geri_al_duzen2_2026-12-03.sh` (kayıt `DUZEN2_2026-12-03.md`), sonra istenirse `geri_al_adlandirma_2026-12-03.sh` (kayıt `YENIDEN_ADLANDIRMA_2026-12-03.md`).
+- Geri alma: bu düzen git'e işlendi (03.12), önceki hallere git geçmişinden dönülebilir. Yerel geri alma betikleri ve kayıtları: `YENIDEN_ADLANDIRMA_2026-12-03.md`, `DUZEN2_2026-12-03.md` (yalnız eski/ taşımasından önceki duruma göre çalışır).

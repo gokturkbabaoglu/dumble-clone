@@ -6,56 +6,38 @@
 
 ## Durum (3 Aralık 2026)
 
-- **En güncel kartlar (elle çizilen):** E7 = v2.5.0 (kullanıcının son el çizimi) ve E8 = v2.6.0 (ortak model, iki bağımsız puanlamada 1.). Kopyaları `guncel/`, bütün sürümlerin rehberi `kart-tasarimlari/00_HANGISI_NE.md`.
-- Aşağıdaki 28 Kasım durumu otomatik tasarım dönemine ait.
-
-### 28 Kasım 2026 (otomatik dönem)
-
-- **Basılmaya en hazır kart: [`kart-tasarimlari/v1.12.0_oto-v12_ilk-GECTI_2026-11-28/`](kart-tasarimlari/v1.12.0_oto-v12_ilk-GECTI_2026-11-28/)**, boyutu 185 × 116 mm, bağımsız incelemeden **GEÇTİ**.
-  - Tek yüz (yalnız alt bakır), lazerle boya yakma + asit için.
-  - DRC: 0 ihlal, 0 bağlantısız uç. Denetim gerçek 0,8 mm boşluk ve 1 mm kenar payıyla yapıldı.
-  - En ince bakır 1,5 mm. İzlerin çoğu 2,0 mm, besleme izleri 2,5–3,0 mm.
-  - 16 düz atlama teli: her biri en fazla 25 mm ve hiçbir parçanın altından ya da üstünden geçmiyor. 4 tanesi güç katının GND'sini taşıyan kalın "GÜÇ TELİ".
-  - Baskı dosyaları ve tel numaralı montaj PDF'i `v1.12.0_oto-v12_ilk-GECTI_2026-11-28/ev-baskisi/` içinde. Tel tablosu ve montaj notları `v1.12.0_oto-v12_ilk-GECTI_2026-11-28/README.md` içinde.
-- **Sıradaki iş:** [`kart-tasarimlari/YAPILACAKLAR.md`](kart-tasarimlari/YAPILACAKLAR.md). Kullanıcı "başla" deyince yapılacak.
-  - **1. adım, v12 final:** küçültme (mümkünse 185 × 96'nın altına), sabit iz genişliği (sinyal 2,0 / güç 2,5 mm), izden geniş pedler, yalnız yatay ya da dikey teller, GND bakırında yazı için yer tutucu.
-  - **2. adım:** hazır amfi kartlarındaki gibi sinyal akışlı, daha derli toplu ve parazite karşı önlemli yeni yerleşim.
-- **Açık konu:** v12, eski 185 × 96 karttan 20 mm uzun ve üstteki MH1–MH3 montaj deliklerinin yeri değişti. Kutuya sığıp sığmadığı henüz bilinmiyor.
-- **185 × 96 denemeleri:** henüz tam bağlı bir kart çıkmadı. En iyisi k16_r4: 0 ihlal, 1 bağlantısız uç. Dosyaları [`kart-tasarimlari/v1-oto-deney-ozetleri/`](kart-tasarimlari/v1-oto-deney-ozetleri/) içinde.
+- **Kart elle çizildi ve iki bağımsız incelemeden geçti.** İki aday var, ikisi de DRC 0 ihlal / 0 bağlantısız:
+  - **E8 = v2.6.0, ortak model (önerilen):** [`guncel/1_v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1/`](guncel/1_v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1/). E7'nin üstüne: C6 (100 nF) TDA2003'ün yanına, 3 kısa düz GND teli (W1–W3), kenar kuralı düzeltmesi. İki bağımsız puanlamada da 1. (73,9 / 82,4).
+  - **E7 = v2.5.0, kullanıcının son el çizimi:** [`guncel/2_v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS/`](guncel/2_v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS/). 178 × 98 mm, tek yüz, üst yüzde iz ve via yok, yalnız 2 atlama (R32, R33). Puanlar 65,5 / 79,8.
+- **Üretim:** Creality Falcon 2 40 W diyot lazer: bakıra mat siyah boya → lazerle bakır olmayacak yerlerin boyası kazınır (alt bakır negatif + aynalı) → perklorür / sodyum persülfat → delme → dış hat testereyle (FR4 lazerle kesilmez).
+- **Basmadan önce yapılacaklar** ([`kart-tasarimlari/YAPILACAKLAR.md`](kart-tasarimlari/YAPILACAKLAR.md) "EN GÜNCEL"): E8 mi E7 mi kararı; pot sırası altındaki iki iz kenara 0,2 mm, en az 1 mm içeri alınacak; R33 yerine 0,8 mm tel; E8'in W1–W3 telleri yalnız Eco1 katmanında çizili, montaj çıktısı gerek.
 - Parçalar alındı. Kart henüz basılmadı, devre henüz denenmedi.
-- Devre (netlist) Rev 5 + RV4 DRIVE; simülasyonları [`simulasyonlar-microcap/`](simulasyonlar-microcap/README.md). Şema ve parça listesi kart sürümlerinin hiçbirinde değişmedi.
-- Ayrıntılı çalışma günlüğü (kurallar, araçlar, her sürümün sorunları ve çözümleri): [`kart-tasarimlari/DURUM.md`](kart-tasarimlari/DURUM.md).
+- Devre (netlist) Rev 5 + RV4 DRIVE; simülasyonlar [`simulasyonlar-microcap/`](simulasyonlar-microcap/README.md). Şema ve parça listesi hiçbir kart sürümünde değişmedi (elle çizilen kartta yalnız JP1 kaldırıldı: J1.TN doğrudan GND).
 
-## Kart sürümleri (`kart-tasarimlari/`)
+## Kart sürümleri
 
-Her sürüm klasöründe KiCad projesi (`amfi_yeni.kicad_pro`), baskı dosyaları (`ev-baskisi/`), `README.md`, `istatistik.json` ve bağımsız inceleme raporu (`inceleme/RAPOR.md`) var.
+Bütün sürümler numaralı ve her klasörde `SURUM_NOTU.txt` var. Tam liste ve puanlar: [`kart-tasarimlari/00_HANGISI_NE.md`](kart-tasarimlari/00_HANGISI_NE.md), dönüm noktaları: [`kart-tasarimlari/DONUM_NOKTALARI.md`](kart-tasarimlari/DONUM_NOKTALARI.md).
 
-| Sürüm | Boyut (mm) | Tel parçası | Tel toplamı (mm) | Geçiş deliği | İnceleme | Ne değişti |
-|---|---|---|---|---|---|---|
-| v1 | 185 × 96 | 30 | — | 18 | KRİTİK | İlk otomatik kart; Q1 bacak sırası hatası |
-| v2 | 185 × 96 | 19 | — | 21 | DÜZELTME GEREK | Q1 G/S/D etiketleri, ortak delikler 1,2 mm |
-| v3 | 185 × 96 | 19 | — | 21 | yapılmadı (kota) | v2 bakırı + düzgün README |
-| v4 | 185 × 96 | 19 | 195,9 | 21 | DÜZELTME GEREK | Boğumlanma giderildi, ağ başına tek genişlik, damla birleşimleri |
-| v5 | 185 × 96 | 19 | 195,9 | 21 | DÜZELTME GEREK | GND kaplaması kenardan 1 mm içeride |
-| v6 | 185 × 96 | 26 | 205,8 | 27 | DÜZELTME GEREK | Güç katı yeniden yerleşti; V12 ve hoparlör hattında tel yok |
-| v7 | 185 × 96 | 25 | 201,8 | 25 | DÜZELTME GEREK | Tel pedleri 1,2 mm, gereksiz tel silindi |
-| v8 | 185 × 116 | 14 | 128,1 | 28 | DÜZELTME GEREK | Yeni kurallar: bakır ≥1,5 mm, tel tek düz parça ≤25 mm |
-| v9 | 185 × 116 | 16 | 144,8 | 32 | DÜZELTME GEREK | Kalın GÜÇ TELLERİ (Ø3,2 / 1,3 mm delik) |
-| v10 | 185 × 116 | 16 | 159,1 | 32 | DÜZELTME GEREK | `.kicad_dru` hatası bulundu; DRC artık gerçekten 0,8 mm denetliyor |
-| v11 | 185 × 116 | 17 | 168,1 | 34 | DÜZELTME GEREK | TB2.2 güç teli, tel etiketleri |
-| **v12** | **185 × 116** | **16** | **161,8** | **32** | **GEÇTİ** | Tel–tel kesişme denetimi, güç telleri yeniden yerleşti |
+| Sürüm | Ne | Nerede |
+|---|---|---|
+| **v2.x** | **Elle çizilen kart** (30.11–03.12): E1 = v2.0.0 boş kart … E6 = v2.4.0 elle yollar, **E7 = v2.5.0**, **E8 = v2.6.0** | [`guncel/`](guncel/OKU_BENI.txt) (en güncel kopyalar), [`kart-tasarimlari/yedekler/`](kart-tasarimlari/yedekler/) (bütün dönüm noktaları) |
+| v1.x | Claude'un otomatik kartları (27.11–01.12): v1.1.0 … v1.15.0. Otomatiklerin en temizi v1.12.1 (v12-final, 185 × 116,5, 17 tel) | [`eski/`](eski/README.md) |
+| v0.5.0 | **Ana şematik kaynağı** + eski kart v5 (185 × 96, ince yollar). Bütün kartlar bu şematikten üretildi | [`kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`](kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/) |
+| v0.1–v0.4 | Eski dönem kartları (v1, v2/v3, ilk KiCad kartı v4) | [`eski/`](eski/README.md) |
+
+Bağımsız puanlamalar (03.12): [`kart-tasarimlari/degerlendirme/`](kart-tasarimlari/degerlendirme/). Kriterli puanlamada E8 73,9 · v12-final 67,2 · E7 65,5; kör puanlamada (kart adları gizli, Falcon 2 lazer üretimi) E8 82,4 · E7 79,8 · v7 69,1 · … · v12-final 61,8.
 
 ## Klasörler
 
 | Klasör | İçerik |
 |---|---|
-| [`guncel/`](guncel/OKU_BENI.txt) | **En güncel kartlar ve güçlü adaylar (kopya):** 1 E8 = v2.6.0 ortak model, 2 E7 = v2.5.0 kullanıcının son el çizimi, 3 v12-final, 4 v7, 5 v14 |
-| [`kart-tasarimlari/`](kart-tasarimlari/00_HANGISI_NE.md) | **Bütün kart tasarımları**, sürüm numaralı: v0.x eski dönem + ana şematik kaynağı (v0.5.0), v1.x otomatik kartlar, v2.x elle çizilen kart (`yedekler/`, `deney/`). Rehber `00_HANGISI_NE.md`, dönüm noktaları `DONUM_NOKTALARI.md`, günlük `DURUM.md`, kararlar `YAPILACAKLAR.md` |
-| [`kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`](kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/) | Ana şematik, ayak izi kütüphanesi `amfi_yeni.pretty`, eski kart v5 ve üretim/denetim betikleri. Kart sürümleri şemayı buradan alır (eskiden `guncel/kicad/`) |
-| [`kart-tasarimlari/araclar/`](kart-tasarimlari/araclar/) | Otomasyon araçları: kart kurulumu, Freerouting ile yönlendirme, tel bulucu ve tel denetimi, güç telleri, açık uç kapatma, yayınlama ve inceleme betikleri |
-| [`kart-tasarimlari/degerlendirme/`](kart-tasarimlari/degerlendirme/) | İki bağımsız puanlama raporu (03.12) |
-| [`simulasyonlar-microcap/`](simulasyonlar-microcap/README.md) | Micro-Cap 12 simülasyonları: DC, AC, transient, THD, gürültü, empedans/kararlılık, C9/RV4, diğer amfilerle karşılaştırma (eskiden `guncel/sim/`) |
-| [`parca-gorselleri/`](parca-gorselleri/README.md) | Jak, anahtar ve soğutucu ürün görselleri/ölçü çizimleri (eskiden `guncel/parca-gorselleri/`) |
+| [`guncel/`](guncel/OKU_BENI.txt) | **En güncel kartlar ve güçlü adaylar (kopya):** 1 E8, 2 E7, 3 v12-final, 4 v7, 5 v14 |
+| [`kart-tasarimlari/`](kart-tasarimlari/00_HANGISI_NE.md) | Süren çalışma: elle kartın dönüm noktaları (`yedekler/`), ana şematik (v0.5.0), notlar (`00_HANGISI_NE.md`, `DONUM_NOKTALARI.md`, `DURUM.md`, `YAPILACAKLAR.md`), araçlar (`araclar/`), puanlamalar (`degerlendirme/`). Ham deneyler (`deney/`) yalnız yerelde |
+| [`eski/`](eski/README.md) | Eski kart sürümleri, sürüm adıyla: v0.1–v0.4 eski dönem, v1.1.0–v1.15.0 otomatik kartlar, deneme özetleri |
+| [`simulasyonlar-microcap/`](simulasyonlar-microcap/README.md) | Micro-Cap 12 simülasyonları: DC, AC, transient, THD, gürültü, empedans/kararlılık, C9/RV4, diğer amfilerle karşılaştırma |
+| [`parca-gorselleri/`](parca-gorselleri/README.md) | Jak, anahtar ve soğutucu ürün görselleri/ölçü çizimleri |
+
+Eski çalışma dalları GitHub'da `eski/` önekiyle, sürüm adıyla duruyor (ör. `eski/v0.3.0_kart-v3`); içerikleri `main` geçmişinde de var.
 
 ## Kontroller
 
@@ -153,7 +135,7 @@ Kabloyla bağlanan parçalar: SW1 (Dark/Normal/Bright), güç anahtarı, panel D
 | Panel DC jak, 3 uçlu | 1 | — |
 | Bakır plaket 20 × 20 cm | 1 | — |
 | M3 vida / mesafe | 5 | MH1–MH5 |
-| Tel köprü (0,6 mm bakır tel) | 1 | JP1 — 5,08 mm (giriş susturma köprüsü) |
+| Tel köprü (0,6 mm bakır tel) | 1 | JP1 — 5,08 mm (giriş susturma köprüsü; elle çizilen E7/E8 kartında yok, onun yerine R32 0 Ω / R33 0,8 mm tel köprü, E8'de ayrıca W1–W3 GND telleri) |
 | 4 Ω 6,5" full range kâğıt hoparlör | 1 | Kablolar hoparlörün üzerinde lehimlenir, karta TB2 ile bağlanır |
 | 12 V / 2 A adaptör | 1 | — |
 | Kutu ve pot düğmeleri | — | 3D baskı |
@@ -165,7 +147,7 @@ Kabloyla bağlanan parçalar: SW1 (Dark/Normal/Bright), güç anahtarı, panel D
 - **C22 ★ = 1 µF elektrolitik**: + ucu TDA2003 tarafına (TIN); kartta Ø5 mm / 2,0 mm elektrolitik yeri.
 - **C9 + RV4 DRIVE ★**: C9 22 µF artık takılıyor ve RV4 ile seri bağlanıyor (bu seri kol TR1'e paralel): SRC → C9 (+ ucu SRC'de) → RV4 B2.2K (değişken direnç; uç + slider birleşik) → GND. RV4 yalnızca AC kazancı ayarlar, TR1 ile kurulan DC çalışma noktası (drain ≈ 7 V) değişmez. Simülasyon: JFET kazancı ×3.1 (tam sol, normal çalmada temiz) → ×10.8 (tam sağ, overdrive); düğmenin ilk %70'i temiz–sıcak, son %30'u crunch–overdrive. B2.2K pot alındı. Saat yönünde direnç azalacak şekilde bağlanır. Kartta ön kenarda, J1 ile Gain arasında.
 - **Potlar B ★**: A pot alınmadı; Gain için R7 15k (slider–GND) takılır.
-- **Sigorta ★ 1 A normal (hızlı)**: tasarımda yavaş atan öngörülmüştü. Açılışta atarsa 1–2 A yavaş atan sigortaya geç.
+- **Sigorta ★ 1 A normal (hızlı)**: tasarımda yavaş atan öngörülmüştü. Açılışta C1/C7 ani akım çektiği için iki bağımsız inceleme de 1 A gecikmeli (T) öneriyor.
 - **Elektrolitikler**: hepsi yeni, 25 V (en az 16 V gerekli; görünüm aynı olsun diye hepsi yenilendi).
 
 **Montaj ve kart yapımı malzemeleri**
@@ -174,8 +156,9 @@ Kabloyla bağlanan parçalar: SW1 (Dark/Normal/Bright), güç anahtarı, panel D
 - Elektrolitikler 105 °C, aynı seri; C1, C7, C25 için mümkünse low ESR.
 - TDA2003 için termal macun, M3 vida/somun; kartı kutuya sabitlemek için M3 aralayıcılar.
 - Hoparlör kablosu 0,5–0,75 mm² ikili (≈50 cm); DC jak kablosu 0,5 mm² kırmızı/siyah (≈30 cm, burgulanacak); köprü teli izoleli tek damar (≈1 m); makaron; kablo bağı.
-- Kart yapımı: perklorür ya da sodyum persülfat, parlak kâğıt (toner transfer), aseton/tiner, matkap uçları 0,8 / 1,0 / 1,2 / 1,5 mm ve montaj delikleri için 3,2 mm.
+- Kart yapımı: Creality Falcon 2 40 W lazer + mat siyah sprey boya (kazıma maskesi), perklorür ya da sodyum persülfat, aseton/tiner, matkap uçları 0,8 / 1,0 / 1,3 mm ve montaj delikleri için 3,2 mm. Önce "50 mm – kumpasla ölç" ölçeğiyle lazerin ölçek testi.
 
 ## Eski rapor ve bağlantılar
 
-- Eski devir raporları (v2/v3 ve v4 dönemi) ve eski kartın teslim raporu: [`kart-tasarimlari/v0-ESKI-DONEM_OKU_BENI.md`](kart-tasarimlari/v0-ESKI-DONEM_OKU_BENI.md).
+- Eski devir raporları (v2/v3 ve v4 dönemi) ve eski kartın teslim raporu: [`eski/README.md`](eski/README.md).
+- Çalışma günlüğü (kurallar, araçlar, her sürümün sorunları ve çözümleri): [`kart-tasarimlari/DURUM.md`](kart-tasarimlari/DURUM.md).

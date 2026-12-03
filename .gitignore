@@ -11,3 +11,6 @@ __pycache__/
 .adlandirma-yedegi_*/
 .duzen2-yedegi_*/
 .duzen3-yedegi_*/
+*.kicad_prl
+*-backups/
+fp-info-cache

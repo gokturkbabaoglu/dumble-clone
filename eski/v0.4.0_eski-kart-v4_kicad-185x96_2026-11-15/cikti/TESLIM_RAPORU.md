@@ -1,6 +1,6 @@
 # Teslim raporu — KiCad kartı (12 V gitar amfisi)
 
-> **Arşiv (kart v4).** Bu rapordaki yollar eski repo düzenine göredir: `kicad/amfi/` → `kart-tasarimlari/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/amfi/`, `docs/kicad/` → `kart-tasarimlari/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/cikti/`, `kicad/*.py` → `kart-tasarimlari/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/*.py`. Güncel kart: `kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`.
+> **Arşiv (kart v4).** Bu rapordaki yollar eski repo düzenine göredir: `kicad/amfi/` → `eski/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/amfi/`, `docs/kicad/` → `eski/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/cikti/`, `kicad/*.py` → `eski/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/*.py`. Güncel kart: `kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`.
 
 Tarih: 15 Kasım 2026 · Proje: `kicad/amfi/amfi.kicad_pro` (KiCad 10)
 

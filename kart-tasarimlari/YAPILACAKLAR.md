@@ -60,7 +60,7 @@ Sıradaki işler:
 - Teller yalnız yatay ya da dikey olacak, çapraz tel kalmayacak.
 
 ## 1. adım — v12 final
-v12'den yola çıkılır: parçalar elle birbirine yaklaştırılır, **yönleri (dönüşleri) aynı kalır**, sıraları ve genel düzen korunur; kartın kısa kenarı olabildiğince kısaltılır. Bu yolla olmazsa bilinen yöntemle (otomatik yerleşim/tavlama) yapılır. Sonuç `v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` klasörüne kaydedilecek.
+v12'den yola çıkılır: parçalar elle birbirine yaklaştırılır, **yönleri (dönüşleri) aynı kalır**, sıraları ve genel düzen korunur; kartın kısa kenarı olabildiğince kısaltılır. Bu yolla olmazsa bilinen yöntemle (otomatik yerleşim/tavlama) yapılır. Sonuç `../eski/v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` klasörüne kaydedilecek.
 - [ ] **Küçültme:** kart olabildiğince derli toplu ve küçük olacak; mümkünse 185×96'nın da altına inilecek. Sabit iz genişliği küçültmeden önceliklidir.
 - [ ] **Teller:** bu adımda tel sayısı sınırı yok.
 
@@ -77,7 +77,7 @@ Kullanıcı isterse "önceki tarzda devam" diyerek 1. adımın sonucuna dönüle
   - Gereken bütün önlemleri almak.
 
 ## Gece çalışma akışı (kullanıcının "başla" komutuyla)
-1. 1. adım: birkaç küçültme denemesi; daha fazla küçülmeyeceği görülünce sonuç `v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` klasörüne konur, commitlenir, bağımsız `claude -p` incelemesinden geçirilir.
+1. 1. adım: birkaç küçültme denemesi; daha fazla küçülmeyeceği görülünce sonuç `../eski/v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` klasörüne konur, commitlenir, bağımsız `claude -p` incelemesinden geçirilir.
 2. İnceleme raporu değerlendirilir, sonra 2. adımdaki sinyal akışlı topoloji denenir.
 3. 2. adımda birkaç denemeden sonra beklenen verim alınmazsa farklı amfi yapımcılarının kart düzenleri (topolojileri) örnek alınarak denenir.
 4. Bilgisayar sabaha kadar açık; uyku engeli systemd-inhibit ile. Her sürüm ayrı klasörde ve commitli olur, sabah rapor hazır olur.

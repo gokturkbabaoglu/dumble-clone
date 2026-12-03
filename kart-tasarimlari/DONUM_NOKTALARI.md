@@ -22,24 +22,24 @@ Yollar `~/Projects/dumble-clone/` altındadır. Commit kısaltmaları `kart-v6-k
 
 | # | Nerede | Hal |
 |---|---|---|
-| B1 | `kart-tasarimlari/v1.4.0_oto-v4_bogulma-cozuldu_2026-11-28/`, `v1.5.0_oto-v5_2026-11-28/` (commit `4f5a794`) | **v4: boğumlanma ilk kez çözüldü.** Her ağ tek genişlikte, damla birleşimleri var, 2 mm'nin altındaki yol oranı %39,6'dan %9,7'ye indi. v3 yerleşimi kullanıldı, 19 tel. v5'te kaplama kenardan 1 mm içeride. İkisinin incelemesi de DÜZELTME GEREK. |
-| B2 | `kart-tasarimlari/v1.6.0_oto-v6_2026-11-28/`, `v1.7.0_oto-v7_185x96-son-tam_2026-11-28/` (commit `8abdc17`) | Güç katı yeniden yerleşti. V12 ve hoparlör hattı tamamen bakırda, ön panel sabit. 185×96'daki son tam bağlı kartlar bunlar, ama 1,5 mm ve 25 mm tel kuralları gelmeden önce yapıldılar. |
-| B3 | `kart-tasarimlari/v1.7.1_oto-k16-r4_185x96-yeni-kurallar_2026-11-28`, `k16_r7` (commit `4721307`, GitHub'da) | Yeni kurallarla **185×96'nın en iyi iki denemesi**, ikisi de tam bağlı değil. k16_r4: 1 açık (R19–R20 teli R20'nin üstünden geçmek zorunda), 15 tel. k16_r7: 2 açık, 13 tel. Kart 96 mm'ye küçültülmek istenirse buradan başlanır. |
+| B1 | `eski/v1.4.0_oto-v4_bogulma-cozuldu_2026-11-28/`, `../eski/v1.5.0_oto-v5_2026-11-28/` (commit `4f5a794`) | **v4: boğumlanma ilk kez çözüldü.** Her ağ tek genişlikte, damla birleşimleri var, 2 mm'nin altındaki yol oranı %39,6'dan %9,7'ye indi. v3 yerleşimi kullanıldı, 19 tel. v5'te kaplama kenardan 1 mm içeride. İkisinin incelemesi de DÜZELTME GEREK. |
+| B2 | `eski/v1.6.0_oto-v6_2026-11-28/`, `../eski/v1.7.0_oto-v7_185x96-son-tam_2026-11-28/` (commit `8abdc17`) | Güç katı yeniden yerleşti. V12 ve hoparlör hattı tamamen bakırda, ön panel sabit. 185×96'daki son tam bağlı kartlar bunlar, ama 1,5 mm ve 25 mm tel kuralları gelmeden önce yapıldılar. |
+| B3 | `eski/v1.7.1_oto-k16-r4_185x96-yeni-kurallar_2026-11-28`, `k16_r7` (commit `4721307`, GitHub'da) | Yeni kurallarla **185×96'nın en iyi iki denemesi**, ikisi de tam bağlı değil. k16_r4: 1 açık (R19–R20 teli R20'nin üstünden geçmek zorunda), 15 tel. k16_r7: 2 açık, 13 tel. Kart 96 mm'ye küçültülmek istenirse buradan başlanır. |
 
 ## C. v12 dönemi: 185×116 (28–29.11)
 
 | # | Nerede | Hal |
 |---|---|---|
-| C0 | `kart-tasarimlari/v1.12.0_oto-v12_ilk-GECTI_2026-11-28/` (commit `104b6e7`, GitHub'da `4721307`) | **v12: ilk GEÇTİ alan kart.** 16 tel, DRC 0/0/0, baskı dosyaları hazır. Sabit iz kuralından önceki hal: izler 1,5–3,0 mm. |
+| C0 | `eski/v1.12.0_oto-v12_ilk-GECTI_2026-11-28/` (commit `104b6e7`, GitHub'da `4721307`) | **v12: ilk GEÇTİ alan kart.** 16 tel, DRC 0/0/0, baskı dosyaları hazır. Sabit iz kuralından önceki hal: izler 1,5–3,0 mm. |
 | C0' | Commit `4721307` (28.11 23:56, GitHub'da) | **"Başla demeden önceki durum."** 29.11 02:00'de kullanıcı "şu anki denemeleri durdur ve sadece başla demeden önceki duruma geri dön" dedi ve buraya dönüldü. Gece akışı bu noktadan yeniden başlatıldı. |
-| **C1 ★** | `kart-tasarimlari/v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` (commit `43e4b49`, 29.11) | **Baskıya en hazır kart.** 3. incelemeden GEÇTİ, 185×116,5, DRC 0/0/0, 17 yatay ya da dikey tel. Kurallara uyuyor: sabit 2,0/2,5 mm iz, oval ped, TDA2003 pedi 2,6×3,4. `ev-baskisi/` hazır. Kullanıcının sözü (29.11 19:54): **"v12 şimdilik kenarda dursun. nasılsa commit var daha sonra kaldığımız yerden devam ederiz."** Açık kalanlar: C1 GND'si tek tel, kaplamada 1,5 mm'den ince küçük sivri uçlar. Bu kartta baskı denenmedi. |
+| **C1 ★** | `eski/v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` (commit `43e4b49`, 29.11) | **Baskıya en hazır kart.** 3. incelemeden GEÇTİ, 185×116,5, DRC 0/0/0, 17 yatay ya da dikey tel. Kurallara uyuyor: sabit 2,0/2,5 mm iz, oval ped, TDA2003 pedi 2,6×3,4. `ev-baskisi/` hazır. Kullanıcının sözü (29.11 19:54): **"v12 şimdilik kenarda dursun. nasılsa commit var daha sonra kaldığımız yerden devam ederiz."** Açık kalanlar: C1 GND'si tek tel, kaplamada 1,5 mm'den ince küçük sivri uçlar. Bu kartta baskı denenmedi. |
 
 ## D. 2. ve 3. adım: sinyal akışı düzeni (29–30.11)
 
 | # | Nerede | Hal |
 |---|---|---|
-| D1 | `kart-tasarimlari/v1.13.0_oto-v13_sinyal-akisi_2026-11-30/` (commit `7b1bb15`) | Sinyal akışı adayı, 19 tel. İki inceleme DÜZELTME GEREK dedi: TDA2003 GND'sini V12 izi kesiyor, yıldız GND yok. |
-| D2 | `kart-tasarimlari/v1.14.0_oto-v14_son-oto-aday_2026-11-30/` (commit `c175ca1`) | **Son otomatik aday.** DRC 0/0/0, 13 tel. İnceleme yarıda kaldı, raporu yok. |
+| D1 | `eski/v1.13.0_oto-v13_sinyal-akisi_2026-11-30/` (commit `7b1bb15`) | Sinyal akışı adayı, 19 tel. İki inceleme DÜZELTME GEREK dedi: TDA2003 GND'sini V12 izi kesiyor, yıldız GND yok. |
+| D2 | `eski/v1.14.0_oto-v14_son-oto-aday_2026-11-30/` (commit `c175ca1`) | **Son otomatik aday.** DRC 0/0/0, 13 tel. İnceleme yarıda kaldı, raporu yok. |
 | D3 | `kart-tasarimlari/deney/` (yalnız yerelde, git dışı, 3,2 GB) | Kenarda kalan ara adaylar:<br>• `adim2/s2/son_r2b`: 2 açık, 12 tel.<br>• `adim3/t1/f63`, `g64`: 1 açık, 14 ve 19 tel.<br>• `adim3/t3/v71`: 1 açık, 20 tel.<br>• `adim4/n2/m81`: v14'ün kaynağı.<br>• `adim4/g1`, `g2` (`*_yer.json`): güç bölümü için elle verilen sabit konumlar. |
 | D4 | `DURUM.md` "Güç bölümü analizi" ve `YAPILACAKLAR.md` "Kenarda kayıtlı fikirler" | Kullanıcının "kenarda kayıtlı kalsın unutulmasın" dediği fikirler (30.11 10:34):<br>• Parçayı atlama gibi kullanmak.<br>• Şematiği kopyala-yapıştır (denendi, en kötü sonuç).<br>• Güç bölümü önerisi: U2 altında GND omurgası, hoparlör gidiş-dönüşü yan yana, MH2 (209,16) ve MH5 (209,5;80,9). |
 
@@ -58,7 +58,7 @@ Bu bölümün hepsinde JP1 kaldırılmış (J1.TN doğrudan GND), E1 ve onu üre
 
 | **E4 ★** | 01.12 00:39 | `yedekler/v2.3.0_E4_KULLANICI-yollar-oncesi_2026-12-01/` | **Yollardan / Freerouting denemesinden önceki son hal.** E3 + dikey sıkıştırma, vida delikleri hizalı (üst y=42,7, alt y=75), çerçeve 186,5×88,5 mm (30–216,5 × 37,5–126), yakın parçalar tam hizada, D1 kullanıcı tarafından biraz sola alındı. sha256 `5469d554…`. Freerouting denemeleri `deney/v2.3.0-deney_freerouting_2026-12-01/` içinde, asıl dosyaya dokunmadan. |
 
-| **E5** | 01.12 01:10 | `yedekler/v2.3.1_E5_CLAUDE-sag-blok-ve-kaplama_2026-12-01/` | **Claude'un son tasarımı.** E4 + Claude'un tavlamayla dizdiği sağ blok (U2 TB1–TB2 arasında, F1 ortada, D1 aşağıda) + anahtar bölgeleri alt yüzde serbest + GND kaplama. Yol yok. Otomatik yönlendirilmiş hali `v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/`, inceleme: BIRAK. **Kullanıcının son tasarımı = E4.** |
+| **E5** | 01.12 01:10 | `yedekler/v2.3.1_E5_CLAUDE-sag-blok-ve-kaplama_2026-12-01/` | **Claude'un son tasarımı.** E4 + Claude'un tavlamayla dizdiği sağ blok (U2 TB1–TB2 arasında, F1 ortada, D1 aşağıda) + anahtar bölgeleri alt yüzde serbest + GND kaplama. Yol yok. Otomatik yönlendirilmiş hali `../eski/v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/`, inceleme: BIRAK. **Kullanıcının son tasarımı = E4.** |
 
 | **E6 ★** | 02.12 ~01:45 | `yedekler/v2.4.0_E6_KULLANICI-elle-yollar_2026-12-02/` | **Kullanıcının elle yol çizimi (son hal, kenarda).** E2 üzerine kullanıcının sağ bloğu + MH1–MH5 + çerçeve 178×97,7 + GND kaplama; 172 elle çizilmiş iz, hepsi B.Cu ve 2,0 mm (kullanıcı kararı). DRC: 7 kısa devre, 35 boşluk, 4 açık sinyal, 7 GND adası, MH5–F1 çakışması. User.Comments silindi, silk kırpıldı (silk uyarısı 0), lib_footprint_mismatch ignore. Ayrıntı klasördeki `DURUM.txt`. pcb salt okunur, sha256 `ce9a4b15…`. |
 | **E7 ★** | 02.12 23:26 | `yedekler/v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS_2026-12-02/` | **Kullanıcının son el çizimi = flaştaki hal** (flaşta `dumble_kart_2026-12-02/`). E6 → 0212b (13:45, 2 açık) → kullanıcı 0 Ω atlamaları R32 (GND) ve R33 (C25-Pad1) koyup yolları düzenledi + Claude'un küçük düzeltmeleri (kalıntı izler, R33/V12 boşluğu, MH5, MH3 karta, TB1.2 tam bağlantı). DRC 0/0 ama jak kenar kuralı hatası yüzünden 1 mm kenar kontrolü fiilen kapalı. Kaynak `deney/v2.5.0_E7-KAYNAK_0212c_2026-12-02/`. pcb salt okunur, sha256 `57acd4b4…`. |
@@ -66,7 +66,7 @@ Bu bölümün hepsinde JP1 kaldırılmış (J1.TN doğrudan GND), E1 ve onu üre
 | **E8 ★** | 03.12 ~01:00 | `yedekler/v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1_2026-12-03/` | **Ortak model (Claude + bağımsız inceleyici, ONAYLI).** E7 + rapor düzeltmeleri: kenar kuralı düzeltildi, pot izleri 0,2 istisna, kaplama kenarı 0,5; C6 U2 yanına; üç düz GND teli W1–W3 (G10–G15, ≤25 mm); R33 tel köprü; Q1 "düz yüz →". Toprak yolu U2.3→TB2 161→54 mm, →C1 185→47, →C24 102→20. DRC 0/0. Kaynak `deney/v2.6.0_E8-KAYNAK_ortak-0312e_2026-12-03/`, ayrıntı `DEGISIKLIKLER.md`. pcb salt okunur, sha256 `a7f2a846…`. |
 E1–E8 tam proje kopyasıdır.
 
-**v15 (01.12, `v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/`):** E4 + sağ blok tavlamayla yeniden dizildi + eski otomatik akış (`deney/v1.15.0-deney_oto-akis-turu_2026-12-01/t1`, maliyet 40): 11 açık, 9 tel, 0 ihlal. Bağımsız inceleme (`v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/inceleme/RAPOR.md`): **BIRAK, v12-final'e dön** (sağ üçte birde güç / hoparlör / VOL yolları yapısal olarak kesişiyor; tahmini +8–13 tel; sol üçte iki iyi). Ayrıca: TDA2003 yerel dekuplajı yok (C6/C7 U2'ye ~60 mm), BF245B bacak sırası datasheet ile doğrulanmalı. Aşağıdaki ara anlar ise tek dosyadır ve `yedekler/ara-anlar_v2.1-v2.3_2026-11-30/` klasöründedir:
+**v15 (01.12, `../eski/v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/`):** E4 + sağ blok tavlamayla yeniden dizildi + eski otomatik akış (`deney/v1.15.0-deney_oto-akis-turu_2026-12-01/t1`, maliyet 40): 11 açık, 9 tel, 0 ihlal. Bağımsız inceleme (`../eski/v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/inceleme/RAPOR.md`): **BIRAK, v12-final'e dön** (sağ üçte birde güç / hoparlör / VOL yolları yapısal olarak kesişiyor; tahmini +8–13 tel; sol üçte iki iyi). Ayrıca: TDA2003 yerel dekuplajı yok (C6/C7 U2'ye ~60 mm), BF245B bacak sırası datasheet ile doğrulanmalı. Aşağıdaki ara anlar ise tek dosyadır ve `yedekler/ara-anlar_v2.1-v2.3_2026-11-30/` klasöründedir:
 
 - `1_2132_…kicad_pcb` ve `1_2127_…kicad_sch`: JP1 kaldırılmadan önceki kart ve şematik.
 - `2_2205_…kicad_pcb`: GİRİŞ ve LM386 dizilmiş, TON dizilirken, 1. not temizliğinden önce.
@@ -77,7 +77,7 @@ E1–E8 tam proje kopyasıdır.
 - `7_vida-delikleri-oncesi.kicad_pcb` (01.12): sağ blok 10 mm aşağıda, etiket yazıları düzeltilmiş. Kart altındaki notlar silinmeden ve MH1–MH5 yerleştirilmeden önce.
 - `8_sikistirma-sonrasi_cerceve-oncesi.kicad_pcb` (01.12): dikey sıkıştırma yapılmış (üst 39,2). Vida delikleri hizalanıp kart çerçevesi (30–216,5 × 37,5–126; 186,5×88,5) çizilmeden önce.
 - `9_hizalama-oncesi.kicad_pcb` (01.12): çerçeve çizilmiş, MH4/MH5 y=66. Neredeyse hizalı parçalar tam hizaya çekilmeden ve MH4/MH5 y=75'e indirilmeden önce.
-- `10_sag-blok-yeniden-dizim_yer.json` (01.12 00:50): E4'ten sonra sağ blok kesişmeleri azaltmak için yeniden dizildi (tavlama, kesişme 13→4). Bu dosya yalnız yeni konumlar; öncesi = E4. Aynı hal `v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/` klasörüne kopyalandı ve eski otomatik akış `deney/v1.15.0-deney_oto-akis-turu_2026-12-01/` içinde onun üstünde çalıştırıldı.
+- `10_sag-blok-yeniden-dizim_yer.json` (01.12 00:50): E4'ten sonra sağ blok kesişmeleri azaltmak için yeniden dizildi (tavlama, kesişme 13→4). Bu dosya yalnız yeni konumlar; öncesi = E4. Aynı hal `../eski/v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01/` klasörüne kopyalandı ve eski otomatik akış `deney/v1.15.0-deney_oto-akis-turu_2026-12-01/` içinde onun üstünde çalıştırıldı.
 - `11_kaplama-oncesi.kicad_pcb` (01.12 01:11): yeni sağ blok yerleşmiş hal. Anahtar bölgeleri alt yüzde yollara açılmadan (yalnız F.Cu yasak) ve GND kaplaması eklenmeden önce.
 
 KiCad'in kendi yerel geçmişi `v2-CALISMA-KLASORU_eski-hal_2026-12-02-1324/.history/` klasöründedir. Her kayıt ve otomatik kayıt ayrı bir adımdır.
@@ -97,7 +97,9 @@ KiCad'in kendi yerel geçmişi `v2-CALISMA-KLASORU_eski-hal_2026-12-02-1324/.his
 
 Bulgular (iki puanlamada ortak): v1.4.0–v1.7.0'ın "DRC 0" sonucu sahte ("Termal kol" kuralı); E7'nin zayıfı C6'nın U2'den 62 mm uzak olması; E8 üretmeden önce pot altı izler (RV2 çıkışı, Gain girişi) kenardan en az 1 mm içeri alınmalı, W1–W3 telleri yalnız Eco1'de çizili (montaj çıktısı gerek), R33 yerine 0,8 mm tel.
 
-| F5 | `DUZEN2_2026-12-03.md`, `geri_al_duzen2_2026-12-03.sh` | Düzen 2: eski `guncel/kicad` (ana şematik + kart v5) → `v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`; `eski/` kartları → `kart-tasarimlari/v0.x_…`; kopyalar → ana dizinde yeni `guncel/`; sim → `simulasyonlar-microcap/`; parça görselleri → `parca-gorselleri/`; k16_r4/r7 → `v1.7.1_…`/`v1.7.2_…`; `deney-arsivi` → `v1-oto-deney-ozetleri`; deney/ içindeki 356 adsız otomatik deneme → `deney/v1-oto-akis-denemeleri_2026-11-27_12-01/`. Geri alma: önce bu betik, sonra F4'ünki. |
+| F5 | `DUZEN2_2026-12-03.md`, `geri_al_duzen2_2026-12-03.sh` | Düzen 2: eski `guncel/kicad` (ana şematik + kart v5) → `v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`; `eski/` kartları → `kart-tasarimlari/v0.x_…`; kopyalar → ana dizinde yeni `guncel/`; sim → `simulasyonlar-microcap/`; parça görselleri → `parca-gorselleri/`; k16_r4/r7 → `v1.7.1_…`/`v1.7.2_…`; `deney-arsivi` → `../eski/v1-oto-deney-ozetleri`; deney/ içindeki 356 adsız otomatik deneme → `deney/v1-oto-akis-denemeleri_2026-11-27_12-01/`. Geri alma: önce bu betik, sonra F4'ünki. |
+
+| **F6 ★** | GitHub `main` (03.12) | Düzen 3 + yayın: v0.1–v0.4 ve bütün v1.x kartlar ana dizinde `eski/` altına (sürüm adıyla), en güncel kartlar `guncel/`, ana sayfa README yenilendi. Eski dallar `eski/…` önekiyle sürüm adlı. Bu noktadan sonra geri dönüş git geçmişiyle yapılır. |
 
 ## Geri dönme
 

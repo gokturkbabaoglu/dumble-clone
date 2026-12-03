@@ -9,7 +9,7 @@ ve değerler. K1/K2 tel köprüleri ve KO_SW* yasak bölgeleri devrenin parças�
 import os, sys, math, uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.append(os.path.join(HERE, '..', 'v0.2.0_eski-kart-v2-v3_2026-11', 'araclar'))  # netlist: design2.py
+sys.path.append(os.path.join(HERE, '..', '..', 'eski', 'v0.2.0_eski-kart-v2-v3_2026-11', 'araclar'))  # netlist: design2.py
 from sexp import parse, dump, Sym, find, first
 import design2 as D
 

@@ -1,6 +1,6 @@
 # Kart v2 ve kart v3 taslağı (arşiv)
 
-> **Eski sürüm.** Yerini önce kart v4 ([`../v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/`](../v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/README.md)), sonra güncel kart v5 ([`../v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`](../v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/)) aldı. Bu klasör yalnızca arşiv içindir.
+> **Eski sürüm.** Yerini önce kart v4 ([`../../eski/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/`](../../eski/v0.4.0_eski-kart-v4_kicad-185x96_2026-11-15/README.md)), sonra güncel kart v5 ([`../../kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`](../../kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/)) aldı. Bu klasör yalnızca arşiv içindir.
 
 Kendi Python araçlarıyla (yerleşim + yönlendirme) üretilmiş kartlar. Devre aynı (Rev 5 + RV4 DRIVE); şema görselindeki parça adları eski (C15a/b, R20a/b, R22a/b, CB, CD — güncel adlar: C15/C26, R20/R30, R22/R31, CB1, CD1).
 

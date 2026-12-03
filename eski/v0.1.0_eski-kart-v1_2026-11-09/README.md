@@ -4,7 +4,7 @@
 
 12 V ile çalışan, 4 Ω 6,5" full range hoparlör süren küçük bir pratik amfisi. Volume, Gain, ISF (US ↔ UK karakter) kontrolleri, Dark/Normal/Bright anahtarı ve kesicili 3,5 mm kulaklık çıkışı var. Devre tek yüzlü baskı devre üzerine kurulur; pot, anahtar ve jaklar ön panelde, karta kabloyla bağlanır.
 
-**Durum:** Eski. Yerini kart v2 aldı ([../v2_v3/](../v2_v3/README.md)).
+**Durum:** Eski. Yerini kart v2 aldı ([../v0.2.0_eski-kart-v2-v3_2026-11/](../v0.2.0_eski-kart-v2-v3_2026-11/README.md)).
 
 ![Şema](images/1_devre_semasi.png)
 
