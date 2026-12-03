@@ -1,0 +1,8 @@
+SURUM: v2.4.0
+ESKI ADI: kart-tasarimlari/yedekler/elle-cizilen_2026-12-02_donum-noktasi-elle-yollar  (kisa: E6)
+TARIH: 2026-12-02 01:41
+YAPAN: KULLANICI (elle)
+
+Kullanicinin elle yol cizimi: E2 uzerine yeni sag blok, cerceve 178x97,7, 172 iz hepsi B.Cu 2,0 mm. DRC: 7 kisa devre, 35 bosluk, 4 acik, 7 GND adasi.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

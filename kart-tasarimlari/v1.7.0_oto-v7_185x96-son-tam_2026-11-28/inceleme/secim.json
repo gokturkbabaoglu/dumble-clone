@@ -1,0 +1,57 @@
+{
+ "secilen_cost": "30",
+ "sonuclar": {
+  "30": {
+   "ihlal": 0,
+   "turler": {},
+   "serigrafi_uyari": 210,
+   "baglantisiz": 1,
+   "esleme": 0,
+   "kart_mm": [
+    185.0,
+    96.0
+   ],
+   "alt_iz_toplam_mm": 1599.2,
+   "en_ince_iz_mm": 1.5,
+   "genislik_dagilimi_yuzde": {
+    "1.5": 5.7,
+    "1.8": 0.6,
+    "2.0": 73.3,
+    "2.5": 17.9,
+    "3.0": 2.6
+   },
+   "ust_tel_parcasi": 28,
+   "tel_toplam_mm": 216.1,
+   "gecis_deligi": 24,
+   "teller_ozet": "teller: 8 tel, 1 duz, 7 kivrik (1 govde ustu silindi), 1 bos gecis silindi",
+   "tamamla": "tamamla: 2 tel eklendi [('Net-(J2-PadS)', 10.2, 'bakir'), ('Net-(P2-Pin_1)', 6.7, 'duz')]; basarisiz: ['Net-(C25-Pad2)']; ortak delik: [] | tamamla: 8 tel eklendi [('GND', 9.2, 'duz'), ('GND', 9.5, 'duz'), ('GND', 7.2, 'duz'), ('GND', 14.5, 'duz'), ('GND', 19.4, 'kivrik'), ('GND', 7.2, 'duz'), ('GND', 11.7, 'duz'), ('GND', 7.2, 'duz')]; b"
+  },
+  "40": {
+   "ihlal": 3,
+   "turler": {
+    "shorting_items": 3
+   },
+   "serigrafi_uyari": 210,
+   "baglantisiz": 4,
+   "esleme": 0,
+   "kart_mm": [
+    185.0,
+    96.0
+   ],
+   "alt_iz_toplam_mm": 1708.8,
+   "en_ince_iz_mm": 1.5,
+   "genislik_dagilimi_yuzde": {
+    "1.5": 7.9,
+    "1.8": 0.3,
+    "2.0": 65.4,
+    "2.5": 24.0,
+    "3.0": 2.4
+   },
+   "ust_tel_parcasi": 22,
+   "tel_toplam_mm": 203.1,
+   "gecis_deligi": 25,
+   "teller_ozet": "teller: 5 tel, 1 duz, 4 kivrik (1 govde ustu silindi), 1 bos gecis silindi",
+   "tamamla": "tamamla: 2 tel eklendi [('Net-(J2-PadS)', 10.2, 'bakir'), ('Net-(P2-Pin_1)', 6.7, 'duz')]; basarisiz: ['Net-(C25-Pad2)']; ortak delik: [] | tamamla: 9 tel eklendi [('GND', 10.0, 'duz'), ('GND', 7.2, 'duz'), ('GND', 24.0, 'duz'), ('GND', 28.1, 'duz'), ('GND', 9.5, 'duz'), ('GND', 7.2, 'duz'), ('GND', 9.3, 'duz'), ('GND', 7.7, 'duz'), ('GND"
+  }
+ }
+}

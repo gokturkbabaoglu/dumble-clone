@@ -1,0 +1,125 @@
+(footprint "Pot_WH148_16mm_OnKenar"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "WH148 16 mm döner pot, 3 bacak 5,0 mm aralık, ön kenara (y=0) dayalı; delik 1,3 mm | v6: Ped Ø4,0 mm (5 mm aralıkta 1,0 mm boşluk).")
+	(tags "amfi_yeni")
+	(property "Reference" "REF**"
+		(at 0 -11 0)
+		(layer "F.SilkS")
+		(uuid "fede690b-4d56-4519-afaa-f000e69bc063")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Pot_WH148_16mm_OnKenar"
+		(at 0 1.5 0)
+		(layer "F.Fab")
+		(uuid "0550cc2c-3d5d-4189-ad0d-37042e3e8070")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "59b7abb5-f677-4608-be09-96a2bc959953")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "WH148 16 mm döner pot, 3 bacak 5,0 mm aralık, ön kenara (y=0) dayalı; delik 1,3 mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4d38dbfb-7410-4636-ae34-36d98d3c2ac1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -8.5 -9.5)
+		(end 8.5 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "6427b559-ca34-45e4-9833-1bc7ea7c7c18")
+	)
+	(fp_rect
+		(start -8.75 -9.75)
+		(end 8.75 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "62ec631e-73c3-42ab-bb6c-30501c89d906")
+	)
+	(fp_rect
+		(start -8.5 -9.5)
+		(end 8.5 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "413120ed-d3f5-4275-888f-7aa5ef93c7dd")
+	)
+	(fp_text user "ön kenar"
+		(at 0 1.2 0)
+		(layer "F.Fab")
+		(uuid "20663b2d-374d-41a9-854f-d86f695695cb")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at -5 -5)
+		(size 4 4)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "73e43c77-12e0-4ba0-ac13-3227bb117d05")
+	)
+	(pad "2" thru_hole circle
+		(at 0 -5)
+		(size 4 4)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0f0b46b5-e396-4ac6-9fa5-ef008ad591c9")
+	)
+	(pad "3" thru_hole circle
+		(at 5 -5)
+		(size 4 4)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "efab6d59-8b48-4600-83cf-9e774acfebd7")
+	)
+	(embedded_fonts no)
+)

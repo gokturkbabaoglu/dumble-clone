@@ -1,0 +1,8 @@
+SURUM: v2.4.1
+ESKI ADI: kart-tasarimlari/yedekler/elle-cizilen_2026-12-02_1307_duzeltme-oncesi  (kisa: 1307)
+TARIH: 2026-12-02 13:07
+YAPAN: KULLANICI (elle)
+
+Kullanicinin 02.12 gunduz duzeltmelerine baslamadan onceki hali (calisma klasorunden alinan yedek).
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

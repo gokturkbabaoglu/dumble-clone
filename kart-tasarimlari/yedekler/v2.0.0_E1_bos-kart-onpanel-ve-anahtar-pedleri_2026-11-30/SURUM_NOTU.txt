@@ -1,0 +1,8 @@
+SURUM: v2.0.0
+ESKI ADI: kart-tasarimlari/yedekler/elle-cizilen_2026-11-30_onpanel-ve-anahtar-pedleri  (kisa: E1)
+TARIH: 2026-11-30 14:22
+YAPAN: Claude
+
+Elle yerlesime baslamadan onceki bos kart: parcalar bloklara ayrilmis ve notlu, on panel kilitli, anahtar yasak bolgeleri ve P1-P5 pedleri. JP1 duruyor.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

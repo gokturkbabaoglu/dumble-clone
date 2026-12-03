@@ -1,0 +1,13 @@
+SURUM: v1.13.0
+ESKI ADI: kart-tasarimlari/v13  (kisa: v13)
+TARIH: 2026-11-30
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+Sinyal akisi duzeni adayi, 19 tel. Inceleme: DUZELTME GEREK (TDA2003 GND'sini V12 kesiyor, yildiz GND yok).
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  60,5 (5.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): 60,7 (10.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

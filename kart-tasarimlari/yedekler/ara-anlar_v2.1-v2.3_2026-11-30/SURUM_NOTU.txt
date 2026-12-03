@@ -1,0 +1,8 @@
+SURUM: -
+ESKI ADI: kart-tasarimlari/yedekler/ara-anlar_elle-cizilen_2026-11-30  (kisa: ara 30.11)
+TARIH: 2026-11-30/12-01
+YAPAN: KULLANICI (elle)
+
+Tek dosyalik ara anlar (JP1 oncesi, dizilirken, sag taraf duzeltmeleri, kaplama oncesi). Liste DONUM_NOKTALARI.md'de.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

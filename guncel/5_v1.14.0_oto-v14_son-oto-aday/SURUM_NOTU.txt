@@ -1,0 +1,13 @@
+SURUM: v1.14.0
+ESKI ADI: kart-tasarimlari/v14  (kisa: v14)
+TARIH: 2026-11-30
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+Son otomatik aday. DRC 0/0/0, 13 tel. C6 U2'ye en yakin (14 mm). Zayif: JFET kapisi (Q1-G) 16 mm'lik telde.
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  61,2 (4.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): 63,6 (8.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

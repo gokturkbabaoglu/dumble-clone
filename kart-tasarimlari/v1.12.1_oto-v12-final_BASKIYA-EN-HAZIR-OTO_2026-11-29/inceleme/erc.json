@@ -1,0 +1,1867 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-29T09:45:45",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/da6de08c-d5a8-5e6f-b86a-551ec556571b",
+            "violations": [
+                {
+                    "description": "The symbol library 'Connector_Audio' was not found at '/usr/share/kicad/symbols//Connector_Audio.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [AudioJack2_SwitchT]",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 165.1
+                            },
+                            "uuid": "ab5d30ac-d838-57da-90e7-bf06818a756c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Connector' was not found at '/usr/share/kicad/symbols//Connector.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol TB1 [Screw_Terminal_01x02]",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 342.9
+                            },
+                            "uuid": "a8025da2-71e1-5be0-90e2-e9c1ecd1e3dc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR002 [GND]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 172.72
+                            },
+                            "uuid": "4fa04ae5-e222-531c-9336-f218bb5255c3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR027 [GND]",
+                            "pos": {
+                                "x": 60.96,
+                                "y": 355.6
+                            },
+                            "uuid": "6cc91fd4-179b-5f8f-8567-9c3114aeb263"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG028 [PWR_FLAG]",
+                            "pos": {
+                                "x": 66.04,
+                                "y": 350.52
+                            },
+                            "uuid": "455f6674-b6b5-50ca-a852-40d840dace5d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Jumper' was not found at '/usr/share/kicad/symbols//Jumper.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol JP1 [Jumper_2_Open]",
+                            "pos": {
+                                "x": 68.58,
+                                "y": 149.86
+                            },
+                            "uuid": "adfbc80f-8b7d-5ef5-a504-c8ccd63f9843"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R5 [R]",
+                            "pos": {
+                                "x": 71.12,
+                                "y": 165.1
+                            },
+                            "uuid": "f5fe5c0d-055a-5e51-a2bb-b15fb079878b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol F1 [Fuse]",
+                            "pos": {
+                                "x": 71.12,
+                                "y": 342.9
+                            },
+                            "uuid": "a86facdc-58fd-5483-876d-22e356a049d6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR001 [GND]",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 152.4
+                            },
+                            "uuid": "5a4ab3c0-b314-547a-82a5-7bdbf24ea686"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R6 [R]",
+                            "pos": {
+                                "x": 83.82,
+                                "y": 172.72
+                            },
+                            "uuid": "999e905b-66ad-59a2-8f54-98925a189942"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR003 [GND]",
+                            "pos": {
+                                "x": 83.82,
+                                "y": 180.34
+                            },
+                            "uuid": "d30d69de-20b5-5f2d-a7b4-11cf6cd2d864"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Connector_Generic' was not found at '/usr/share/kicad/symbols//Connector_Generic.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol P4 [Conn_01x01]",
+                            "pos": {
+                                "x": 88.9,
+                                "y": 342.9
+                            },
+                            "uuid": "4849ac96-d259-5cd9-88c6-750d281608bb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol Q1 [Q_NJFET_GSD]",
+                            "pos": {
+                                "x": 99.06,
+                                "y": 165.1
+                            },
+                            "uuid": "990ebdcd-a775-5cb4-a4e4-600ac7b52b88"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R4 [R]",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 139.7
+                            },
+                            "uuid": "ae744c1b-908b-504e-8d54-b3ccbe720cf3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol TR1 [R_Potentiometer_Trim]",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 186.69
+                            },
+                            "uuid": "5e8841b7-6fab-5b23-b999-a9a4a407e49e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR004 [GND]",
+                            "pos": {
+                                "x": 101.6,
+                                "y": 195.58
+                            },
+                            "uuid": "a4434834-a681-512a-b07e-c04184c9e022"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Connector_Generic' was not found at '/usr/share/kicad/symbols//Connector_Generic.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol P5 [Conn_01x01]",
+                            "pos": {
+                                "x": 104.14,
+                                "y": 342.9
+                            },
+                            "uuid": "97872426-743f-561e-a387-652b713b01c3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C10 [C]",
+                            "pos": {
+                                "x": 110.49,
+                                "y": 147.32
+                            },
+                            "uuid": "437fb1e9-abc2-5bfc-8398-f17b1dbe7790"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C9 [C_Polarized]",
+                            "pos": {
+                                "x": 116.84,
+                                "y": 184.15
+                            },
+                            "uuid": "fbac530f-7b20-5435-afad-826535d6c305"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol RV4 [R_Potentiometer]",
+                            "pos": {
+                                "x": 116.84,
+                                "y": 199.39
+                            },
+                            "uuid": "54cd9196-7d44-5b2b-9503-d5f62a311cc4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR005 [GND]",
+                            "pos": {
+                                "x": 116.84,
+                                "y": 208.28
+                            },
+                            "uuid": "ed645748-52e9-51f2-ac79-6c0807403c9d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Diode' was not found at '/usr/share/kicad/symbols//Diode.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol D1 [1N5822]",
+                            "pos": {
+                                "x": 125.73,
+                                "y": 342.9
+                            },
+                            "uuid": "3b8dc12c-a815-5b1a-9ca2-33c01bc7a821"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol RV1 [R_Potentiometer]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 160.02
+                            },
+                            "uuid": "621ac276-2e89-517e-8c59-e509c0ebcd22"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR006 [GND]",
+                            "pos": {
+                                "x": 129.54,
+                                "y": 170.18
+                            },
+                            "uuid": "0e3c8e5d-d5ed-56e2-93b0-196480bb7804"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C1 [C_Polarized]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 349.25
+                            },
+                            "uuid": "bba20e68-af68-5c2d-815b-b42039475e44"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR029 [GND]",
+                            "pos": {
+                                "x": 139.7,
+                                "y": 355.6
+                            },
+                            "uuid": "5eeb16a7-9c31-5d64-87fe-0fe31c52d49e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol CB1 [C]",
+                            "pos": {
+                                "x": 142.24,
+                                "y": 147.32
+                            },
+                            "uuid": "cc2f7a94-8f92-5b51-8a16-2e65a73b6a70"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol CD1 [C]",
+                            "pos": {
+                                "x": 144.78,
+                                "y": 134.62
+                            },
+                            "uuid": "59861386-fd64-524e-b84c-d124805b6aff"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR007 [GND]",
+                            "pos": {
+                                "x": 144.78,
+                                "y": 139.7
+                            },
+                            "uuid": "0ab1a3d7-4f15-578e-ae7b-94c2c8a7dd7d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C2 [C]",
+                            "pos": {
+                                "x": 149.86,
+                                "y": 349.25
+                            },
+                            "uuid": "83c25be7-ee1c-596d-9c90-1da7ddbd6b23"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR030 [GND]",
+                            "pos": {
+                                "x": 149.86,
+                                "y": 355.6
+                            },
+                            "uuid": "5174c361-b411-5485-bc13-bfa2e4b793cd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Connector_Generic' was not found at '/usr/share/kicad/symbols//Connector_Generic.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol P3 [Conn_01x01]",
+                            "pos": {
+                                "x": 154.94,
+                                "y": 129.54
+                            },
+                            "uuid": "f4b82fff-a9f8-522b-bbaa-b878ae95b4a0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Connector_Generic' was not found at '/usr/share/kicad/symbols//Connector_Generic.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol P1 [Conn_01x01]",
+                            "pos": {
+                                "x": 154.94,
+                                "y": 147.32
+                            },
+                            "uuid": "8da02ea7-3695-536b-afe0-1468fa47d081"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Connector_Generic' was not found at '/usr/share/kicad/symbols//Connector_Generic.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol P2 [Conn_01x01]",
+                            "pos": {
+                                "x": 154.94,
+                                "y": 154.94
+                            },
+                            "uuid": "0912ccf3-930e-568f-9cf5-c0cdaff64a39"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R7 [R]",
+                            "pos": {
+                                "x": 162.56,
+                                "y": 167.64
+                            },
+                            "uuid": "3878bd0a-5509-5dc2-a3e1-344e48a040bf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR008 [GND]",
+                            "pos": {
+                                "x": 162.56,
+                                "y": 175.26
+                            },
+                            "uuid": "ff30bd50-2707-5d7e-97cc-e2b7aaf9e436"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG031 [PWR_FLAG]",
+                            "pos": {
+                                "x": 162.56,
+                                "y": 339.09
+                            },
+                            "uuid": "cd1ceb3a-1442-5ca2-a6f4-c8a1c2979265"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR009 [GND]",
+                            "pos": {
+                                "x": 170.18,
+                                "y": 170.18
+                            },
+                            "uuid": "da85ba69-00d0-52cf-b788-578507442b71"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R8 [R]",
+                            "pos": {
+                                "x": 170.18,
+                                "y": 182.88
+                            },
+                            "uuid": "e5c6c3d5-7f2f-5f5d-bcc8-a042e824d8b3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R3 [R]",
+                            "pos": {
+                                "x": 170.18,
+                                "y": 365.76
+                            },
+                            "uuid": "fc0ae917-a248-51d5-a2f4-7b8cd290204e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R1 [R]",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 342.9
+                            },
+                            "uuid": "3e447396-ace8-5da0-840c-9ca9b9e6ad50"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR010 [GND]",
+                            "pos": {
+                                "x": 177.8,
+                                "y": 170.18
+                            },
+                            "uuid": "b96d81dc-4a3b-52d0-b4d9-0ab7a208c240"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Amplifier_Audio' was not found at '/usr/share/kicad/symbols//Amplifier_Audio.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol U1 [LM386]",
+                            "pos": {
+                                "x": 180.34,
+                                "y": 162.56
+                            },
+                            "uuid": "7fcc7b2e-3ae0-5de4-9020-8062304fbe6e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C3 [C_Polarized]",
+                            "pos": {
+                                "x": 185.42,
+                                "y": 349.25
+                            },
+                            "uuid": "7ba26f50-dece-5ef5-bf73-8fb598bb9b6b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR032 [GND]",
+                            "pos": {
+                                "x": 185.42,
+                                "y": 355.6
+                            },
+                            "uuid": "32caaf04-6a0e-566f-b546-0a767611ca80"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol D2 [LED]",
+                            "pos": {
+                                "x": 185.42,
+                                "y": 365.76
+                            },
+                            "uuid": "36108a11-9d5e-532c-8e29-296928abae75"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C11 [C_Polarized]",
+                            "pos": {
+                                "x": 190.5,
+                                "y": 185.42
+                            },
+                            "uuid": "b7403976-678a-5c13-aa11-ad1cb82671af"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C12 [C_Polarized]",
+                            "pos": {
+                                "x": 193.04,
+                                "y": 149.86
+                            },
+                            "uuid": "a041d970-fb49-57e4-8ef2-1d251ee4f158"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR011 [GND]",
+                            "pos": {
+                                "x": 193.04,
+                                "y": 154.94
+                            },
+                            "uuid": "6007c57d-4c1d-58a6-8ef3-d1a0ba4c2dcc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C8 [C_Polarized]",
+                            "pos": {
+                                "x": 195.58,
+                                "y": 349.25
+                            },
+                            "uuid": "c7d8d087-368c-53cb-9d90-e5b31fc10f0d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR033 [GND]",
+                            "pos": {
+                                "x": 195.58,
+                                "y": 355.6
+                            },
+                            "uuid": "527b934f-2d15-582d-92aa-551804628beb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R9 [R]",
+                            "pos": {
+                                "x": 198.12,
+                                "y": 168.91
+                            },
+                            "uuid": "2585002d-c7bd-5c11-a860-39284ce07eb5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C13 [C]",
+                            "pos": {
+                                "x": 198.12,
+                                "y": 180.34
+                            },
+                            "uuid": "f44904bc-362b-51b8-8c97-1b71df561be4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR012 [GND]",
+                            "pos": {
+                                "x": 198.12,
+                                "y": 185.42
+                            },
+                            "uuid": "00c84750-6f78-50d6-aa38-0eba6912eace"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR037 [GND]",
+                            "pos": {
+                                "x": 198.12,
+                                "y": 368.3
+                            },
+                            "uuid": "d342619e-4fce-5fba-bf8d-b9b54031240f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C4 [C]",
+                            "pos": {
+                                "x": 205.74,
+                                "y": 349.25
+                            },
+                            "uuid": "b9fe296b-e8e8-5cd8-b3c8-7517437d8776"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR034 [GND]",
+                            "pos": {
+                                "x": 205.74,
+                                "y": 355.6
+                            },
+                            "uuid": "d816c841-4d51-55ee-a7d9-bcdc6a761ede"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C14 [C_Polarized]",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 162.56
+                            },
+                            "uuid": "99e688f0-3793-5085-bcfb-58e6506e80a6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG035 [PWR_FLAG]",
+                            "pos": {
+                                "x": 218.44,
+                                "y": 339.09
+                            },
+                            "uuid": "cd3427d2-6b74-57fe-bbe5-63ce3a7d5158"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R10 [R]",
+                            "pos": {
+                                "x": 223.52,
+                                "y": 170.18
+                            },
+                            "uuid": "71f47c03-2d04-57bf-9fd3-57b8347e5ebc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR013 [GND]",
+                            "pos": {
+                                "x": 223.52,
+                                "y": 177.8
+                            },
+                            "uuid": "4fc40b5a-c5a9-5afd-8236-7eb449a04438"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R12 [R]",
+                            "pos": {
+                                "x": 231.14,
+                                "y": 170.18
+                            },
+                            "uuid": "c330cdc9-01ae-51dd-a780-6da1a1b33474"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R2 [R]",
+                            "pos": {
+                                "x": 231.14,
+                                "y": 342.9
+                            },
+                            "uuid": "ee21f372-5dc9-50fb-bd87-f60da8c6746b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R17 [R]",
+                            "pos": {
+                                "x": 238.76,
+                                "y": 182.88
+                            },
+                            "uuid": "d8c1a2f4-96a6-5759-abec-163b59057caf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R11 [R]",
+                            "pos": {
+                                "x": 240.03,
+                                "y": 104.14
+                            },
+                            "uuid": "132283da-5f94-5b1b-a109-240f499fc0dc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R18 [R]",
+                            "pos": {
+                                "x": 240.03,
+                                "y": 233.68
+                            },
+                            "uuid": "b962f56d-49e4-50a8-80be-63b0e46d9522"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C5 [C_Polarized]",
+                            "pos": {
+                                "x": 243.84,
+                                "y": 349.25
+                            },
+                            "uuid": "e01078fb-af20-5f52-bde3-558e1c6dd4d8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR036 [GND]",
+                            "pos": {
+                                "x": 243.84,
+                                "y": 355.6
+                            },
+                            "uuid": "4293e6ac-86b4-52f8-8469-7aeeed04770b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR015 [GND]",
+                            "pos": {
+                                "x": 248.92,
+                                "y": 185.42
+                            },
+                            "uuid": "6dd6a663-b1d9-56ec-a815-0d65abefca7c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C15 [C]",
+                            "pos": {
+                                "x": 255.27,
+                                "y": 68.58
+                            },
+                            "uuid": "364f633a-14ab-5ead-8716-edddc2492750"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C26 [C]",
+                            "pos": {
+                                "x": 255.27,
+                                "y": 78.74
+                            },
+                            "uuid": "5475142a-4e0e-5c88-8ac9-b740870905b9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C18 [C]",
+                            "pos": {
+                                "x": 255.27,
+                                "y": 195.58
+                            },
+                            "uuid": "90fd4033-2a39-51e9-92e4-53431b459e12"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C16 [C]",
+                            "pos": {
+                                "x": 265.43,
+                                "y": 99.06
+                            },
+                            "uuid": "0622b05d-cb5b-5e0f-a347-74883b5cc7c4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C17 [C]",
+                            "pos": {
+                                "x": 265.43,
+                                "y": 116.84
+                            },
+                            "uuid": "0e109da3-1e11-5156-9cf9-0b2b813315fd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C19 [C]",
+                            "pos": {
+                                "x": 265.43,
+                                "y": 226.06
+                            },
+                            "uuid": "a69460ab-44bc-5db0-9146-e929a3cb1220"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C20 [C]",
+                            "pos": {
+                                "x": 265.43,
+                                "y": 241.3
+                            },
+                            "uuid": "aa42ee57-9b90-5ed1-84ac-94df73e1d8e8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R13 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 76.2
+                            },
+                            "uuid": "bc9d67e6-8295-5060-9f03-9535b19096f9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R14 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 91.44
+                            },
+                            "uuid": "b0b6b458-1a00-5af1-82dd-999c04604fef"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R15 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 107.95
+                            },
+                            "uuid": "8aefd4fb-d2d8-5c90-a2fe-eabaea7a7afa"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R16 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 124.46
+                            },
+                            "uuid": "b78aaacc-8707-55a6-aeac-dfa9decc0bb0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR014 [GND]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 132.08
+                            },
+                            "uuid": "4930a201-b835-5c80-a12b-8afc19aa27b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R19 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 200.66
+                            },
+                            "uuid": "e07f128f-79e4-554a-9cde-c86e1439d4d3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R20 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 210.82
+                            },
+                            "uuid": "9506b7f9-2203-5b47-8009-8ab0517e74a9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R30 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 220.98
+                            },
+                            "uuid": "fef936a7-8c5c-5fa6-8bad-a07005a6d22f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R21 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 233.68
+                            },
+                            "uuid": "1bc45c7f-d124-57a8-8b6b-7eadeb8a4f4c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R22 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 246.38
+                            },
+                            "uuid": "975a39f4-4f42-5103-8397-b11d8f9635ee"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R31 [R]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 256.54
+                            },
+                            "uuid": "9c9020b4-4be2-5f75-918e-5a5233515e1b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR016 [GND]",
+                            "pos": {
+                                "x": 279.4,
+                                "y": 261.62
+                            },
+                            "uuid": "0dcf4aab-3502-5a52-9d86-fe1deadd0e27"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Mechanical' was not found at '/usr/share/kicad/symbols//Mechanical.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol MH1 [MountingHole]",
+                            "pos": {
+                                "x": 297.18,
+                                "y": 337.82
+                            },
+                            "uuid": "0ba7b1e4-131f-5c79-a668-1dfd66f429de"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol RV2 [R_Potentiometer]",
+                            "pos": {
+                                "x": 307.34,
+                                "y": 144.78
+                            },
+                            "uuid": "f147faa5-9400-5788-bf5b-2c4eb3637143"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Mechanical' was not found at '/usr/share/kicad/symbols//Mechanical.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol MH2 [MountingHole]",
+                            "pos": {
+                                "x": 314.96,
+                                "y": 337.82
+                            },
+                            "uuid": "c9e550f1-a1e6-56ac-9579-43b860dfae5d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol RV3 [R_Potentiometer]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 139.7
+                            },
+                            "uuid": "43bf8c50-0a48-56d3-9eac-f7c495178a04"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR017 [GND]",
+                            "pos": {
+                                "x": 330.2,
+                                "y": 149.86
+                            },
+                            "uuid": "8ac09809-434c-581d-9235-983bc5421f99"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Mechanical' was not found at '/usr/share/kicad/symbols//Mechanical.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol MH3 [MountingHole]",
+                            "pos": {
+                                "x": 332.74,
+                                "y": 337.82
+                            },
+                            "uuid": "5c0b219b-4dd6-558b-bdeb-ec1ce679cd17"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R23 [R]",
+                            "pos": {
+                                "x": 347.98,
+                                "y": 139.7
+                            },
+                            "uuid": "f87ff16e-922b-5b0a-a209-a354f4e6b22c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Mechanical' was not found at '/usr/share/kicad/symbols//Mechanical.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol MH4 [MountingHole]",
+                            "pos": {
+                                "x": 350.52,
+                                "y": 337.82
+                            },
+                            "uuid": "51a4a99f-434d-5640-9c5a-a3b71930fce2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R24 [R]",
+                            "pos": {
+                                "x": 360.68,
+                                "y": 147.32
+                            },
+                            "uuid": "faf7ffa3-6fad-5229-98a2-2e2efb2292a1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR018 [GND]",
+                            "pos": {
+                                "x": 360.68,
+                                "y": 154.94
+                            },
+                            "uuid": "9c91b47a-225b-5c60-895f-0703f87a2b32"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Mechanical' was not found at '/usr/share/kicad/symbols//Mechanical.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol MH5 [MountingHole]",
+                            "pos": {
+                                "x": 368.3,
+                                "y": 337.82
+                            },
+                            "uuid": "23a78ab6-6ac3-5e5f-a23c-69ae73433c64"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C21 [C]",
+                            "pos": {
+                                "x": 370.84,
+                                "y": 147.32
+                            },
+                            "uuid": "960272f0-8adb-5e56-8124-982aef9a565f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR019 [GND]",
+                            "pos": {
+                                "x": 370.84,
+                                "y": 154.94
+                            },
+                            "uuid": "a3cc9fa7-c6ac-5d56-a2ee-06ca22e12a30"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C22 [C_Polarized]",
+                            "pos": {
+                                "x": 382.27,
+                                "y": 139.7
+                            },
+                            "uuid": "ce49e6b4-e38a-5579-b6de-6537ce609aef"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R26 [R]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 166.37
+                            },
+                            "uuid": "993e8abc-b756-5577-94a1-c065a287e6db"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C23 [C_Polarized]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 179.07
+                            },
+                            "uuid": "b68cf192-8a27-58cc-babc-e090b38e8ea6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR020 [GND]",
+                            "pos": {
+                                "x": 388.62,
+                                "y": 185.42
+                            },
+                            "uuid": "dbdce68a-eea0-5bd8-bc9f-cd274ed687e4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR021 [GND]",
+                            "pos": {
+                                "x": 401.32,
+                                "y": 149.86
+                            },
+                            "uuid": "be4a755e-f3f9-5159-be38-c6219dbffcc8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R25 [R]",
+                            "pos": {
+                                "x": 402.59,
+                                "y": 160.02
+                            },
+                            "uuid": "9c60fd1c-e637-5de0-98ca-23c85f50abc1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Amplifier_Audio' was not found at '/usr/share/kicad/symbols//Amplifier_Audio.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol U2 [TDA2003]",
+                            "pos": {
+                                "x": 403.86,
+                                "y": 142.24
+                            },
+                            "uuid": "5f394502-07b1-5aac-b806-e9f554c455ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C6 [C]",
+                            "pos": {
+                                "x": 411.48,
+                                "y": 129.54
+                            },
+                            "uuid": "a5f43738-5f10-5d63-ab8a-68f980b4dfe1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR022 [GND]",
+                            "pos": {
+                                "x": 411.48,
+                                "y": 134.62
+                            },
+                            "uuid": "c3d96bbf-e346-5e38-9622-c5b85dc2f12a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C7 [C_Polarized]",
+                            "pos": {
+                                "x": 421.64,
+                                "y": 129.54
+                            },
+                            "uuid": "4d7a5ea7-ea60-55c4-a4ca-76fe0271282d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR023 [GND]",
+                            "pos": {
+                                "x": 421.64,
+                                "y": 134.62
+                            },
+                            "uuid": "f4a8ffb6-688d-5e4a-b316-99010e187c8d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R27 [R]",
+                            "pos": {
+                                "x": 426.72,
+                                "y": 148.59
+                            },
+                            "uuid": "1a527d7d-d3fc-5453-a45b-15359c457240"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C24 [C]",
+                            "pos": {
+                                "x": 426.72,
+                                "y": 160.02
+                            },
+                            "uuid": "da4871b6-31f8-5a6c-88a8-bedd8e80ddd2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR024 [GND]",
+                            "pos": {
+                                "x": 426.72,
+                                "y": 165.1
+                            },
+                            "uuid": "8f28582c-d54c-52a3-8cc1-f23a6fee82ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol C25 [C_Polarized]",
+                            "pos": {
+                                "x": 439.42,
+                                "y": 142.24
+                            },
+                            "uuid": "e3120cfe-05cf-56b1-a37d-2be81872aeaa"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R28 [R]",
+                            "pos": {
+                                "x": 452.12,
+                                "y": 148.59
+                            },
+                            "uuid": "dbe81039-46d6-5d18-8b50-0c929727078c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Device' was not found at '/usr/share/kicad/symbols//Device.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol R29 [R]",
+                            "pos": {
+                                "x": 452.12,
+                                "y": 162.56
+                            },
+                            "uuid": "11fb7740-e743-585b-956e-5c165a1d5b19"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR025 [GND]",
+                            "pos": {
+                                "x": 452.12,
+                                "y": 170.18
+                            },
+                            "uuid": "9964d8fe-9ade-5f35-89cc-5bd4a270216f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Connector' was not found at '/usr/share/kicad/symbols//Connector.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol TB2 [Screw_Terminal_01x02]",
+                            "pos": {
+                                "x": 454.66,
+                                "y": 121.92
+                            },
+                            "uuid": "1e9b7619-9acf-5bc5-b61b-65af0b6cec2a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'power' was not found at '/usr/share/kicad/symbols//power.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR026 [GND]",
+                            "pos": {
+                                "x": 459.74,
+                                "y": 129.54
+                            },
+                            "uuid": "2e5c22a6-9949-54a2-9cd1-9e345cbd176e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "The symbol library 'Connector_Audio' was not found at '/usr/share/kicad/symbols//Connector_Audio.kicad_sym'",
+                    "items": [
+                        {
+                            "description": "Symbol J2 [AudioJack3_SwitchTR]",
+                            "pos": {
+                                "x": 474.98,
+                                "y": 142.24
+                            },
+                            "uuid": "9d10ea82-eac9-5e58-9381-b77fdba9e965"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        }
+    ],
+    "source": "amfi_yeni.kicad_sch"
+}

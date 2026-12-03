@@ -1,0 +1,8 @@
+SURUM: v2.1.0
+ESKI ADI: kart-tasarimlari/yedekler/elle-cizilen_2026-11-30_donum-noktasi-tum-parcalar-yerlesti  (kisa: E2)
+TARIH: 2026-11-30 23:48
+YAPAN: KULLANICI (elle)
+
+ANA DONUM NOKTASI: 79 parcanin hepsi kullanici tarafindan yerlestirildi. Yol, kaplama, cerceve yok. JP1 kaldirildi (J1.TN -> GND).
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

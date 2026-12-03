@@ -14,7 +14,7 @@ import json, os, re, shutil, subprocess, sys
 import pcbnew
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(os.path.dirname(ROOT), 'guncel', 'kicad')
+SRC = os.environ.get('KUR_SRC') or os.path.join(ROOT, 'v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19')
 NAME = 'amfi_yeni'
 MM = pcbnew.FromMM
 

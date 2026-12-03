@@ -4,21 +4,26 @@
 
 > Bu repo yalnızca bu 12 V JFET/op-amp amfisi içindir. Lambalı 5F1 amfi projesi ayrıdır.
 
-## Durum (28 Kasım 2026)
+## Durum (3 Aralık 2026)
 
-- **Basılmaya en hazır kart: [`kart-tasarimlari/v12/`](kart-tasarimlari/v12/)**, boyutu 185 × 116 mm, bağımsız incelemeden **GEÇTİ**.
+- **En güncel kartlar (elle çizilen):** E7 = v2.5.0 (kullanıcının son el çizimi) ve E8 = v2.6.0 (ortak model, iki bağımsız puanlamada 1.). Kopyaları `guncel/`, bütün sürümlerin rehberi `kart-tasarimlari/00_HANGISI_NE.md`.
+- Aşağıdaki 28 Kasım durumu otomatik tasarım dönemine ait.
+
+### 28 Kasım 2026 (otomatik dönem)
+
+- **Basılmaya en hazır kart: [`kart-tasarimlari/v1.12.0_oto-v12_ilk-GECTI_2026-11-28/`](kart-tasarimlari/v1.12.0_oto-v12_ilk-GECTI_2026-11-28/)**, boyutu 185 × 116 mm, bağımsız incelemeden **GEÇTİ**.
   - Tek yüz (yalnız alt bakır), lazerle boya yakma + asit için.
   - DRC: 0 ihlal, 0 bağlantısız uç. Denetim gerçek 0,8 mm boşluk ve 1 mm kenar payıyla yapıldı.
   - En ince bakır 1,5 mm. İzlerin çoğu 2,0 mm, besleme izleri 2,5–3,0 mm.
   - 16 düz atlama teli: her biri en fazla 25 mm ve hiçbir parçanın altından ya da üstünden geçmiyor. 4 tanesi güç katının GND'sini taşıyan kalın "GÜÇ TELİ".
-  - Baskı dosyaları ve tel numaralı montaj PDF'i `v12/ev-baskisi/` içinde. Tel tablosu ve montaj notları `v12/README.md` içinde.
+  - Baskı dosyaları ve tel numaralı montaj PDF'i `v1.12.0_oto-v12_ilk-GECTI_2026-11-28/ev-baskisi/` içinde. Tel tablosu ve montaj notları `v1.12.0_oto-v12_ilk-GECTI_2026-11-28/README.md` içinde.
 - **Sıradaki iş:** [`kart-tasarimlari/YAPILACAKLAR.md`](kart-tasarimlari/YAPILACAKLAR.md). Kullanıcı "başla" deyince yapılacak.
   - **1. adım, v12 final:** küçültme (mümkünse 185 × 96'nın altına), sabit iz genişliği (sinyal 2,0 / güç 2,5 mm), izden geniş pedler, yalnız yatay ya da dikey teller, GND bakırında yazı için yer tutucu.
   - **2. adım:** hazır amfi kartlarındaki gibi sinyal akışlı, daha derli toplu ve parazite karşı önlemli yeni yerleşim.
 - **Açık konu:** v12, eski 185 × 96 karttan 20 mm uzun ve üstteki MH1–MH3 montaj deliklerinin yeri değişti. Kutuya sığıp sığmadığı henüz bilinmiyor.
-- **185 × 96 denemeleri:** henüz tam bağlı bir kart çıkmadı. En iyisi k16_r4: 0 ihlal, 1 bağlantısız uç. Dosyaları [`kart-tasarimlari/deney-arsivi/`](kart-tasarimlari/deney-arsivi/) içinde.
+- **185 × 96 denemeleri:** henüz tam bağlı bir kart çıkmadı. En iyisi k16_r4: 0 ihlal, 1 bağlantısız uç. Dosyaları [`kart-tasarimlari/v1-oto-deney-ozetleri/`](kart-tasarimlari/v1-oto-deney-ozetleri/) içinde.
 - Parçalar alındı. Kart henüz basılmadı, devre henüz denenmedi.
-- Devre (netlist) Rev 5 + RV4 DRIVE; simülasyonları [`guncel/sim/`](guncel/sim/README.md). Şema ve parça listesi kart sürümlerinin hiçbirinde değişmedi.
+- Devre (netlist) Rev 5 + RV4 DRIVE; simülasyonları [`simulasyonlar-microcap/`](simulasyonlar-microcap/README.md). Şema ve parça listesi kart sürümlerinin hiçbirinde değişmedi.
 - Ayrıntılı çalışma günlüğü (kurallar, araçlar, her sürümün sorunları ve çözümleri): [`kart-tasarimlari/DURUM.md`](kart-tasarimlari/DURUM.md).
 
 ## Kart sürümleri (`kart-tasarimlari/`)
@@ -44,13 +49,13 @@ Her sürüm klasöründe KiCad projesi (`amfi_yeni.kicad_pro`), baskı dosyalar�
 
 | Klasör | İçerik |
 |---|---|
-| [`kart-tasarimlari/`](kart-tasarimlari/) | **Güncel kart çalışması:** v1–v12 sürümleri, `DURUM.md` (çalışma günlüğü), `YAPILACAKLAR.md` (kullanıcı kararları) |
-| [`kart-tasarimlari/araclar/`](kart-tasarimlari/araclar/) | Otomasyon araçları: kart kurulumu, Freerouting ile yönlendirme, tel bulucu ve tel denetimi (`telkural.py`), güç telleri (`guctel.py`), açık uç kapatma (`acik.py`), yayınlama ve inceleme betikleri |
-| [`kart-tasarimlari/deney-arsivi/`](kart-tasarimlari/deney-arsivi/) | 185 × 96 için en iyi iki deneme (k16_r4, k16_r7) ve bütün deneme turlarının özet tabloları. Ham deneme klasörü (`deney/`, ~1,7 GB) yalnız yerelde duruyor |
-| [`guncel/kicad/`](guncel/kicad/) | Kart v5'e kadarki elle düzenlenen KiCad projesi: şema, ayak izi kütüphanesi `amfi_yeni.pretty`, üretim/denetim betikleri. Kart sürümleri şemayı buradan alır |
-| [`guncel/sim/`](guncel/sim/README.md) | Micro-Cap 12 simülasyonları: DC, AC, transient, THD, gürültü, empedans/kararlılık, C9/RV4, diğer amfilerle karşılaştırma |
-| [`guncel/parca-gorselleri/`](guncel/parca-gorselleri/) | Jak, anahtar ve soğutucu ürün görselleri/ölçü çizimleri |
-| [`eski/`](eski/README.md) | Önceki kartlar (v1, v2, v3 taslağı, v4 KiCad/Freerouting) ve araçları — kullanılmıyor, arşiv |
+| [`guncel/`](guncel/OKU_BENI.txt) | **En güncel kartlar ve güçlü adaylar (kopya):** 1 E8 = v2.6.0 ortak model, 2 E7 = v2.5.0 kullanıcının son el çizimi, 3 v12-final, 4 v7, 5 v14 |
+| [`kart-tasarimlari/`](kart-tasarimlari/00_HANGISI_NE.md) | **Bütün kart tasarımları**, sürüm numaralı: v0.x eski dönem + ana şematik kaynağı (v0.5.0), v1.x otomatik kartlar, v2.x elle çizilen kart (`yedekler/`, `deney/`). Rehber `00_HANGISI_NE.md`, dönüm noktaları `DONUM_NOKTALARI.md`, günlük `DURUM.md`, kararlar `YAPILACAKLAR.md` |
+| [`kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`](kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/) | Ana şematik, ayak izi kütüphanesi `amfi_yeni.pretty`, eski kart v5 ve üretim/denetim betikleri. Kart sürümleri şemayı buradan alır (eskiden `guncel/kicad/`) |
+| [`kart-tasarimlari/araclar/`](kart-tasarimlari/araclar/) | Otomasyon araçları: kart kurulumu, Freerouting ile yönlendirme, tel bulucu ve tel denetimi, güç telleri, açık uç kapatma, yayınlama ve inceleme betikleri |
+| [`kart-tasarimlari/degerlendirme/`](kart-tasarimlari/degerlendirme/) | İki bağımsız puanlama raporu (03.12) |
+| [`simulasyonlar-microcap/`](simulasyonlar-microcap/README.md) | Micro-Cap 12 simülasyonları: DC, AC, transient, THD, gürültü, empedans/kararlılık, C9/RV4, diğer amfilerle karşılaştırma (eskiden `guncel/sim/`) |
+| [`parca-gorselleri/`](parca-gorselleri/README.md) | Jak, anahtar ve soğutucu ürün görselleri/ölçü çizimleri (eskiden `guncel/parca-gorselleri/`) |
 
 ## Kontroller
 
@@ -173,4 +178,4 @@ Kabloyla bağlanan parçalar: SW1 (Dark/Normal/Bright), güç anahtarı, panel D
 
 ## Eski rapor ve bağlantılar
 
-- Eski devir raporları (v2/v3 ve v4 dönemi) ve eski kartın teslim raporu: [`eski/`](eski/README.md).
+- Eski devir raporları (v2/v3 ve v4 dönemi) ve eski kartın teslim raporu: [`kart-tasarimlari/v0-ESKI-DONEM_OKU_BENI.md`](kart-tasarimlari/v0-ESKI-DONEM_OKU_BENI.md).

@@ -1,0 +1,13 @@
+SURUM: v1.5.0
+ESKI ADI: kart-tasarimlari/v5  (kisa: v5)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+v4 + kaplama kenardan 1 mm iceride. Ayni sahte DRC sorunu.
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  49,1 (11.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): 66,7 (5.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

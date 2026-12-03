@@ -1,0 +1,13 @@
+SURUM: v1.15.0
+ESKI ADI: kart-tasarimlari/v15  (kisa: v15)
+TARIH: 2026-12-01
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+E4 + Claude'un tavlamayla dizdigi sag blok + eski otomatik akis. 11 acik, 9 tel. Inceleme: BIRAK. Kullanilmiyor.
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  40,4 (13.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): elendi, 11 acik (13.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

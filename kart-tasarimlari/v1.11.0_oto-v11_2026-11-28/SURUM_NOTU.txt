@@ -1,0 +1,8 @@
+SURUM: v1.11.0
+ESKI ADI: kart-tasarimlari/v11  (kisa: v11)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+v10 inceleme duzeltmeleri: hoparlor donusu cebi guc teliyle dogu GND'ye.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

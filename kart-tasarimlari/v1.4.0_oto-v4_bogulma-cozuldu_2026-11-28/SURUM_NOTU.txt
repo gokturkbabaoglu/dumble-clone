@@ -1,0 +1,13 @@
+SURUM: v1.4.0
+ESKI ADI: kart-tasarimlari/v4  (kisa: v4)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+Bogulma ilk kez cozuldu: her ag tek genislik, damla birlesimler. 19 tel. DIKKAT: 'DRC 0' sahte ('Termal kol' kurali ozel kurallari kapatiyor), gercekte 0,6 mm bosluklar var.
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  49,7 (9.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): 64,6 (6.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

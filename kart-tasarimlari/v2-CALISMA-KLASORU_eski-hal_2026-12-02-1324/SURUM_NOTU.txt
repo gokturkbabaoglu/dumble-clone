@@ -1,0 +1,8 @@
+SURUM: v2 calisma klasoru
+ESKI ADI: kart-tasarimlari/elle-cizilen  (kisa: elle-cizilen)
+TARIH: 2026-12-02 13:24
+YAPAN: KULLANICI (elle)
+
+KiCad'in calisma klasoru (.history = KiCad yerel gecmisi burada). ICERIK ESKI: 02.12 13:24 kaydi (v2.4.1 ile v2.4.3 arasi, duzeltmelerden once). En guncel hal bu DEGIL: E7 = v2.5.0, E8 = v2.6.0.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

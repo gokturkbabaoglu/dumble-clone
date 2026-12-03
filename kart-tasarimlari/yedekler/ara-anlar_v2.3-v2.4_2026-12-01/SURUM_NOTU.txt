@@ -1,0 +1,8 @@
+SURUM: -
+ESKI ADI: kart-tasarimlari/yedekler/ara-anlar_elle-cizilen_2026-12-01  (kisa: ara 01.12)
+TARIH: 2026-12-01/02
+YAPAN: KULLANICI (elle)
+
+Tek dosyalik ara anlar (E2 uzerine sag blok, cerceve/vida/anahtar oncesi, ince ust yuz yollar, kalinlastirma oncesi).
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

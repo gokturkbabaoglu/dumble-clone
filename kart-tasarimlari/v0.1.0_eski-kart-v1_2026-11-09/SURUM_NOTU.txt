@@ -1,0 +1,8 @@
+SURUM: v0.1.0
+ESKI ADI: eski/v1  (kisa: eski v1)
+TARIH: Kasim 2026 basi
+YAPAN: Claude (eski oturumlar)
+
+Ilk kart v1 ve ilk alisveris listesi. Potlar/jaklar kabloyla paneldeydi. Kullanilmiyor, yalniz gecmis.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

@@ -1,0 +1,8 @@
+SURUM: v1.1.0
+ESKI ADI: kart-tasarimlari/v1  (kisa: v1)
+TARIH: 2026-11-27
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+Ilk gecerli otomatik kart, 185x96. Tavlama + Freerouting. Inceleme: KRITIK (Q1 bacak sirasi).
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

@@ -1,0 +1,8 @@
+SURUM: v1.9.0
+ESKI ADI: kart-tasarimlari/v9  (kisa: v9)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+v8 inceleme duzeltmeleri: guc kati GND telleri guc teli + paralel ikinci tel.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

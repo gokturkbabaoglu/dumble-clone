@@ -22,6 +22,8 @@ GND_STUBS = [('U2', '3', 0, 11.0)]  # (ref, pin, dx, dy mm)
 for _e in os.environ.get('EXTRA_STUBS', '').split(';'):
     if _e.count(':') == 3:
         _r, _n, _x, _y = _e.split(':'); GND_STUBS.append((_r, _n, float(_x), float(_y)))
+if os.environ.get('GND_STUB', '1') == '0':   # elle yerleşimde U2 GND saplaması yok
+    GND_STUBS.clear()
 STUB_W = 2.5 if os.environ.get('SABIT', '0') == '1' else 2.0
 
 
@@ -185,6 +187,10 @@ def export(d):
         # GND yönlendirilmez: alt yüz kaplaması bağlar, kalan adalara tel
         t = re.sub(r'\n\s*\(net GND\n\s*\(pins[^)]*\)\n\s*\)', '', t)
         t = re.sub(r'(\(class [^\n]*?) GND( |\n)', r'\1\2', t)
+    # Freerouting 2.6.0: kesirli yerleşim koordinatı (ör. C7 -38691.636) DrillPageArray'de
+    # NegativeArraySizeException ile bütün yönlendirmeyi düşürüyor (01.12) -> tam µm'ye yuvarla
+    t = re.sub(r'\(place (\S+) (-?[\d.]+) (-?[\d.]+)',
+               lambda m: '(place %s %d %d' % (m.group(1), round(float(m.group(2))), round(float(m.group(3)))), t)
     open(dsn, 'w', encoding='utf-8').write(t)
     print('dsn:', dsn)
 

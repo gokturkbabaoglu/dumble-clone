@@ -1,0 +1,7 @@
+E8 — DÖNÜM NOKTASI (03.12.2026 ~01:00): ORTAK MODEL (tasarım oturumu + bağımsız inceleyici, inceleyici ONAYLI)
+- Kaynak: deney/v2.6.0_E8-KAYNAK_ortak-0312e_2026-12-03/. E7 (kullanıcının son el çizimi) + bağımsız rapora göre düzeltmeler + inceleyicinin toprak önerisi (Y).
+- Kenar kuralı düzeltildi (1 mm her yerde); pot sırası altı izler 0,2 mm bilinçli istisna; GND kaplama kenarı 0,5 mm.
+- C6 (100 nF) U2 yanına (192,6/52,8). Üç düz GND teli (üstten, ≤25 mm): W1 G10–G11 24,8 mm, W2 G12–G13 18,0 mm, W3 G14–G15 19,6 mm (Eco1.User'da çizili).
+- R33 değeri "Tel köprü Ø0,8"; Q1 yanına silk "düz yüz →"; Q1-D yinelenen iz silindi; FPID önekleri.
+- Kaplama eşdeğer yol U2.3'ten: TB2 161→54, TB1 179→72, C1 185→47, C24 102→20, C23 79→32 mm.
+- DRC (şema eşliği, tüm önem dereceleri): 0 ihlal, 0 açık. Ayrıntı DEGISIKLIKLER.md.

@@ -1,0 +1,7 @@
+E7 — DÖNÜM NOKTASI (02.12.2026 23:26): KULLANICININ SON EL ÇİZİMİ = FLAŞTAKİ HAL
+- Kaynak: deney/v2.5.0_E7-KAYNAK_0212c_2026-12-02/ (flaşa "dumble_kart_2026-12-02/" olarak kondu; flaşta hâlâ bu).
+- E6 üzerine kullanıcı 13:45'te açıkları 2'ye indirdi (deney/v2.4.3_KULLANICI-duzeltme-0212b_2026-12-02), sonra iki açığa 0 Ω atlama koydu ve yolları elle düzenledi:
+  R32 (0R, GND: TR1.2 / giriş GND adası), R33 (0R, Net-(C25-Pad1): U2.4 ↔ R27.1); ikisi board_only + jumper_pad_groups.
+- Claude'un bu kayda eklediği küçük düzeltmeler: 9 kalıntı iz silindi, R33/V12 boşluğu, Q1-D taşan uç, MH5 kenar, MH3 karta (194,2/32,8), TB1.2 tam bağlantı, R32/R33 silk.
+- DRC (tüm önem dereceleri): 0 ihlal, 0 açık. DİKKAT: kural dosyasındaki jak kenar istisnası hatası yüzünden 1 mm kenar kuralı fiilen çalışmıyor (kaplama kenara 0,2 mm). Ayrıntı: deney/elle-inceleme-0212c/inceleme/RAPOR.md.
+- Bütün izler B.Cu 2,0 mm (birkaç kısa daraltma), F.Cu'da iz yok.

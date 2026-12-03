@@ -1,0 +1,8 @@
+SURUM: v1.8.0
+ESKI ADI: kart-tasarimlari/v8  (kisa: v8)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+YENI KURALLAR: 1,5 mm alti bakir yok, teller tek duz parca <=25 mm. Kart 185x116'ya buyudu.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

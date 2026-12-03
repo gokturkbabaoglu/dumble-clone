@@ -1,0 +1,13 @@
+SURUM: v2.6.0
+ESKI ADI: kart-tasarimlari/yedekler/elle-cizilen_2026-12-03_donum-noktasi-ortak-model  (kisa: E8)
+TARIH: 2026-12-03 ~01:00
+YAPAN: Claude + bagimsiz inceleyici (E7 uzerine)
+
+ORTAK MODEL, IKI BAGIMSIZ INCELEMEDE DE 1. E7 + kenar kurali duzeltmesi, C6 U2 yanina, uc duz GND teli W1-W3 (G10-G15, Eco1'de cizili), R33 tel kopru, Q1 'duz yuz'. DRC 0/0. Uretmeden once: pot alti izleri kenardan 1 mm iceri, W1-W3 icin montaj ciktisi.
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  73,9 (1.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): 82,4 (1.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

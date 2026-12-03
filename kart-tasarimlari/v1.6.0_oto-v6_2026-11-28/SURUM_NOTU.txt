@@ -1,0 +1,13 @@
+SURUM: v1.6.0
+ESKI ADI: kart-tasarimlari/v6  (kisa: v6)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+Guc kati yeniden yerlesti, V12 ve hoparlor hatti tamamen bakirda. 185x96. Ayni sahte DRC sorunu (0,6 mm bosluk).
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  49,9 (7.-8.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): 68,5 (4.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

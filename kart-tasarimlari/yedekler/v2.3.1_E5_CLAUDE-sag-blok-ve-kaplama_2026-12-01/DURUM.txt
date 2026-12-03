@@ -1,0 +1,4 @@
+E5 — CLAUDE'UN SON TASARIMI — 2026-12-01 01:10
+E4 (kullanıcının son tasarımı) + Claude'un sağ blok yeniden dizimi (tavlama, kesişme 13→4: U2 TB1–TB2 arasında, F1 ortada, D1 aşağıda)
++ anahtar bölgeleri yalnız üst yüzde yasak (alt yüzde yol serbest) + alt yüzde GND kaplama (0,8 boşluk, 1,5 en ince, ısıl bağlantı).
+Yol yok. Bu yerleşimin otomatik yönlendirilmiş hali v15/ (11 açık, 9 tel); bağımsız inceleme: BIRAK (sağ blok yapısal kesişme).

@@ -1,0 +1,15 @@
+Kor puanlamadaki numaralarin gercek karsiliklari (inceleyici bilmiyordu). Inceleyiciye verilen kopyalar: ~/kor-inceleme-2026-12-03/
+
+kart01 = v1.14.0_oto-v14_son-oto-aday_2026-11-30   (eski adi: v14)
+kart02 = yedekler/v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1_2026-12-03 (E8)   (eski adi: elle-cizilen_2026-12-03_donum-noktasi-ortak-model)
+kart03 = v1.6.0_oto-v6_2026-11-28   (eski adi: v6)
+kart04 = v1.15.0_oto-v15_yarim-BIRAKILDI_2026-12-01   (eski adi: v15)
+kart05 = v1.12.0_oto-v12_ilk-GECTI_2026-11-28   (eski adi: v12)
+kart06 = v1.7.1_oto-k16-r4_185x96-yeni-kurallar_2026-11-28   (eski adi: k16_r4)
+kart07 = v1.7.2_oto-k16-r7_185x96-yeni-kurallar_2026-11-28   (eski adi: k16_r7)
+kart08 = yedekler/v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS_2026-12-02 (E7)   (eski adi: elle-cizilen_2026-12-02_donum-noktasi-son-el-cizimi-flas)
+kart09 = v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29   (eski adi: v12-final)
+kart10 = v1.7.0_oto-v7_185x96-son-tam_2026-11-28   (eski adi: v7)
+kart11 = v1.13.0_oto-v13_sinyal-akisi_2026-11-30   (eski adi: v13)
+kart12 = v1.4.0_oto-v4_bogulma-cozuldu_2026-11-28   (eski adi: v4)
+kart13 = v1.5.0_oto-v5_2026-11-28   (eski adi: v5)

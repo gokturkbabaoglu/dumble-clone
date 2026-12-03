@@ -1,0 +1,5 @@
+DÖNÜM NOKTASI E3 — 2026-12-01 ~00:30
+E2 + Claude'un sağ taraf düzeltmeleri (C24/R27/C25 içeri, sağ üst y≈30 hizasına, sağ blok 15 mm sola + 10 mm aşağı, D1 P5'in üstünde),
+4 etiket yazısı düzeltildi, kart altındaki bütün notlar/çerçeveler silindi, MH1–MH5 yerleştirildi
+(MH1 35,31.5 · MH3 105,31.5 · MH2 211.5,31.5 · MH4 35,72 · MH5 211.5,86). Yol yok, döküm yok, çerçeve yok.
+Yerleşim x 31.5–215, y 28–126.3 → çerçeve ~186.5×100 mm. Kullanıcı: "beğenmezsem son durum burası olsun".

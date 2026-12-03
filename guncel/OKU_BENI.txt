@@ -1,0 +1,18 @@
+GUNCEL: EN GUNCEL KARTLAR VE GUCLU ADAYLAR (kopya, 2026-12-03)
+(Bu klasorun eski icerigi tasindi: ana sematik -> kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/, sim -> simulasyonlar-microcap/, parca-gorselleri -> parca-gorselleri/)
+
+Bunlar KOPYADIR. Asillari yerinde duruyor (her klasordeki SURUM_NOTU.txt "ESKI ADI" satiri asilin eski yerini, kart-tasarimlari/00_HANGISI_NE.md yeni yerini gosterir).
+Burada rahatca acip deneme yapabilirsin; asillar bozulmaz.
+
+1_v2.6.0_E8_ORTAK-MODEL     -> asil: kart-tasarimlari/yedekler/v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1_2026-12-03/
+   Iki bagimsiz incelemede de 1. (73,9 / 82,4). Uretim icin onerilen. Once: pot alti izleri kenardan 1 mm iceri, W1-W3 GND telleri icin montaj ciktisi (Eco1).
+2_v2.5.0_E7_KULLANICI        -> asil: kart-tasarimlari/yedekler/v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS_2026-12-02/
+   Senin son el cizimin = flastaki hal. Kor incelemede 2. (79,8), 1. incelemede 3. (65,5). Eksigi: C6 U2'den 62 mm.
+3_v1.12.1_oto-v12-final      -> asil: kart-tasarimlari/v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/
+   Otomatiklerin en temizi (1. incelemede 2., 67,2). Ama buyuk (10x20 plakete sigmaz), 17 tel; kor incelemede 9.
+4_v1.7.0_oto-v7              -> asil: kart-tasarimlari/v1.7.0_oto-v7_185x96-son-tam_2026-11-28/
+   Kor incelemede otomatiklerin en iyisi (3., 69,1): 185x96, plakete sigar. Ama 16 tel ve gizli 0,6 mm bosluk hatalari (DRC 'Termal kol' sorunu).
+5_v1.14.0_oto-v14            -> asil: kart-tasarimlari/v1.14.0_oto-v14_son-oto-aday_2026-11-30/
+   Son otomatik aday (1. incelemede 4., 61,2). 13 tel, C6 U2'ye en yakin. Zayif: JFET kapisi telde.
+
+E7 ve E8'in pcb dosyalari burada yazilabilir (asillari salt okunur).

@@ -1,0 +1,13 @@
+SURUM: v1.12.1
+ESKI ADI: kart-tasarimlari/v12-final  (kisa: v12-final)
+TARIH: 2026-11-29
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+Otomatiklerin baskiya en hazir olani: 3. incelemeden GECTI, 185x116,5, DRC 0/0/0, 17 tel, sabit 2,0/2,5 mm iz, ev-baskisi/ hazir. Zayif: buyuk (10x20 plakete sigmaz), 34 via, giris hatti 64-81 mm. Kullanici: 'v12 simdilik kenarda dursun'.
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  67,2 (2.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): 61,8 (9.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

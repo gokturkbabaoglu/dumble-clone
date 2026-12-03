@@ -1,0 +1,4 @@
+DÖNÜM NOKTASI E4 — 2026-12-01 00:39 (kullanıcının KiCad kaydı)
+E3 + dikey sıkıştırma (üst 39,2), vida delikleri hizalı (üst sıra y=42,7: MH1 34,5 · MH3 105 · MH2 211,5; alt sıra y=75: MH4 34,5 · MH5 211,5),
+kart çerçevesi 30–216,5 × 37,5–126 (186,5×88,5 mm), neredeyse hizalı parçalar tam hizada, D1 kullanıcı tarafından biraz sola alındı.
+Yol yok, döküm yok. Freerouting denemesinden ÖNCEKİ hal (kullanıcı: "dönüm noktası olarak kullanabileceksek").

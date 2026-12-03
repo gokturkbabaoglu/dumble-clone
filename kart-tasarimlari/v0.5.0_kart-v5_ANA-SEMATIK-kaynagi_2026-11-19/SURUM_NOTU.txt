@@ -1,0 +1,8 @@
+SURUM: v0.5.0 (ana sematik kaynagi)
+ESKI ADI: guncel/kicad (03.12'de buraya tasindi)
+TARIH: 2026-11-20 (commit cd2a0a0)
+YAPAN: Kullanici (eski 'Kart v5' elle baslangic) + Claude
+
+ANA SEMATIK VE ALISVERIS LISTESI BURADA (JP1 dahil). Butun kart surumleri bu sematikten uretildi.
+Ustundeki eski 'Kart v5' (185x96, 0,4 mm ince yollar, 2 baglanti cizilmemis) A1 donum noktasidir.
+Araclar (kur.py, deney.py, son_islem.sh, gen_*.py) bu yeni yola guncellendi.

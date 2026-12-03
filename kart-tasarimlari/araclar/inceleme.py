@@ -61,7 +61,7 @@ def paket(d, prev=None):
                         '--mode-single', '--drill-shape-opt', '2', '-o', svg, pcb], capture_output=True)
         subprocess.run(['rsvg-convert', '--dpi-x', '150', '--dpi-y', '150', '-b', 'white', '-o',
                         os.path.join(o, nm + '.png'), svg], capture_output=True)
-    for p in ('../../../guncel/parca-gorselleri',):
+    for p in ('../../../parca-gorselleri',):
         src = os.path.normpath(os.path.join(d, p))
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(o, 'parca-gorselleri'))

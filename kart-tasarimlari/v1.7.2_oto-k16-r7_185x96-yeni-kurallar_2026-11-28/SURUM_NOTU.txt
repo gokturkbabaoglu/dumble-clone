@@ -1,0 +1,13 @@
+SURUM: v1.7.2
+ESKI ADI: kart-tasarimlari/v1.7.2_oto-k16-r7_185x96-yeni-kurallar_2026-11-28  (kisa: k16_r7)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+185x96 ikinci en iyi deneme. 2 acik, 13 tel. GND bolunmus.
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  47,8 (12.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): elendi, 2 acik (12.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

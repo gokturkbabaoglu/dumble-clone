@@ -1,4 +1,8 @@
-# Kart v6 çalışma durumu (gece otomasyonu)
+# Kart çalışma durumu
+
+> **EN GÜNCEL (2026-12-03 akşam):** elle çizilen kart bitti. Kullanıcının son el çizimi **E7 = v2.5.0** (flaştaki hal), en iyi model **E8 = v2.6.0** (iki bağımsız puanlamada 1.). Bütün klasörler sürüm numarasıyla yeniden adlandırıldı: rehber `00_HANGISI_NE.md`, dönüm noktaları `DONUM_NOKTALARI.md`, sıradaki işler `YAPILACAKLAR.md` "EN GÜNCEL". Aşağıdaki günlük eskiden yeniye; içindeki eski adlar (v12, elle-cizilen …) yeni klasör adlarının içinde geçiyor.
+
+(Eski başlık: Kart v6 çalışma durumu, gece otomasyonu)
 
 Son güncelleme: 27 Kasım 2026 04:10
 
@@ -142,7 +146,7 @@ islem.py (teller, genişletme, kaplama, istatistik), hepsi.py (tek komutla sür�
   - Uyanık tutma (systemd-inhibit) de aynı anda durduruldu.
 
 ## GitHub arşivi (2026-11-28)
-- `deney/` (~1,7 GB) git dışında kalıyor. Saklanmaya değer kısmı `deney-arsivi/` klasörüne kopyalandı ve pushlandı:
+- `deney/` (~1,7 GB) git dışında kalıyor. Saklanmaya değer kısmı `v1-oto-deney-ozetleri/` klasörüne kopyalandı ve pushlandı:
   - 185×96 en iyi iki deneme: k16_r4 (0 ihlal / 1 bağlantısız) ve k16_r7 (0 / 2). Yalnız KiCad dosyaları, DRC, yerleşim, route; log ve ara kartlar yok.
   - Bütün turların `ozet.tsv` dosyaları (`ozetler/<tur>.tsv`) ve `guc_tohum.json`.
 - Kök `README.md` güncellendi: v12 durumu, v1–v12 sürüm tablosu, klasörler, sıradaki adımlar.
@@ -224,7 +228,7 @@ v12-final commitli (43e4b49), dokunulmuyor. Yeni plan:
   - a1: GND de Freerouting ile izle yönlendirilir (NO_GND=0), geçişleri yönlendirici baştan planlar. deney/adim4/a1.
   - Olmazsa: önce GND ağacı + güç, sabitlenir; sinyaller ikinci geçişte (IKINCI=1).
   - Olmazsa: kenarda GND çerçevesi; U2/R25 üst kenar sabitliği gevşetilir (ön panel sabit kalır).
-- 5. aşama: en iyi tam bağlı aday yeni klasöre (v13/), DRC + telkural + bağımsız inceleme. Tel hedefi ≤8; ulaşılamazsa en az tel.
+- 5. aşama: en iyi tam bağlı aday yeni klasöre (v1.13.0_oto-v13_sinyal-akisi_2026-11-30/), DRC + telkural + bağımsız inceleme. Tel hedefi ≤8; ulaşılamazsa en az tel.
 - 6. aşama: rapor (DURUM.md + klasör README).
 - a1 sonuç (tohum 63/71/64): 5–6 açık, 11–13 tel. GND açıkları 1–3'e indi, ama Freerouting her birinde 7 bağlantıyı bitiremedi (tel maliyeti 750–1000 yüksek). a71'de bitirme adımında IndexError (segs[-1]) görüldü, aday yine üretildi.
 - a1b: aynı, COSTS=8,15 (tel maliyeti düşük).
@@ -245,7 +249,7 @@ v12-final commitli (43e4b49), dokunulmuyor. Yeni plan:
 1. a2 (NO_GND=0, tohum 81–86) bitince en iyileri elle tamamla (aday_c64 yöntemi).
 2. Şematik yerleşim denemesi: parçalar şematik konumlarından ölçeklenir, ön panel sabit, aynı yönlendirme → kaç tel çıkıyor (kullanıcının sorusu: "şematiği kopyala-yapıştır").
 3. Parçayı atlama gibi kullanmak: eksenel direnç/diyot/film kondansatörün iki bacağı arasından (gövde altından) alt yüz izi geçirmek. Gerekirse eksenel parçaların bacak aralığı büyütülür (10,16 → 12,7/15,24 mm; ayak deseni değişir, şematik ve malzeme listesi aynı). Yerleşimde "köprü parça" gibi kullanılacak.
-4. En iyi tam bağlı aday → v13/ (deney dışı, commitli) + bağımsız inceleme.
+4. En iyi tam bağlı aday → v1.13.0_oto-v13_sinyal-akisi_2026-11-30/ (deney dışı, commitli) + bağımsız inceleme.
 5. Sabah raporu DURUM.md'de.
 Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
 - sema (01:10): şematik konumları ölçeklenerek yerleşim (deney/adim4/sema/sema_yer.json; ön panel/U2/R25/MH sabit, dönüşler v12f'den), K_BOLGE=0, az tavlama (15k/30k tur). e1, e2, e3.
@@ -257,13 +261,13 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
 - r15 sonuç (R_ARALIK=15,24): r63 3 açık/13 tel, r64 4 açık/12 tel, r71 8 açık/9 tel. Aynı tohumlu a1b'ye göre tel 3–4 az. Üçünde de GND dolgu adası açığı.
 - r15b (02:55): r15 + U2.3 için 7 mm sabit GND kaçışı (KACIS U2:3:0:7) ve önüne YASAK kutusu; tohum 81–86. run.sh KACIS dışarıdan verilebilir.
 - r15b sonuç (U2.3 kaçışı + YASAK): 4–7 açık, 11–17 tel. Daha kötü (U2-- kaçışı her birinde açık). Bu yol bırakıldı.
-- **v13/ (commit 48e03e1): aday_c64 + elle düzeltmeler** → DRC 0/0/0, telkural 0, ovalkontrol 16 giriş 0 hata, en ince iz 2,0, 19 tel / 232 mm.
+- **v1.13.0_oto-v13_sinyal-akisi_2026-11-30/ (commit 48e03e1): aday_c64 + elle düzeltmeler** → DRC 0/0/0, telkural 0, ovalkontrol 16 giriş 0 hata, en ince iz 2,0, 19 tel / 232 mm.
   - Oval pedlere giren GND izleri silindi (dolgu bağlıyor); 1,6 mm GND kırıntıları silindi.
   - U1.5 (C14) kuzey dalı x=96'dan saplama köşesine; U1.8 kuzey ucundan 1,5 mm dik çıkış; D2.2 güney ucundan aşağı, y=123,9 boyunca, x=197,43 dikeye.
   - darserit: 9 küçük bölge (en büyüğü C8 pedleri arası 2,5 mm²).
   - İnceleme: araclar/BRIF_v13.md (2. adım ses/parazit maddeleri ÖNEMLİ), inceleme.py BRIF env. claude -p çalışıyor.
 - r15c (04:50): r15 ayarı, tohum 91–96.
-- **v13 inceleme 1: DÜZELTME GEREK** (kritik yok). Rapor: v13/inceleme/RAPOR.md.
+- **v13 inceleme 1: DÜZELTME GEREK** (kritik yok). Rapor: v1.13.0_oto-v13_sinyal-akisi_2026-11-30/inceleme/RAPOR.md.
   - Yerleşimden gelenler (ÖNEMLİ): TDA2003 çevresi dağınık (C22/R24/C21, R25/R26/C23, R27/C24 U2'den 25–45 mm), GND yıldız değil, hoparlör gidiş-dönüş ayrık (~600 mm² döngü), giriş katı (Q1-G 45 mm, C12–U1.7 55 mm) uzun, 19 tel.
   - Yayın adımları atlanmıştı (yayinla.sh: etiket.py G/S/D, telno.py) → README Q1/GÜÇ teli metni karta uymuyor. Sonraki yayında yayinla.sh kullanılacak.
   - Güç/hoparlör telleri zil teli (T3, T4) → yeni araclar/gucteli.py: güç ağı tellerinde delik 3,2/1,3, tel 1,6; DRC bozulursa geri alır (v13 denemesinde 5 telin 2'si sığdı).
@@ -286,8 +290,23 @@ Uyku engeli: claude-gece2, 10 saat (01:05'ten itibaren).
   - run.sh: SABITLER ve EXTRA_STUBS dışarıdan verilebilir.
 - n2 sonuç: m81 1 açık/13 tel/0 ihlal; m86 3/15; m84 4/18; m85 4/14; m82 5/18; m83 10/15.
   - m81 açığı U2.2 (U2--): U2± izleri silinip ikinci geçişle (TOP=1) yeniden yönlendirildi → telsiz kapandı. Sonra oval/GND düzeltmeleri (v13 yöntemi).
-- **v14/ (commit, 07:10): m81 → DRC 0/0/0, telkural 0, ovalkontrol 0, en ince 2,0, 13 tel.** darserit 4 bölge. Hoparlör teli GÜÇ TELİ deliğine sığmadı. İnceleme çalışıyor (ONCEKI_RAPOR = v13 2. rapor, kontrol listesi olarak).
+- **v1.14.0_oto-v14_son-oto-aday_2026-11-30/ (commit, 07:10): m81 → DRC 0/0/0, telkural 0, ovalkontrol 0, en ince 2,0, 13 tel.** darserit 4 bölge. Hoparlör teli GÜÇ TELİ deliğine sığmadı. İnceleme çalışıyor (ONCEKI_RAPOR = v13 2. rapor, kontrol listesi olarak).
 - g1 sonuç: montaj delikleri (MH2, MH5) C25 ve F1 ile çakıştı (benim hatam) → 8–12 açık. g2: C25 [200,24,-90], F1 [194,70,0], P4 [204,62.5], P5 [210,60.5] ile yeniden (çalışıyor).
 - v14 incelemesi 1. deneme: claude -p 5 saatlik kullanım sınırına takıldı (rapor boş). 09:11'de yeniden başlatıldı.
 - g2 sonuç (elle güç bölümü, düzeltilmiş): h63 5 açık/3 ihlal, h71 9 açık, h64 11 açık. Elle sabit güç bölümü + tavlama bu hâliyle işe yaramadı; omurga/V12 sabit yolları kalan yönlendirmeyi sıkıştırıyor.
 - 09:15 kullanıcı: işlemler sonlandırıldı. v14 incelemesi yarıda kesildi (rapor yok). Sonraki adım: güç bölümü ve TDA2003 çevresi kullanıcıyla ELLE tasarlanacak (yukarıdaki güç bölümü analizi ve g1 sabit konumları başlangıç olabilir). Uyku engeli kapatıldı.
+
+## 2026-11-30 gündüz — yön değişikliği
+Kullanıcı: bundan sonra Claude yalnız şematiği yeni boş bir karta aktaracak; yerleşim ve yönlendirmeyi kullanıcı tamamen kendisi yapacak. Otomatik akış (tavlama, Freerouting, gece turları) durduruldu. Ayrıntı ve kenarda tutulan fikirler (parçayı atlama gibi kullanmak, şematik kopyala-yapıştır, güç bölümü önerisi): YAPILACAKLAR.md "EN GÜNCEL" bölümü.
+
+## 2026-11-30 – 12-02 — elle tasarım
+Ayrıntılı zaman çizelgesi `DONUM_NOKTALARI.md` E bölümünde: E1 boş kart (v2.0.0) → E2 kullanıcının yerleşimi (v2.1.0) → E3/E4 vida delikleri, sıkıştırma (v2.2.0/v2.3.0) → E5 Claude'un sağ blok önerisi (v2.3.1, v15 BIRAK) → E6 kullanıcının elle yolları (v2.4.0) → 0212b gündüz düzeltmesi (v2.4.3) → **E7 kullanıcının son el çizimi, 0 Ω atlamalar R32/R33 (v2.5.0, flaş)**.
+
+## 2026-12-03 — inceleme, ortak model, puanlama, düzen
+- 00:13 v2.5.1 (0312d): E7'nin bağımsız raporuna göre düzeltmeler. 00:39 **v2.6.0 = E8** (0312e): + inceleyicinin toprak önerisi (C6 U2 yanına, W1–W3 GND telleri). İnceleyici ONAY.
+- 1. bağımsız puanlama (13 kart, kriterli): E8 73,9 · v12-final 67,2 · E7 65,5 (`degerlendirme/PUANLAMA_2026-12-03.md`).
+- Kör puanlama (kart adları gizli, kriter yok, Falcon 2 40 W lazer): E8 82,4 · E7 79,8 · v7 69,1 … v12-final 61,8 (`degerlendirme/KOR_PUANLAMA_2026-12-03.md`).
+- İki puanlamanın ortak bulguları: v1.4.0–v1.7.0 "DRC 0" sahte ("Termal kol"); E7'de C6 U2'den 62 mm; E8'de pot altı izler kenara 0,2 mm, W1–W3 yalnız Eco1'de.
+- Flaş doğrulandı: sandisk `dumble_kart_2026-12-02/` = E7 (sha256 `57acd4b4`).
+- Yeniden adlandırma (v0/v1/v2 sürüm numaraları, `SURUM_NOTU.txt`), kopyalar `../guncel/`, geri alma `geri_al_adlandirma_2026-12-03.sh`.
+- Düzen 2: ana şematik `v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`, eski kartlar `v0.x_…`, yeni `guncel/` = en güncel kart kopyaları, `simulasyonlar-microcap/`, `parca-gorselleri/`, adsız otomatik denemeler `deney/v1-oto-akis-denemeleri_2026-11-27_12-01/` (kayıt `DUZEN2_2026-12-03.md`).

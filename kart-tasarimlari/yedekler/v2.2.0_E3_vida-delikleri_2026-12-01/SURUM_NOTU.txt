@@ -1,0 +1,8 @@
+SURUM: v2.2.0
+ESKI ADI: kart-tasarimlari/yedekler/elle-cizilen_2026-12-01_donum-noktasi-vida-delikleri  (kisa: E3)
+TARIH: 2026-12-01 00:24
+YAPAN: Claude (kullanici istegiyle)
+
+E2 + sag taraf duzeltmeleri, MH1-MH5. Kullanici: 'begenmezsem son durum burasi olsun'.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

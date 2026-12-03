@@ -2,7 +2,7 @@
 # son_islem.sh KLASOR : ped uzatma + kaplama + damla + DRC (yönlendirme bitmiş kart için)
 A=$(dirname $(readlink -f $0)); D=$1
 q() { grep -v -i "warn\|debug\|swig" || true; }
-python3 $A/kutuphane.py $A/../../guncel/kicad/amfi_yeni.pretty $D/amfi_yeni.pretty >/dev/null 2>&1
+python3 $A/kutuphane.py $A/../v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/amfi_yeni.pretty $D/amfi_yeni.pretty >/dev/null 2>&1
 python3 $A/islem.py kaplama $D 2>&1 | q | tail -1
 [ "$SABIT" = 1 ] || python3 $A/pedbuyut.py $D 2>&1 | q | tail -1   # v12-final: oval pedler sabit
 python3 $A/islem.py kaplama $D 2>&1 | q | tail -1

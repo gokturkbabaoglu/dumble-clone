@@ -1,6 +1,47 @@
-# Yapılacaklar — kullanıcı kararları (2026-11-28, güncelleme 2026-11-29)
+# Yapılacaklar — kullanıcı kararları (2026-11-28, son güncelleme 2026-12-03)
 
-Henüz başlanmadı. Kullanıcı "başla" deyince sırayla yapılacak. Sormadan önce bu liste kullanıcıya yeniden gösterilip değerlendirmesi istenecek.
+## EN GÜNCEL (2026-12-03 akşam)
+**Rehber:** `00_HANGISI_NE.md` (bütün sürümler, yeni adlar). **Dönüm noktaları:** `DONUM_NOKTALARI.md`.
+
+Durum: elle çizilen kart bitti. Elde iki aday var:
+- **E7 = v2.5.0**: kullanıcının son el çizimi, flaştaki hal (03.12'de doğrulandı). DRC 0/0.
+- **E8 = v2.6.0**: E7 + Claude/inceleyici düzeltmeleri. İki bağımsız puanlamada da 1. (73,9 ve 82,4; E7 65,5 ve 79,8).
+Kopyalar `../guncel/` içinde. `v2-CALISMA-KLASORU_…` (KiCad çalışma klasörü) ESKİ halde (02.12 13:24): devam edilecek kart seçilince oraya kopyalanacak (önce sorulacak).
+
+Sıradaki işler:
+- [ ] **Karar (kullanıcı):** üretilecek kart E8 mi, E7 mi? (İki inceleme de E8 diyor.)
+- [ ] Seçilen kartın kopyasında (asıl yedeğe dokunmadan):
+  - [ ] Pot sırası altındaki RV2 çıkışı ve Gain girişi izleri kenara 0,2 mm: en az 1 mm içeri al (iki inceleme de istedi).
+  - [ ] R33 (hoparlör yolu): 0R direnç değil 0,8 mm bakır tel.
+  - [ ] E7 seçilirse: C6 (100 nF) U2'nin yanına (şu an 62 mm uzak).
+  - [ ] İsteğe bağlı: kart yüksekliği 98,3 → ~96 mm (10×20 plakette kesim payı), C7'yi U2'ye yaklaştır, pedlere teardrop.
+- [ ] E8 için montaj çıktısı: W1–W3 GND telleri ve R33 yalnız Eco1.User'da çizili, toner/lazer çıktısında görünmez.
+- [ ] **Üretim (Creality Falcon 2 40 W, diyot lazer):** bakır kesilmez. Bakıra mat siyah boya → lazerle bakır OLMAYACAK yerlerin boyası kazınır (B.Cu negatif + aynalı SVG, Edge.Cuts ile) → FeCl₃ / persülfat → delme → dış hat testereyle (FR4 lazerle kesilmez). Önce "50 mm – kumpasla ölç" ölçeğiyle küçük bir test.
+- [ ] Montaj notları: F1 gecikmeli (T) 1 A; TDA2003'e soğutucu; Q1 BF245B bacak sırası veri sayfasından doğrulanıp silk'teki G/S/D'ye göre takılacak.
+- [ ] İstenirse: elle kartlar ve yedekler git'e işlenecek (şu an git dışı); yeniden adlandırma da henüz commitlenmedi.
+
+## 3. adım: kullanıcı kartı kendisi tasarlayacak (2026-11-30, tamamlandı)
+**Dönüm noktaları / yedekler:** hepsi `DONUM_NOKTALARI.md` içinde (ana dönüm noktası: A2, 2026-11-30 23:48, bütün parçalar yerleşmiş).
+
+1. ve 2. adım ile gece akışı bitti (v12-final, v13, v14 commitli; ayrıntı DURUM.md sonunda). Otomatik yerleşim ve yönlendirme artık yapılmayacak.
+- Kullanıcının sözü: "yeni adımda kartın sadece şematiğini sana aktartıp düzenlemelerini tamamen kendim yapmayı düşünüyordum."
+- Claude'un işi: yalnız şematiği yeni, boş bir KiCad kartına aktarmak (bütün parçalar ayak desenleriyle ve bağlantı çizgileriyle, yerleştirilmemiş, iz çizilmemiş). Aşağıdaki kurallara uyan ayak desenleri ve DRC kuralları (.kicad_dru) hazır gelir.
+- Yerleşim, iz ve tel düzenlemelerinin TAMAMINI kullanıcı kendisi yapar. Claude kendiliğinden yerleştirmez, yönlendirmez; yalnız istenince yardım eder (DRC, kontrol, yayın vb.).
+- Başlamadan önce kullanıcıya sorulacak: yeni kart hangi klasörde olsun (öneri `v15-elle/`), ön panel parçaları (jaklar, potlar) eski konumlarında mı gelsin, boş mu?
+- Aşağıdaki "Değişmeyen kurallar" kartın kuralları olarak geçerliliğini korur.
+- **Yapıldı (2026-11-30):** boş kart `v2-CALISMA-KLASORU_eski-hal_2026-12-02-1324/` klasöründe (v12-final ayak desenleri, .kicad_dru ve ağ sınıfları: Guc 2,5 / Ince 2,0). Ön panel (J1, RV4, RV1, RV2, RV3, J2, D2) eski konumunda, kilitsiz; montaj delikleri ve diğer parçalar kartın altında yığın halinde; çerçeve yok (kullanıcı çizecek). İz, kaplama, çizim yok. Teller F.Cu izi olarak çizilir (en az 0,5 mm). Yığın `araclar/bloklara_ayir.py` ile işlevsel bloklara ayrıldı (GİRİŞ, LM386, TON, ÇIKIŞ, GÜÇ, MONTAJ); her parçanın altında değer + bacak bağlantıları notu (User.Comments). Ön panel kilitlendi; sıra GİRİŞ · DRIVE · GAIN · [SW1 x=107,5] · ISF · VOL · KULAKLIK · LED · [GÜÇ x=204]. Anahtar gövdeleri için yasak bölgeler (kural alanı, F+B.Cu, panelden 25 mm derin): SW1 100,5–114,5 / GÜÇ 194,5–213,5. Ölçüler satıcı çiziminden, kumpasla doğrulanmadı. Kablo pedleri bölgelerin hemen arkasında (y=97, 7,62 aralık, kilitsiz): P3 Dark / P2 orta / P1 Bright x=99,88/107,5/115,12; P4 orta / P5 alt x=200,19/207,81.
+
+## JP1 kaldırıldı (2026-11-30)
+- Geçmiş: JP1 kart v2'de (9 Kasım, d0b8dcb) "ölçüp doğruladıktan sonra" takılacak güvenlik köprüsü olarak eklenmişti; J1'in bacakları stereo jak görselinden tahmin edilmişti, yanlışsa doğrudan GND izi gitar sinyalini kısa devre ederdi.
+- Kullanıcı J1'i ölçtü: en içteki bacak T, ortadaki TN, en dıştaki S (GND); jak boşken T–TN kısa, fiş takılınca açılıyor. Ayak deseniyle birebir uyuşuyor.
+- Kullanıcının kararıyla JP1 **yalnız `v2-CALISMA-KLASORU_eski-hal_2026-12-02-1324/`** kartında kaldırıldı (şematik + netlist.net; J1.TN doğrudan GND). Kullanıcı: "diğerlerinde kaldırma sadece şu an açık olan dosyada kaldır". Ana şematik (kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19), alışveriş listesi (README), eski sürümler ve yedekler/ JP1'li haliyle kalır.
+
+## Kenarda kayıtlı fikirler (unutulmasın, şimdilik kullanılmıyor)
+- **Parçayı atlama gibi kullanmak** (kullanıcı, 2026-11-30 01:05): eksenel direnç/diyot/film kondansatörün bacakları arasından alt yüz izi geçirmek; gerekirse bacak aralığı 10,16 → 12,7/15,24 mm. Denendi (r15, R_ARALIK=15,24): aynı tohuma göre 3–4 tel az (9–13 tel), ama 3–8 açık kaldı.
+- **Şematiği kopyala-yapıştır** (kullanıcının sorusu): denendi, en kötü sonuç (12–16 açık, 11–20 tel).
+- **Güç bölümü önerisi** (DURUM.md "Güç bölümü analizi"): U2 altında dikey GND omurgası, V12 doğusunda, hoparlör gidiş-dönüşü doğu kenarda yan yana, 1 kalın GÜÇ TELİ. Montaj delikleri MH2 (209,16) / MH5 (209,5;80,9) unutulmasın.
+
+## Eski adımlar (tamamlandı)
 
 **Çelişki kuralı:** kullanıcının istekleri çelişirse her zaman en son istek geçerlidir.
 
@@ -19,7 +60,7 @@ Henüz başlanmadı. Kullanıcı "başla" deyince sırayla yapılacak. Sormadan 
 - Teller yalnız yatay ya da dikey olacak, çapraz tel kalmayacak.
 
 ## 1. adım — v12 final
-v12'den yola çıkılır: parçalar elle birbirine yaklaştırılır, **yönleri (dönüşleri) aynı kalır**, sıraları ve genel düzen korunur; kartın kısa kenarı olabildiğince kısaltılır. Bu yolla olmazsa bilinen yöntemle (otomatik yerleşim/tavlama) yapılır. Sonuç `v12-final/` klasörüne kaydedilecek.
+v12'den yola çıkılır: parçalar elle birbirine yaklaştırılır, **yönleri (dönüşleri) aynı kalır**, sıraları ve genel düzen korunur; kartın kısa kenarı olabildiğince kısaltılır. Bu yolla olmazsa bilinen yöntemle (otomatik yerleşim/tavlama) yapılır. Sonuç `v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` klasörüne kaydedilecek.
 - [ ] **Küçültme:** kart olabildiğince derli toplu ve küçük olacak; mümkünse 185×96'nın da altına inilecek. Sabit iz genişliği küçültmeden önceliklidir.
 - [ ] **Teller:** bu adımda tel sayısı sınırı yok.
 
@@ -36,7 +77,7 @@ Kullanıcı isterse "önceki tarzda devam" diyerek 1. adımın sonucuna dönüle
   - Gereken bütün önlemleri almak.
 
 ## Gece çalışma akışı (kullanıcının "başla" komutuyla)
-1. 1. adım: birkaç küçültme denemesi; daha fazla küçülmeyeceği görülünce sonuç `v12-final/` klasörüne konur, commitlenir, bağımsız `claude -p` incelemesinden geçirilir.
+1. 1. adım: birkaç küçültme denemesi; daha fazla küçülmeyeceği görülünce sonuç `v1.12.1_oto-v12-final_BASKIYA-EN-HAZIR-OTO_2026-11-29/` klasörüne konur, commitlenir, bağımsız `claude -p` incelemesinden geçirilir.
 2. İnceleme raporu değerlendirilir, sonra 2. adımdaki sinyal akışlı topoloji denenir.
 3. 2. adımda birkaç denemeden sonra beklenen verim alınmazsa farklı amfi yapımcılarının kart düzenleri (topolojileri) örnek alınarak denenir.
 4. Bilgisayar sabaha kadar açık; uyku engeli systemd-inhibit ile. Her sürüm ayrı klasörde ve commitli olur, sabah rapor hazır olur.

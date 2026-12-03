@@ -1,0 +1,180 @@
+ref	deger	ayakizi	ped	ag	x_mm	y_mm	delik_mm	ped_mm	sekil
+C1	2200µ	CP_Radial_D12.5mm_P5.00mm	1	/V12	147.00	47.00	1.20	3.80x3.80	Rounded rectangle
+C1	2200µ	CP_Radial_D12.5mm_P5.00mm	2	GND	147.00	52.00	1.20	3.80x3.80	Circle
+C10	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(Q1-D)	60.50	90.00	0.80	3.60x3.60	Circle
+C10	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	Net-(C10-Pad2)	60.50	95.00	0.80	3.60x3.60	Circle
+C11	10µ	CP_Radial_D5.0mm_P2.00mm	1	Net-(C11-Pad1)	56.00	73.50	0.80	2.70x2.70	Rounded rectangle
+C11	10µ	CP_Radial_D5.0mm_P2.00mm	2	Net-(C11-Pad2)	59.50	73.50	0.80	2.70x2.70	Circle
+C12	10µ	CP_Radial_D5.0mm_P2.00mm	1	Net-(U1-BYPASS)	74.50	47.00	0.80	2.70x2.70	Rounded rectangle
+C12	10µ	CP_Radial_D5.0mm_P2.00mm	2	GND	74.50	43.50	0.80	2.70x2.70	Circle
+C13	47n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(C13-Pad1)	99.00	85.50	0.80	3.60x3.60	Circle
+C13	47n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	GND	104.00	85.50	0.80	3.60x3.60	Circle
+C14	4.7µ	CP_Radial_D5.0mm_P2.00mm	1	Net-(C14-Pad1)	88.50	61.50	0.80	2.70x2.70	Rounded rectangle
+C14	4.7µ	CP_Radial_D5.0mm_P2.00mm	2	Net-(C14-Pad2)	92.00	61.50	0.80	2.70x2.70	Circle
+C15	220p	C_Disc_D5.0mm_W2.5mm_P5.00mm	1	Net-(C14-Pad2)	110.00	50.50	0.80	3.60x3.60	Circle
+C15	220p	C_Disc_D5.0mm_W2.5mm_P5.00mm	2	Net-(C15-Pad2)	110.00	55.50	0.80	3.60x3.60	Circle
+C16	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(C16-Pad1)	116.00	43.50	0.80	3.60x3.60	Circle
+C16	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	Net-(C16-Pad2)	111.00	43.50	0.80	3.60x3.60	Circle
+C17	47n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(C16-Pad1)	110.00	36.00	0.80	3.60x3.60	Circle
+C17	47n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	Net-(C17-Pad2)	110.00	31.00	0.80	3.60x3.60	Circle
+C18	470p	C_Disc_D5.0mm_W2.5mm_P5.00mm	1	Net-(C18-Pad1)	140.00	72.00	0.80	3.60x3.60	Circle
+C18	470p	C_Disc_D5.0mm_W2.5mm_P5.00mm	2	Net-(C18-Pad2)	135.00	72.00	0.80	3.60x3.60	Circle
+C19	22n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(C19-Pad1)	151.00	74.00	0.80	3.60x3.60	Circle
+C19	22n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	Net-(C19-Pad2)	146.00	74.00	0.80	3.60x3.60	Circle
+C2	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	/V12	193.00	35.50	0.80	3.60x3.60	Circle
+C2	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	GND	188.00	35.50	0.80	3.60x3.60	Circle
+C20	22n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(C19-Pad1)	161.50	76.00	0.80	3.60x3.60	Circle
+C20	22n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	Net-(C20-Pad2)	166.50	76.00	0.80	3.60x3.60	Circle
+C21	3.3n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(C21-Pad1)	117.50	90.50	0.80	3.60x3.60	Circle
+C21	3.3n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	GND	112.50	90.50	0.80	3.60x3.60	Circle
+C22	1µ	CP_Radial_D5.0mm_P2.00mm	1	Net-(U2-+)	143.00	27.00	0.80	2.70x2.70	Rounded rectangle
+C22	1µ	CP_Radial_D5.0mm_P2.00mm	2	Net-(C21-Pad1)	143.00	30.50	0.80	2.70x2.70	Circle
+C23	470µ	CP_Radial_D8.0mm_P3.50mm	1	Net-(C23-Pad1)	174.50	28.50	0.80	2.70x2.70	Rounded rectangle
+C23	470µ	CP_Radial_D8.0mm_P3.50mm	2	GND	178.00	28.50	0.80	2.70x2.70	Circle
+C24	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(C24-Pad1)	190.00	57.50	0.80	3.60x3.60	Circle
+C24	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	GND	185.00	57.50	0.80	3.60x3.60	Circle
+C25	2200µ	CP_Radial_D12.5mm_P5.00mm	1	Net-(C25-Pad1)	209.50	39.00	1.20	3.80x3.80	Rounded rectangle
+C25	2200µ	CP_Radial_D12.5mm_P5.00mm	2	Net-(C25-Pad2)	204.50	39.00	1.20	3.80x3.80	Circle
+C26	33p	C_Disc_D5.0mm_W2.5mm_P5.00mm	1	Net-(C14-Pad2)	99.00	51.50	0.80	3.60x3.60	Circle
+C26	33p	C_Disc_D5.0mm_W2.5mm_P5.00mm	2	Net-(C15-Pad2)	104.00	51.50	0.80	3.60x3.60	Circle
+C3	220µ	CP_Radial_D6.3mm_P2.50mm	1	/V2	86.00	51.50	0.80	2.70x2.70	Rounded rectangle
+C3	220µ	CP_Radial_D6.3mm_P2.50mm	2	GND	82.50	51.50	0.80	2.70x2.70	Circle
+C4	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	/V2	79.50	22.50	0.80	3.60x3.60	Circle
+C4	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	GND	74.50	22.50	0.80	3.60x3.60	Circle
+C5	100µ	CP_Radial_D5.0mm_P2.00mm	1	/V3	61.50	24.00	0.80	2.70x2.70	Rounded rectangle
+C5	100µ	CP_Radial_D5.0mm_P2.00mm	2	GND	61.50	20.50	0.80	2.70x2.70	Circle
+C6	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	/V12	170.50	43.50	0.80	3.60x3.60	Circle
+C6	100n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	GND	170.50	38.50	0.80	3.60x3.60	Circle
+C7	1000µ	CP_Radial_D10.0mm_P5.00mm	1	/V12	188.00	43.00	1.00	3.60x3.60	Rounded rectangle
+C7	1000µ	CP_Radial_D10.0mm_P5.00mm	2	GND	188.00	48.00	1.00	3.60x3.60	Circle
+C8	100µ	CP_Radial_D5.0mm_P2.00mm	1	/V2	126.50	26.00	0.80	2.70x2.70	Rounded rectangle
+C8	100µ	CP_Radial_D5.0mm_P2.00mm	2	GND	126.50	22.50	0.80	2.70x2.70	Circle
+C9	22µ	CP_Radial_D5.0mm_P2.00mm	1	Net-(Q1-S)	37.50	64.00	0.80	2.70x2.70	Rounded rectangle
+C9	22µ	CP_Radial_D5.0mm_P2.00mm	2	Net-(C9-Pad2)	34.00	64.00	0.80	2.70x2.70	Circle
+CB1	470p	C_Disc_D5.0mm_W2.5mm_P5.00mm	1	Net-(C10-Pad2)	93.50	100.50	0.80	3.60x3.60	Circle
+CB1	470p	C_Disc_D5.0mm_W2.5mm_P5.00mm	2	Net-(P1-Pin_1)	93.50	95.50	0.80	3.60x3.60	Circle
+CD1	3.3n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	1	Net-(P3-Pin_1)	76.00	111.00	0.80	3.60x3.60	Circle
+CD1	3.3n	C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2	2	GND	81.00	111.00	0.80	3.60x3.60	Circle
+D1	1N5822	D_DO-201AD_P15.24mm_Horizontal	1	/V12	180.00	55.00	1.60	4.00x4.00	Rounded rectangle
+D1	1N5822	D_DO-201AD_P15.24mm_Horizontal	2	Net-(D1-A)	164.76	55.00	1.60	4.00x4.00	Circle
+D2	LED	LED_D5.0mm_Dik90_OnKenar	1	GND	188.73	121.00	0.80	1.60x3.60	Oval
+D2	LED	LED_D5.0mm_Dik90_OnKenar	2	Net-(D2-A)	191.27	121.00	0.80	1.60x3.60	Oval
+F1	1A	Sigorta_Yuvasi_23x9mm_P10mm	1	Net-(TB1-Pin_1)	183.50	87.50	1.30	4.00x4.00	Circle
+F1	1A	Sigorta_Yuvasi_23x9mm_P10mm	2	Net-(P4-Pin_1)	173.50	87.50	1.30	4.00x4.00	Circle
+J1	GİRİŞ	Jak_6.35mm_Mono_Kesicili	S	GND	43.25	118.50	2.30	4.00x4.00	Circle
+J1	GİRİŞ	Jak_6.35mm_Mono_Kesicili	T	Net-(J1-PadT)	40.75	103.50	2.30	4.00x4.00	Circle
+J1	GİRİŞ	Jak_6.35mm_Mono_Kesicili	TN	Net-(JP1-A)	40.75	111.00	2.30	4.00x4.00	Circle
+J2	KULAKLIK	PJ-324M	R	Net-(C25-Pad2)	172.40	117.40	1.60	2.60x3.40	Oval
+J2	KULAKLIK	PJ-324M	RN	unconnected-(J2-PadRN)	169.80	116.40	1.60	2.40x3.20	Oval
+J2	KULAKLIK	PJ-324M	S	Net-(J2-PadS)	175.00	124.30	1.60	3.00x3.00	Circle
+J2	KULAKLIK	PJ-324M	T	Net-(C25-Pad2)	179.60	113.00	1.60	3.00x3.00	Circle
+J2	KULAKLIK	PJ-324M	TN	Net-(TB2-Pin_1)	179.10	120.10	1.60	3.00x3.00	Circle
+JP1	sus*	Tel_Kopru_P5.08mm	1	Net-(JP1-A)	54.50	113.00	0.90	3.60x3.60	Circle
+JP1	sus*	Tel_Kopru_P5.08mm	2	GND	59.58	113.00	0.90	3.60x3.60	Circle
+MH1	M3	MountingHole_3.2mm_M3_Pad	1		36.00	16.00	3.20	6.40x6.40	Circle
+MH2	M3	MountingHole_3.2mm_M3_Pad	1		209.00	16.00	3.20	6.40x6.40	Circle
+MH3	M3	MountingHole_3.2mm_M3_Pad	1		122.00	16.00	3.20	6.40x6.40	Circle
+MH4	M3	MountingHole_3.2mm_M3_Pad	1		36.00	87.12	3.20	6.40x6.40	Circle
+MH5	M3	MountingHole_3.2mm_M3_Pad	1		209.50	80.90	3.20	6.40x6.40	Circle
+P1	SW1 B	SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm	1	Net-(P1-Pin_1)	104.00	96.50	1.15	3.60x3.60	Rounded rectangle
+P2	SW1 orta	SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm	1	Net-(P2-Pin_1)	88.50	111.00	1.15	3.60x3.60	Rounded rectangle
+P3	SW1 A	SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm	1	Net-(P3-Pin_1)	70.50	111.00	1.15	3.60x3.60	Rounded rectangle
+P4	GÜÇ orta	SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm	1	Net-(P4-Pin_1)	173.00	76.50	1.15	3.60x3.60	Rounded rectangle
+P5	GÜÇ uç	SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm	1	Net-(D1-A)	162.50	61.50	1.15	3.60x3.60	Rounded rectangle
+Q1	BF245B	TO-92_Inline_Wide	1	Net-(Q1-G)	49.00	71.50	0.80	2.50x2.50	Circle
+Q1	BF245B	TO-92_Inline_Wide	2	Net-(Q1-S)	46.46	68.96	0.80	2.50x2.50	Circle
+Q1	BF245B	TO-92_Inline_Wide	3	Net-(Q1-D)	49.00	66.42	0.80	2.50x2.50	Circle
+R1	100	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	/V12	144.50	35.00	0.80	3.60x3.60	Circle
+R1	100	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	/V2	134.34	35.00	0.80	3.60x3.60	Circle
+R10	100k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C14-Pad2)	101.00	70.00	0.80	3.60x3.60	Circle
+R10	100k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	GND	101.00	80.16	0.80	3.60x3.60	Circle
+R11	100k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C14-Pad2)	105.00	46.50	0.80	3.60x3.60	Circle
+R11	100k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C16-Pad1)	105.00	36.34	0.80	3.60x3.60	Circle
+R12	10k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C14-Pad2)	126.50	60.50	0.80	3.60x3.60	Circle
+R12	10k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C18-Pad1)	136.66	60.50	0.80	3.60x3.60	Circle
+R13	100k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C15-Pad2)	109.50	64.00	0.80	3.60x3.60	Circle
+R13	100k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(R13-Pad2)	109.50	74.16	0.80	3.60x3.60	Circle
+R14	150k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(R13-Pad2)	119.50	60.50	0.80	3.60x3.60	Circle
+R14	150k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C16-Pad2)	119.50	50.34	0.80	3.60x3.60	Circle
+R15	120k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C16-Pad2)	132.00	43.00	0.80	3.60x3.60	Circle
+R15	120k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C17-Pad2)	121.84	43.00	0.80	3.60x3.60	Circle
+R16	6.8k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C17-Pad2)	104.00	30.00	0.80	3.60x3.60	Circle
+R16	6.8k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	GND	104.00	19.84	0.80	3.60x3.60	Circle
+R17	4.7k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C18-Pad1)	157.00	48.50	0.80	3.60x3.60	Circle
+R17	4.7k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	GND	157.00	38.34	0.80	3.60x3.60	Circle
+R18	33k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C18-Pad1)	144.50	63.50	0.80	3.60x3.60	Circle
+R18	33k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C19-Pad1)	154.66	63.50	0.80	3.60x3.60	Circle
+R19	91k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C18-Pad2)	126.50	81.00	0.80	3.60x3.60	Circle
+R19	91k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(R19-Pad2)	126.50	91.16	0.80	3.60x3.60	Circle
+R2	1k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	/V2	79.50	38.50	0.80	3.60x3.60	Circle
+R2	1k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	/V3	69.34	38.50	0.80	3.60x3.60	Circle
+R20	120k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(R19-Pad2)	136.50	108.00	0.80	3.60x3.60	Circle
+R20	120k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(R20-Pad2)	146.66	108.00	0.80	3.60x3.60	Circle
+R21	470k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C19-Pad2)	147.50	83.00	0.80	3.60x3.60	Circle
+R21	470k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C20-Pad2)	157.66	83.00	0.80	3.60x3.60	Circle
+R22	22k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C20-Pad2)	161.00	101.50	0.80	3.60x3.60	Circle
+R22	22k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(R22-Pad2)	171.16	101.50	0.80	3.60x3.60	Circle
+R23	47k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(R23-Pad1)	135.00	97.00	0.80	3.60x3.60	Circle
+R23	47k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C21-Pad1)	124.84	97.00	0.80	3.60x3.60	Circle
+R24	10k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C21-Pad1)	165.50	25.50	0.80	3.60x3.60	Circle
+R24	10k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	GND	165.50	35.66	0.80	3.60x3.60	Circle
+R25	220	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(U2--)	159.00	14.50	0.80	3.60x3.60	Circle
+R25	220	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C25-Pad1)	169.16	14.50	0.80	3.60x3.60	Circle
+R26	2.2	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(U2--)	160.00	20.50	0.80	3.60x3.60	Circle
+R26	2.2	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C23-Pad1)	160.00	30.66	0.80	3.60x3.60	Circle
+R27	1	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C25-Pad1)	205.50	54.50	0.80	3.60x3.60	Circle
+R27	1	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C24-Pad1)	195.34	54.50	0.80	3.60x3.60	Circle
+R28	10	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C25-Pad2)	165.00	110.00	0.80	3.60x3.60	Circle
+R28	10	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(J2-PadS)	165.00	120.16	0.80	3.60x3.60	Circle
+R29	330	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(J2-PadS)	155.50	108.00	0.80	3.60x3.60	Circle
+R29	330	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	GND	155.50	97.84	0.80	3.60x3.60	Circle
+R3	2.2k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	/V12	178.50	98.50	0.80	3.60x3.60	Circle
+R3	2.2k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(D2-A)	188.66	98.50	0.80	3.60x3.60	Circle
+R30	10k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(R20-Pad2)	140.00	89.00	0.80	3.60x3.60	Circle
+R30	10k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C19-Pad2)	140.00	78.84	0.80	3.60x3.60	Circle
+R31	2.2k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(R22-Pad2)	163.00	88.00	0.80	3.60x3.60	Circle
+R31	2.2k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	GND	152.84	88.00	0.80	3.60x3.60	Circle
+R4	6.8k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	/V3	60.50	28.50	0.80	3.60x3.60	Circle
+R4	6.8k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(Q1-D)	60.50	38.66	0.80	3.60x3.60	Circle
+R5	33k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(J1-PadT)	42.50	87.50	0.80	3.60x3.60	Circle
+R5	33k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(Q1-G)	52.66	87.50	0.80	3.60x3.60	Circle
+R6	1M	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(Q1-G)	46.50	28.50	0.80	3.60x3.60	Circle
+R6	1M	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	GND	36.34	28.50	0.80	3.60x3.60	Circle
+R7	15k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(P2-Pin_1)	85.00	91.50	0.80	3.60x3.60	Circle
+R7	15k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	GND	74.84	91.50	0.80	3.60x3.60	Circle
+R8	1.2k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(R8-Pad1)	72.50	83.00	0.80	3.60x3.60	Circle
+R8	1.2k	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C11-Pad1)	62.34	83.00	0.80	3.60x3.60	Circle
+R9	10	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	1	Net-(C14-Pad1)	92.00	76.00	0.80	3.60x3.60	Circle
+R9	10	R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal	2	Net-(C13-Pad1)	92.00	86.16	0.80	3.60x3.60	Circle
+RV1	GAIN B100K	Pot_WH148_16mm_OnKenar	1	GND	81.00	121.00	1.30	4.00x4.00	Circle
+RV1	GAIN B100K	Pot_WH148_16mm_OnKenar	2	Net-(P2-Pin_1)	86.00	121.00	1.30	4.00x4.00	Circle
+RV1	GAIN B100K	Pot_WH148_16mm_OnKenar	3	Net-(C10-Pad2)	91.00	121.00	1.30	4.00x4.00	Circle
+RV2	ISF B250K	Pot_WH148_16mm_OnKenar	1	Net-(R13-Pad2)	124.00	121.00	1.30	4.00x4.00	Circle
+RV2	ISF B250K	Pot_WH148_16mm_OnKenar	2	Net-(RV2-Pad2)	129.00	121.00	1.30	4.00x4.00	Circle
+RV2	ISF B250K	Pot_WH148_16mm_OnKenar	3	Net-(R19-Pad2)	134.00	121.00	1.30	4.00x4.00	Circle
+RV3	VOL B500K	Pot_WH148_16mm_OnKenar	1	GND	148.00	121.00	1.30	4.00x4.00	Circle
+RV3	VOL B500K	Pot_WH148_16mm_OnKenar	2	Net-(R23-Pad1)	153.00	121.00	1.30	4.00x4.00	Circle
+RV3	VOL B500K	Pot_WH148_16mm_OnKenar	3	Net-(RV2-Pad2)	158.00	121.00	1.30	4.00x4.00	Circle
+RV4	DRIVE B2.2K	Pot_WH148_16mm_OnKenar	1	GND	59.00	121.00	1.30	4.00x4.00	Circle
+RV4	DRIVE B2.2K	Pot_WH148_16mm_OnKenar	2	GND	64.00	121.00	1.30	4.00x4.00	Circle
+RV4	DRIVE B2.2K	Pot_WH148_16mm_OnKenar	3	Net-(C9-Pad2)	69.00	121.00	1.30	4.00x4.00	Circle
+TB1	DC giriş	TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal	1	Net-(TB1-Pin_1)	185.00	71.50	1.30	4.00x4.00	Rounded rectangle
+TB1	DC giriş	TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal	2	GND	190.08	71.50	1.30	4.00x4.00	Circle
+TB2	HOPARLÖR	TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal	1	Net-(TB2-Pin_1)	186.00	107.50	1.30	4.00x4.00	Rounded rectangle
+TB2	HOPARLÖR	TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal	2	GND	191.08	107.50	1.30	4.00x4.00	Circle
+TR1	10k	Potentiometer_Bourns_3296W_Vertical	1	Net-(Q1-S)	36.00	42.00	0.80	1.60x3.60	Oval
+TR1	10k	Potentiometer_Bourns_3296W_Vertical	2	GND	38.54	42.00	0.80	1.60x3.60	Oval
+TR1	10k	Potentiometer_Bourns_3296W_Vertical	3	GND	41.08	42.00	0.80	1.60x3.60	Oval
+U1	LM386	DIP-8_W7.62mm_Socket	1	Net-(R8-Pad1)	79.50	81.50	0.80	3.60x1.60	Oval
+U1	LM386	DIP-8_W7.62mm_Socket	2	GND	82.04	81.50	0.80	3.60x1.60	Oval
+U1	LM386	DIP-8_W7.62mm_Socket	3	Net-(P2-Pin_1)	84.58	81.50	0.80	3.60x1.60	Oval
+U1	LM386	DIP-8_W7.62mm_Socket	4	GND	87.12	81.50	0.80	3.60x1.60	Oval
+U1	LM386	DIP-8_W7.62mm_Socket	5	Net-(C14-Pad1)	87.12	73.88	0.80	3.60x1.60	Oval
+U1	LM386	DIP-8_W7.62mm_Socket	6	/V2	84.58	73.88	0.80	3.60x1.60	Oval
+U1	LM386	DIP-8_W7.62mm_Socket	7	Net-(U1-BYPASS)	82.04	73.88	0.80	3.60x1.60	Oval
+U1	LM386	DIP-8_W7.62mm_Socket	8	Net-(C11-Pad2)	79.50	73.88	0.80	3.60x1.60	Oval
+U2	TDA2003	TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical	1	Net-(U2-+)	182.22	18.98	1.10	2.60x3.40	Oval
+U2	TDA2003	TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical	2	Net-(U2--)	183.92	15.28	1.10	2.60x3.40	Oval
+U2	TDA2003	TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical	3	GND	185.62	18.98	1.10	2.60x3.40	Oval
+U2	TDA2003	TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical	4	Net-(C25-Pad1)	187.32	15.28	1.10	2.60x3.40	Oval
+U2	TDA2003	TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical	5	/V12	189.02	18.98	1.10	2.60x3.40	Oval

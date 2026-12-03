@@ -1,0 +1,2 @@
+01.12 00:27'de calisma klasorunde kalmis KiCad proje artiklari (deneme_4.0 / deneme_6.0: olcek/izgara denemesinden kalan .kicad_pro/.kicad_prl, kart dosyasi yok).
+Kullanilmiyor; silinmedi, yalniz buraya toplandi (03.12).

@@ -1,0 +1,61 @@
+{
+ "secilen_cost": "30",
+ "sonuclar": {
+  "30": {
+   "ihlal": 0,
+   "turler": {},
+   "serigrafi_uyari": 207,
+   "baglantisiz": 2,
+   "esleme": 0,
+   "dar_iz": 0,
+   "dar_iz_liste": [],
+   "kart_mm": [
+    185.0,
+    116.5
+   ],
+   "alt_iz_toplam_mm": 1686.1,
+   "en_ince_iz_mm": 2.0,
+   "genislik_dagilimi_yuzde": {
+    "2.0": 75.0,
+    "2.5": 25.0
+   },
+   "ust_tel_parcasi": 11,
+   "tel_toplam_mm": 121.3,
+   "gecis_deligi": 22,
+   "tel_ihlal": 0,
+   "teller_ozet": "teller: 1 tel, 1 duz, 0 kivrik (0 govde ustu silindi), 0 bos gecis silindi",
+   "tamamla": "tamamla: 4 tel eklendi [('Net-(C10-Pad2)', 17.0, 'duz'), ('Net-(C25-Pad2)', 14.9, 'bakir'), ('Net-(J2-PadS)', 10.8, 'bakir'), ('Net-(RV2-Pad2)', 21.0, 'duz')]; basarisiz: ['Net-(C25-Pad2)']; ortak del | tamamla: 8 tel eklendi [('GND', 7.5, 'duz'), ('GND', 8.0, 'duz'), ('GND', 6.5, 'duz'), ('GND', 8.0, 'duz'), ('GND', 9.0, 'duz'), ('GND', 9.5, 'duz'), ('GND', 10.0, 'duz'), ('GND', 28.9, 'bakir+tel')];"
+  },
+  "40": {
+   "ihlal": 0,
+   "turler": {},
+   "serigrafi_uyari": 207,
+   "baglantisiz": 2,
+   "esleme": 0,
+   "dar_iz": 0,
+   "dar_iz_liste": [],
+   "kart_mm": [
+    185.0,
+    116.5
+   ],
+   "alt_iz_toplam_mm": 1686.1,
+   "en_ince_iz_mm": 2.0,
+   "genislik_dagilimi_yuzde": {
+    "2.0": 75.0,
+    "2.5": 25.0
+   },
+   "ust_tel_parcasi": 11,
+   "tel_toplam_mm": 121.3,
+   "gecis_deligi": 22,
+   "tel_ihlal": 0,
+   "teller_ozet": "teller: 1 tel, 1 duz, 0 kivrik (0 govde ustu silindi), 0 bos gecis silindi",
+   "tamamla": "tamamla: 4 tel eklendi [('Net-(C10-Pad2)', 17.0, 'duz'), ('Net-(C25-Pad2)', 14.9, 'bakir'), ('Net-(J2-PadS)', 10.8, 'bakir'), ('Net-(RV2-Pad2)', 21.0, 'duz')]; basarisiz: ['Net-(C25-Pad2)']; ortak del | tamamla: 8 tel eklendi [('GND', 7.5, 'duz'), ('GND', 8.0, 'duz'), ('GND', 6.5, 'duz'), ('GND', 8.0, 'duz'), ('GND', 9.0, 'duz'), ('GND', 9.5, 'duz'), ('GND', 10.0, 'duz'), ('GND', 28.9, 'bakir+tel')];"
+  }
+ },
+ "not": "sonuclar = ham Freerouting denemeleri (tamamlama/tel öncesi); son kartın durumu son_kart altında",
+ "son_kart": {
+  "baglantisiz": 0,
+  "drc_ihlal": 0,
+  "sema_esligi": 0
+ }
+}

@@ -1,0 +1,8 @@
+SURUM: -
+ESKI ADI: kart-tasarimlari/yedekler/ara-anlar_elle-cizilen_2026-12-02  (kisa: ara 02.12)
+TARIH: 2026-12-02
+YAPAN: Kullanici + Claude duzeltmeleri
+
+0212c ara anlari (atlama/temizlik, uyarilar, MH3 oncesi).
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

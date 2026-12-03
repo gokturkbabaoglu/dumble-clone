@@ -1,0 +1,6 @@
+E6 — DÖNÜM NOKTASI (02.12.2026 ~01:45): kullanıcının elle yol çizimi
+- Yerleşim: kullanıcının (E2 üzerine sağ blok, 01.12 20:44) + MH1–MH5 (arka y=33, orta y=60), çerçeve 178×97,7 mm, alt yüz GND kaplama.
+- Yollar: kullanıcı elle çizdi (172 parça); hepsi B.Cu'ya alındı ve kullanıcı kararıyla HEPSİ 2,0 mm (güç dahil). Bakır olduğu gibi, yarın düzenlenecek.
+- DRC: 7 kısa devre, 35 boşluk, 13 maske köprüsü (ev baskısında önemsiz), 1 termal, MH5–F1 courtyard çakışması; 4 açık sinyal (RV1–P2, U2.4–R27, R3–D2, CB1–P1), 7 GND adası.
+- Bu kayıtta: User.Comments katmanı tamamen silindi; baskı (silk) çizgileri ped ve kart kenarında kırpıldı, 14 parça adı boş yere taşındı -> silk uyarısı 0. Proje ayarında lib_footprint_mismatch = ignore (silk kırpıldığı için).
+- Anahtar bölgeleri yalnız F.Cu yasak. Proje net sınıfı hâlâ KiCad varsayılanı (0,2 mm) — elle çizerken genişliği elle seç ya da net sınıfını ayarla.

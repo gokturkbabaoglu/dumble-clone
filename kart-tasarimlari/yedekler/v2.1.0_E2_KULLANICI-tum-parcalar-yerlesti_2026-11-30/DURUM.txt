@@ -1,0 +1,6 @@
+DÖNÜM NOKTASI — 2026-11-30 23:48 (KiCad kaydı)
+84 parça; kartta 79, yığında: MH1 MH2 MH3 MH4 MH5
+Tüm devre parçaları elle yerleştirildi; yollar çizilmedi; GND dökümü yok; kart çerçevesi yok.
+Yerleşmiş parça notları ve blok çerçeveleri silindi (yalnız MONTAJ çerçevesi duruyor).
+JP1 bu kopyada kaldırılmış (J1.TN doğrudan GND).
+Ön panelin (x=216) sağını aşanlar: C25, C24, R27 — genişlik 229 mm, sınır 190 mm.

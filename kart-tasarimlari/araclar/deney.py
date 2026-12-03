@@ -7,7 +7,7 @@ merkezden yana SX ile ölçeklenir. Sonuç: deney/AD/ozet.txt
 import json, os, re, subprocess, sys
 import pcbnew
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(os.path.dirname(ROOT), 'guncel', 'kicad', 'amfi_yeni.kicad_pcb')
+SRC = os.path.join(ROOT, 'v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19', 'amfi_yeni.kicad_pcb')
 PANEL = {'J1', 'RV4', 'RV1', 'RV2', 'RV3', 'J2', 'D2'}
 FRONT, CX = 126.0, 122.5
 

@@ -1,0 +1,69 @@
+{
+ "secilen_cost": "40",
+ "sonuclar": {
+  "30": {
+   "ihlal": 0,
+   "turler": {},
+   "serigrafi_uyari": 210,
+   "baglantisiz": 12,
+   "esleme": 0,
+   "dar_iz": 1,
+   "dar_iz_liste": [
+    [
+     "Net-(C11-Pad2)",
+     1.6,
+     0.1
+    ]
+   ],
+   "kart_mm": [
+    186.5,
+    88.5
+   ],
+   "alt_iz_toplam_mm": 1117.5,
+   "en_ince_iz_mm": 1.6,
+   "genislik_dagilimi_yuzde": {
+    "1.6": 0.0,
+    "2.0": 69.9,
+    "2.5": 30.1
+   },
+   "ust_tel_parcasi": 10,
+   "tel_toplam_mm": 103.2,
+   "gecis_deligi": 20,
+   "tel_ihlal": 0,
+   "teller_ozet": "teller: 5 tel, 2 duz, 3 kivrik (0 govde ustu silindi), 0 bos gecis silindi",
+   "tamamla": "tamamla: 6 tel eklendi [('/V2', 24.0, 'bakir'), ('Net-(C25-Pad1)', 10.2, 'bakir'), ('Net-(C25-Pad1)', 12.0, 'bakir'), ('Net-(C25-Pad2)', 21.4, 'bakir'), ('Net-(C25-Pad2)', 22.6, 'bakir'), ('Net-(J2-Pa | tamamla: 8 tel eklendi [('GND', 9.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 18.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 18.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 29.3, 'bakir+tel')]"
+  },
+  "40": {
+   "ihlal": 0,
+   "turler": {},
+   "serigrafi_uyari": 210,
+   "baglantisiz": 11,
+   "esleme": 0,
+   "dar_iz": 1,
+   "dar_iz_liste": [
+    [
+     "Net-(C11-Pad2)",
+     1.6,
+     0.1
+    ]
+   ],
+   "kart_mm": [
+    186.5,
+    88.5
+   ],
+   "alt_iz_toplam_mm": 989.6,
+   "en_ince_iz_mm": 1.6,
+   "genislik_dagilimi_yuzde": {
+    "1.6": 0.0,
+    "2.0": 74.8,
+    "2.5": 25.2
+   },
+   "ust_tel_parcasi": 9,
+   "tel_toplam_mm": 94.0,
+   "gecis_deligi": 18,
+   "tel_ihlal": 0,
+   "teller_ozet": "teller: 3 tel, 0 duz, 3 kivrik (0 govde ustu silindi), 0 bos gecis silindi",
+   "tamamla": "tamamla: 7 tel eklendi [('/V12', 6.5, 'bakir'), ('/V2', 24.0, 'bakir'), ('Net-(C25-Pad2)', 17.1, 'bakir'), ('Net-(J2-PadS)', 13.1, 'bakir'), ('Net-(P2-Pin_1)', 24.0, 'bakir+tel'), ('Net-(RV2-Pad2)', 2 | tamamla: 7 tel eklendi [('GND', 6.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 8.0, 'duz'), ('GND', 9.0, 'duz'), ('GND', 10.0, 'duz'), ('GND', 12.0, 'duz')]; basarisiz: ['/V12', '/V2',"
+  }
+ }
+}

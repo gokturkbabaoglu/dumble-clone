@@ -1,0 +1,8 @@
+SURUM: v1.3.0
+ESKI ADI: kart-tasarimlari/v3  (kisa: v3)
+TARIH: 2026-11-27
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+v2 bakiri + Q1 etiketleri + fiziksel tel tablosu. 185x96.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

@@ -1,0 +1,8 @@
+SURUM: v1.10.0
+ESKI ADI: kart-tasarimlari/v10  (kisa: v10)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+'Termal kol' kurali silindi, DRC artik gercekten 0,8 mm denetliyor (bu surumden itibaren).
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

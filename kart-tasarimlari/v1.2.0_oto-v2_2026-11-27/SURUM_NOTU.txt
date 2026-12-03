@@ -1,0 +1,8 @@
+SURUM: v1.2.0
+ESKI ADI: kart-tasarimlari/v2  (kisa: v2)
+TARIH: 2026-11-27
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+v1 + inceleme duzeltmeleri (Q1 G/S/D yazisi, ortak delikler 1,2 mm). 185x96. Inceleme: DUZELTME GEREK.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

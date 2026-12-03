@@ -1,0 +1,8 @@
+SURUM: v2.3.1
+ESKI ADI: kart-tasarimlari/yedekler/elle-cizilen_2026-12-01_claude-sag-blok-ve-kaplama  (kisa: E5)
+TARIH: 2026-12-01 01:10
+YAPAN: Claude
+
+Claude'un son yerlesim tasarimi: E4 + tavlamayla sag blok + GND kaplama. Yol yok. Yonlendirilmis hali v1.15.0 (BIRAK).
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

@@ -1,0 +1,13 @@
+SURUM: v1.7.0
+ESKI ADI: kart-tasarimlari/v7  (kisa: v7)
+TARIH: 2026-11-28
+YAPAN: Claude (otomatik yerlesim + yonlendirme)
+
+185x96'daki son tam bagli kart (v6 ile neredeyse ayni bakir). 1,5 mm ve 25 mm tel kurallarindan once. 16 tel. Ayni sahte DRC sorunu. Kor incelemede otomatiklerin en iyisi.
+
+BAGIMSIZ PUANLAR (03.12):
+  1. inceleme (kriterli):  49,9 (7.-8.)
+  Kor inceleme (kriter yok, Falcon 2 lazer): 69,1 (3.)
+  Raporlar: kart-tasarimlari/degerlendirme/
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

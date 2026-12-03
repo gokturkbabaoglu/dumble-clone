@@ -1,0 +1,8 @@
+SURUM: v0.4.0
+ESKI ADI: eski/v4_kicad_185x96  (kisa: eski v4)
+TARIH: Kasim 2026
+YAPAN: Claude (eski oturumlar)
+
+Ilk KiCad + Freerouting karti (185x96, GND dolgusu, 2 kopru). Ev aşındırmasında sorun cikti. Kullanilmiyor.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md

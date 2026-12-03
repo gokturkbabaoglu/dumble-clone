@@ -1,0 +1,8 @@
+SURUM: v0.2.0
+ESKI ADI: eski/v2_v3  (kisa: eski v2/v3)
+TARIH: 2026-11-09 civari
+YAPAN: Claude (eski oturumlar)
+
+Kart v2 (165x114, 7 kopru) ve v3 taslagi (185x114, 8 kopru), kendi Python araclari. JP1 burada eklendi. Kullanilmiyor.
+
+Bu not 2026-12-03 yeniden adlandirmada eklendi. Tum liste: kart-tasarimlari/00_HANGISI_NE.md
