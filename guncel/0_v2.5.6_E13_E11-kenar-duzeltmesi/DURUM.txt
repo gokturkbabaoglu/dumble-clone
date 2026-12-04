@@ -1,0 +1,1 @@
+E11 + kenar duzeltmesi (taslak): alt ve sag kenar +1 mm, jak kenar istisnasi kaplamaya uygulanmiyor. DRC 0 ihlal / 0 acik. Ayrinti: SURUM_NOTU.txt
