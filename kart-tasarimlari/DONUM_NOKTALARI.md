@@ -2,10 +2,12 @@
 
 Dumble-clone kartı için "gerekirse buraya döneriz" diye bırakılan her şey, eskiden yeniye doğru.
 Yeni bir yedek ya da "kenarda dursun" kararı geldiğinde bu listeye eklenir.
-Son güncelleme: 2026-12-03 (yeniden adlandırma: bütün klasörler sürüm numaralı, rehber `00_HANGISI_NE.md`).
+Son güncelleme: 2026-12-04 (E10/E11/E12: vida delikleri + easter egg, flaşa yazıldı).
 
 Yollar `~/Projects/dumble-clone/` altındadır. Commit kısaltmaları `kart-v6-kalin-yol` dalındadır; aksi yazılıysa başka daldadır.
 
+> **Hızlı cevap (04.12, öğleden sonra):** flaşta artık **E11 = v2.5.5** (E9 tabanlı, üretim adayı), **E12 = v2.6.1** (E8 tabanlı) ve **E10 = v2.5.4** (E7 tabanlı) var. Üçünde de senin elle taşıdığın vida delikleri (MH2 109,1/32,9, MH4 38,1/74,7) ve B.Cu easter egg (kırık sap Les Paul + "hope this outlives / ur guitar") var; başka fark yok, DRC 0/0. Easter egg'siz tabanlar (E7, E8, E9) `yedekler/` altında değişmeden duruyor. Kopyalar: `guncel/1–3`.
+>
 > **Hızlı cevap (03.12, akşam):** senin son el çizimin **E7 = v2.5.0** (`yedekler/v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS_2026-12-02/`), flaştaki halle birebir aynı (sha256 `57acd4b4`, 03.12 20:36'da flaştan doğrulandı). En iyi model **E8 = v2.6.0** (`yedekler/v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1_2026-12-03/`): iki bağımsız puanlamada da 1. Kopyalar ve güçlü adaylar: ana dizindeki `guncel/`. Otomatiklerin en temizi **C1 = v1.12.1 (v12-final)**, kör incelemede otomatiklerin en iyisi **v1.7.0 (v7)**.
 > Sürüm numaraları: v0.x eski dönem, v1.x otomatik (v12 → v1.12.0), v2.x elle (E1 = v2.0.0 … E8 = v2.6.0). Tam liste `00_HANGISI_NE.md`.
 
@@ -163,3 +165,5 @@ Bulgular (iki puanlamada ortak): v1.4.0–v1.7.0'ın "DRC 0" sonucu sahte ("Term
 **03.12 ~01:00:** İnceleyici 0312e için ONAY verdi (itiraz yok).
 
 **03.12 akşam:** iki bağımsız puanlama (F1, F2). Flaş (SanDisk Cruzer Blade, etiket `sandisk`) takıldı: `dumble_kart_2026-12-02/amfi_yeni.kicad_pcb` sha256 `57acd4b4…` = E7, yani flaştaki kart kullanıcının son el çizimi (Claude'un küçük düzeltmeleri dahil). Ardından yeniden adlandırma (F4) ve kopyalar (F3).
+
+**04.12 ~02:00, E9 = v2.5.2:** `yedekler/v2.5.2_E9_E7-C6-U2-yanina_iki-bagimsiz-incelemede-1_2026-12-04/` = E7 + yalnız C6 U2 yanına (192,6/52,8). Başka hiçbir şey değişmedi; kaplama 2 parça (E7 ile aynı), DRC 0/0/0. İki bağımsız kör incelemede de önerilen kart (`degerlendirme/E7-E8_olcum_2026-12-03/`).

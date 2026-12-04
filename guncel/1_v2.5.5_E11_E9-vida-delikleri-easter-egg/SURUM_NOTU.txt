@@ -1,0 +1,14 @@
+SURUM: v2.5.5 = E11
+TABAN: v2.5.2 = E9 (yedekler/v2.5.2_E9_E7-C6-U2-yanina_iki-bagimsiz-incelemede-1_2026-12-04) = E7 + C6 U2 yaninda. Iki bagimsiz kor incelemede onerilen kartin easter egg'li hali.
+TARIH: 2026-12-04
+YAPAN: Kullanici (vida delikleri) + Claude (easter egg, uygulama)
+
+Degisiklik (04.12.2026, kullanici istegiyle):
+1) Vida delikleri kullanicinin elle tasidigi yere: MH2 (105/33) -> (109,1/32,9), MH4 (38/60) -> (38,1/74,7). MH1 (38/33), MH3 (194,2/32,8), MH5 (206,95/62,9) ayni.
+2) Easter egg, B.Cu (bakir taraftan duz okunur), grup 'kirik_gitar_easter_egg':
+   - Kirik sapli Les Paul silueti (v2B: burgusuz, kiymiksiz, kopan headstock kirik sapin ustunde), 35 mm, sol ust MH1-MH4 arasi. Bakir, agsiz; GND kaplama 0,8 mm bosluk birakir.
+   - 'hope this outlives / ur guitar' yazisi GND'ye oyuldu: harf bicimli dolgu-yasak alanlar ('sakayazi'), harfleri oyulmus GND agli bakir parca, harf ici adalar agsiz. Harf 3 mm, cizgi 0,6 mm.
+   - .kicad_dru'ya yalniz bu gruba ozel 0 mm bosluk kurali eklendi (harf ici adalar icin).
+   - Gorsel: bakir-gorseli/lp_kirik_v2B_ustte.png. Uygulama betigi: kart-tasarimlari/araclar/easter_egg/.
+Baska hicbir sey degismedi (izler, parcalar, sema ayni). GND kaplama yeniden dolduruldu. DRC (sema esligi, butun onem dereceleri): 0 ihlal, 0 acik.
+Not: harf aralarindaki bakir yer yer 0,6-1 mm (1,5 mm kuralinin alti); yalniz sus, elektriksel degil.

@@ -1,0 +1,3 @@
+(rule "Easter egg yazi harf ici adalari"
+  (condition "A.memberOfGroup('kirik_gitar_easter_egg') && B.memberOfGroup('kirik_gitar_easter_egg')")
+  (constraint clearance (min 0mm)))

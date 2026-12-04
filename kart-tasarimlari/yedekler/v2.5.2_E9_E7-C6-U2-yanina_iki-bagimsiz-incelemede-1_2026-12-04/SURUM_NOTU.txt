@@ -1,0 +1,7 @@
+E9 = v2.5.2 — E7 + YALNIZ C6 taşındı (03–04.12.2026)
+Kaynak: yedekler/v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS_2026-12-02 (flaştaki hal).
+Tek değişiklik: C6 (100 nF, V12–GND) (120,5/38,82) → (192,6/52,8), açı 180 aynı; ped 1 U2'ye giden V12 izinin üstünde, ped 2 GND kaplamada. GND kaplama yeniden dolduruldu.
+Doğrulama: izler (241), diğer 85 parça, çizimler, bölge sınırları ve kuralları, .kicad_dru/.pro/.sch/netlist birebir aynı.
+Kaplama yine 2 parça (ana + giriş adası, R32 ile birleşiyor; E7'deki gibi), bölünme yok. Değişiklik yalnız C6'nın eski yerinde (bakır eklendi) ve yeni yerinde (ped boşluğu ve termal) oldu. DRC (şema eşliği, bütün önem dereceleri): 0 ihlal, 0 açık.
+Bağımsız iki incelemede "kartA": 1. inceleme 86 puanla 1., 2. inceleme üretim önerisi.
+ESKI ADI: kart-tasarimlari/deney/v2.5.2-deney_E7-C6-tasindi_2026-12-03 (04.12'de yedekler/'e tasindi)

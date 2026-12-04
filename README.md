@@ -4,13 +4,14 @@
 
 > Bu repo yalnızca bu 12 V JFET/op-amp amfisi içindir. Lambalı 5F1 amfi projesi ayrıdır.
 
-## Durum (3 Aralık 2026)
+## Durum (4 Aralık 2026)
 
-- **Kart elle çizildi ve iki bağımsız incelemeden geçti.** İki aday var, ikisi de DRC 0 ihlal / 0 bağlantısız:
-  - **E8 = v2.6.0, ortak model (önerilen):** [`guncel/1_v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1/`](guncel/1_v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1/). E7'nin üstüne: C6 (100 nF) TDA2003'ün yanına, 3 kısa düz GND teli (W1–W3), kenar kuralı düzeltmesi. İki bağımsız puanlamada da 1. (73,9 / 82,4).
-  - **E7 = v2.5.0, kullanıcının son el çizimi:** [`guncel/2_v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS/`](guncel/2_v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS/). 178 × 98 mm, tek yüz, üst yüzde iz ve via yok, yalnız 2 atlama (R32, R33). Puanlar 65,5 / 79,8.
+- **Kart elle çizildi ve bağımsız incelemelerden geçti.** En güncel üç kart flaşta; üçü de DRC 0 ihlal / 0 bağlantısız. Üçünde de kullanıcının elle taşıdığı vida delikleri ve alt bakırda bir easter egg var: kırık saplı Les Paul silueti ve GND'ye oyulmuş "hope this outlives / ur guitar" yazısı ([`bakir-gorseli/`](bakir-gorseli/)).
+  - **E11 = v2.5.5 (üretim adayı):** [`guncel/1_v2.5.5_E11_E9-vida-delikleri-easter-egg/`](guncel/1_v2.5.5_E11_E9-vida-delikleri-easter-egg/). Tabanı E9 = v2.5.2: E7 + C6 (100 nF) TDA2003'ün yanında. İki bağımsız kör incelemede de önerilen kart (86 puan; E8 81, E7 79).
+  - **E12 = v2.6.1:** [`guncel/2_v2.6.1_E12_E8-vida-delikleri-easter-egg/`](guncel/2_v2.6.1_E12_E8-vida-delikleri-easter-egg/). Tabanı E8 = v2.6.0 ortak model: C6 TDA2003'ün yanında, 3 kısa düz GND teli (W1–W3), kenar kuralı düzeltmesi.
+  - **E10 = v2.5.4:** [`guncel/3_v2.5.4_E10_E7-vida-delikleri-easter-egg/`](guncel/3_v2.5.4_E10_E7-vida-delikleri-easter-egg/). Tabanı E7 = v2.5.0, kullanıcının son el çizimi: 178 × 98 mm, tek yüz, yalnız 2 atlama (R32, R33).
 - **Üretim:** Creality Falcon 2 40 W diyot lazer: bakıra mat siyah boya → lazerle bakır olmayacak yerlerin boyası kazınır (alt bakır negatif + aynalı) → perklorür / sodyum persülfat → delme → dış hat testereyle (FR4 lazerle kesilmez).
-- **Basmadan önce yapılacaklar** ([`kart-tasarimlari/YAPILACAKLAR.md`](kart-tasarimlari/YAPILACAKLAR.md) "EN GÜNCEL"): E8 mi E7 mi kararı; pot sırası altındaki iki iz kenara 0,2 mm, en az 1 mm içeri alınacak; R33 yerine 0,8 mm tel; E8'in W1–W3 telleri yalnız Eco1 katmanında çizili, montaj çıktısı gerek.
+- **Basmadan önce yapılacaklar** ([`kart-tasarimlari/YAPILACAKLAR.md`](kart-tasarimlari/YAPILACAKLAR.md) "EN GÜNCEL"): E11 / E12 / E10 kararı; pot sırası altındaki iki iz kenara 0,2 mm, en az 1 mm içeri alınacak; R33 yerine 0,8 mm tel; E8'in W1–W3 telleri yalnız Eco1 katmanında çizili, montaj çıktısı gerek.
 - Parçalar alındı. Kart henüz basılmadı, devre henüz denenmedi.
 - Devre (netlist) Rev 5 + RV4 DRIVE; simülasyonlar [`simulasyonlar-microcap/`](simulasyonlar-microcap/README.md). Şema ve parça listesi hiçbir kart sürümünde değişmedi (elle çizilen kartta yalnız JP1 kaldırıldı: J1.TN doğrudan GND).
 
@@ -20,7 +21,7 @@ Bütün sürümler numaralı ve her klasörde `SURUM_NOTU.txt` var. Tam liste ve
 
 | Sürüm | Ne | Nerede |
 |---|---|---|
-| **v2.x** | **Elle çizilen kart** (30.11–03.12): E1 = v2.0.0 boş kart … E6 = v2.4.0 elle yollar, **E7 = v2.5.0**, **E8 = v2.6.0** | [`guncel/`](guncel/OKU_BENI.txt) (en güncel kopyalar), [`kart-tasarimlari/yedekler/`](kart-tasarimlari/yedekler/) (bütün dönüm noktaları) |
+| **v2.x** | **Elle çizilen kart** (30.11–04.12): E1 = v2.0.0 boş kart … E7 = v2.5.0, E8 = v2.6.0, E9 = v2.5.2, **E10 = v2.5.4**, **E11 = v2.5.5**, **E12 = v2.6.1** (easter egg'li) | [`guncel/`](guncel/OKU_BENI.txt) (en güncel kopyalar), [`kart-tasarimlari/yedekler/`](kart-tasarimlari/yedekler/) (bütün dönüm noktaları) |
 | v1.x | Claude'un otomatik kartları (27.11–01.12): v1.1.0 … v1.15.0. Otomatiklerin en temizi v1.12.1 (v12-final, 185 × 116,5, 17 tel) | [`eski/`](eski/README.md) |
 | v0.5.0 | **Ana şematik kaynağı** + eski kart v5 (185 × 96, ince yollar). Bütün kartlar bu şematikten üretildi | [`kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`](kart-tasarimlari/v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/) |
 | v0.1–v0.4 | Eski dönem kartları (v1, v2/v3, ilk KiCad kartı v4) | [`eski/`](eski/README.md) |
@@ -31,7 +32,8 @@ Bağımsız puanlamalar (03.12): [`kart-tasarimlari/degerlendirme/`](kart-tasari
 
 | Klasör | İçerik |
 |---|---|
-| [`guncel/`](guncel/OKU_BENI.txt) | **En güncel kartlar ve güçlü adaylar (kopya):** 1 E8, 2 E7, 3 v12-final, 4 v7, 5 v14 |
+| [`guncel/`](guncel/OKU_BENI.txt) | **En güncel kartlar ve güçlü adaylar (kopya):** 1 E11, 2 E12, 3 E10, 4 v12-final, 5 v7, 6 v14 |
+| [`bakir-gorseli/`](bakir-gorseli/) | Alt bakırdaki easter egg'in görselleri (kırık saplı Les Paul) |
 | [`kart-tasarimlari/`](kart-tasarimlari/00_HANGISI_NE.md) | Süren çalışma: elle kartın dönüm noktaları (`yedekler/`), ana şematik (v0.5.0), notlar (`00_HANGISI_NE.md`, `DONUM_NOKTALARI.md`, `DURUM.md`, `YAPILACAKLAR.md`), araçlar (`araclar/`), puanlamalar (`degerlendirme/`). Ham deneyler (`deney/`) yalnız yerelde |
 | [`eski/`](eski/README.md) | Eski kart sürümleri, sürüm adıyla: v0.1–v0.4 eski dönem, v1.1.0–v1.15.0 otomatik kartlar, deneme özetleri |
 | [`simulasyonlar-microcap/`](simulasyonlar-microcap/README.md) | Micro-Cap 12 simülasyonları: DC, AC, transient, THD, gürültü, empedans/kararlılık, C9/RV4, diğer amfilerle karşılaştırma |

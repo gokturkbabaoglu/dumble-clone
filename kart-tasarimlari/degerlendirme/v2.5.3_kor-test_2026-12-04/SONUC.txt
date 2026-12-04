@@ -1,0 +1,1 @@
+SONUC: v2.5.3 (kartC) iki incelemede de E9 ve E8'i geçemedi (1: A=E9 76, B=E8 81, C=v2.5.3 75; 2: B > A ≈ C). Taşınmadı, deney klasöründe kaldı.

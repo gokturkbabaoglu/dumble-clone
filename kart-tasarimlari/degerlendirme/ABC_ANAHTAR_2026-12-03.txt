@@ -1,0 +1,3 @@
+kartA = E7 + yalnız C6 E8 yerine (yedekler/v2.5.2_E9_E7-C6-U2-yanina_iki-bagimsiz-incelemede-1_2026-12-04)
+kartB = E8 (v2.6.0)
+kartC = E7 (v2.5.0, flaştaki)

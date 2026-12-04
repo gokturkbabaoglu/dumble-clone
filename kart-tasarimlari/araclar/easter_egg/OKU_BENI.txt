@@ -1,0 +1,8 @@
+EASTER EGG UYGULAMA (04.12.2026)
+Bir karta kullanicinin vida deliği konumlarini ve B.Cu easter egg'ini (kirik gitar v2B + 'hope this outlives / ur guitar') ekler.
+  1) kicad_dru_ek_kural.txt icerigini kartin .kicad_dru dosyasinin sonuna ekle.
+  2) python3 -I uygula.py <kart>.kicad_pcb     (kart KiCad'de ACIK OLMAMALI)
+  3) kicad-cli pcb drc --severity-all --schematic-parity <kart>.kicad_pcb
+Konumlar sabit: gitar x41,75 y36,95 (35 mm), yazi x61-99 y32-42. Elle kart (E7/E8/E9 hatti) icin hesaplandi; baska yerlesimde once bos alani kontrol et.
+gitar_v2B_aynali_700.pbm: bakir taraftan duz okunsun diye aynalanmis maske (0 = gitar). Kaynak gorsel: ../../../bakir-gorseli/lp_kirik_v2B_ustte.png
+yazi_poligonlari.json: KiCad yazisindan (3,0x2,8 mm, 0,6 mm cizgi, aynali) cikarilan harf poligonlari (nm).

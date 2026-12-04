@@ -1,0 +1,1 @@
+v2.6.1 = E12: v2.6.0 = E8 + kullanicinin vida delikleri (MH2 109,1/32,9, MH4 38,1/74,7) + B.Cu easter egg (kirik gitar + 'hope this outlives / ur guitar'). DRC 0 ihlal / 0 acik. Ayrinti: SURUM_NOTU.txt

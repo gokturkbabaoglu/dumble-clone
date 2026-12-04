@@ -1,7 +1,8 @@
-# Hangisi ne? (2026-12-03)
+# Hangisi ne? (2026-12-04)
 
 **Ana dizin (`~/Projects/dumble-clone/`):**
-- `guncel/`: **en güncel kartlar ve güçlü adaylar (kopya)**: E8, E7, v12-final, v7, v14.
+- `guncel/`: **en güncel kartlar ve güçlü adaylar (kopya)**: E11, E12, E10 (easter egg'li, flaşta), v12-final, v7, v14.
+- `bakir-gorseli/`: B.Cu easter egg görselleri (kırık sap Les Paul).
 - `kart-tasarimlari/`: süren çalışma: elle kartın bütün dönüm noktaları (v2.x, `yedekler/`), ana şematik v0.5.0, deneyler, araçlar, notlar (bu dosya).
 - `eski/`: eski kart sürümleri: v0.1–v0.4 ve bütün v1.x otomatik kartlar.
 - `simulasyonlar-microcap/`: devre simülasyonları. `parca-gorselleri/`: jak/anahtar/soğutucu çizimleri.
@@ -11,17 +12,28 @@ Bütün kart klasörleri sürüm numarasıyla adlandırıldı. Klasör adında e
 **Numaralandırma**
 - **v0.x**: eski dönem kartları (v0.1.0–v0.4.0) ve **ana şematik kaynağı v0.5.0** (`v0.5.0_kart-v5_ANA-SEMATIK-kaynagi_2026-11-19/`; eskiden `guncel/kicad/`). Bütün kartlar bu şematikten üretildi.
 - **v1.x**: Claude'un otomatik kartları (27.11–01.12). Sürüm numarası eski v-numarasıyla aynı: v12 → v1.12.0, v12-final → v1.12.1.
-- **v2.x**: elle çizilen kart (30.11–03.12). E1…E8 dönüm noktaları bu hatta.
+- **v2.x**: elle çizilen kart (30.11–04.12). E1…E12 dönüm noktaları bu hatta.
 - Adındaki **KULLANICI**: senin elle yaptığın hal. **CLAUDE**: Claude'un hali. **ORTAK**: senin kartın üstüne Claude ve inceleyicinin düzeltmeleri.
 
-## En güncel iki kart
+## En güncel kartlar (04.12, flaştakiler)
 
-| | Sürüm | Nerede | Ne |
+Üçü de: kullanıcının elle taşıdığı vida delikleri (MH2 109,1/32,9, MH4 38,1/74,7) + B.Cu easter egg (kırık sap Les Paul + GND'ye oyulmuş "hope this outlives / ur guitar", grup `kirik_gitar_easter_egg`; betik `araclar/easter_egg/`). Başka hiçbir şey tabanından farklı değil. DRC 0/0. Flaşta (sandisk) bu üçü var.
+
+| | Sürüm | Nerede | Tabanı |
 |---|---|---|---|
-| ★ | **v2.5.0 = E7** | `yedekler/v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS_2026-12-02/` | **Senin son el çizimin = flaştaki hal** (sandisk `dumble_kart_2026-12-02/`, sha256 `57acd4b4`, 03.12'de doğrulandı). DRC 0/0. |
-| ★ | **v2.6.0 = E8** | `yedekler/v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1_2026-12-03/` | E7 + düzeltmeler (C6 U2'nin yanına, 3 kısa GND teli, kenar kuralı). **İki bağımsız incelemede de 1.** |
+| ★★ | **v2.5.5 = E11** | `yedekler/v2.5.5_E11_E9-vida-delikleri-easter-egg_2026-12-04/` | **E9 = v2.5.2** (E7 + C6 U2'nin yanında). İki bağımsız kör incelemede de önerilen kart (86; E8 81, E7 79). **Üretim adayı.** |
+| ★ | **v2.6.1 = E12** | `yedekler/v2.6.1_E12_E8-vida-delikleri-easter-egg_2026-12-04/` | **E8 = v2.6.0** ortak model (C6 U2 yanında, 3 kısa GND teli W1–W3, kenar kuralı). |
+| ★ | **v2.5.4 = E10** | `yedekler/v2.5.4_E10_E7-vida-delikleri-easter-egg_2026-12-04/` | **E7 = v2.5.0** senin son el çizimin. Vida deliklerini bu kartta elle taşıdın. |
 
-İkisinin ve güçlü adayların kopyaları: **`../guncel/`** (ana dizindeki `guncel/` klasörü).
+### Tabanlar (easter egg'siz, değişmedi)
+
+| Sürüm | Nerede | Ne |
+|---|---|---|
+| v2.5.0 = E7 | `yedekler/v2.5.0_E7_KULLANICI-son-el-cizimi_FLAS_2026-12-02/` | Senin son el çizimin = 02–04.12 flaştaki hal (sha256 `57acd4b4`). DRC 0/0. |
+| v2.5.2 = E9 | `yedekler/v2.5.2_E9_E7-C6-U2-yanina_iki-bagimsiz-incelemede-1_2026-12-04/` | E7 + yalnız C6 U2'nin yanına. Rapor: `degerlendirme/E7-E8_olcum_2026-12-03/`. |
+| v2.6.0 = E8 | `yedekler/v2.6.0_E8_ORTAK-MODEL_iki-incelemede-1_2026-12-03/` | E7 + düzeltmeler. İki bağımsız incelemede de 1. |
+
+E11, E12, E10 ve güçlü adayların kopyaları: **`../guncel/`** (ana dizindeki `guncel/` klasörü).
 
 ## Bağımsız puanlar (03.12)
 
@@ -86,6 +98,11 @@ Not: v1.4.0–v1.7.0'ın "DRC 0" sonucu sahte (kural dosyasındaki "Termal kol" 
 | v2.5.0 incelemesi | `deney/v2.5.0-deney_bagimsiz-inceleme_2026-12-02/` | E7'nin bağımsız raporu |
 | v2.5.1 | `deney/v2.5.1_rapor-duzeltme-0312d_2026-12-03/` | Rapor düzeltmeleri (E8'den bir önceki adım) |
 | **v2.6.0 (E8)** | `yedekler/v2.6.0_E8_…/` + kaynak `deney/v2.6.0_E8-KAYNAK_ortak-0312e_2026-12-03/` | **Ortak model** |
+| **v2.5.2 (E9)** | `yedekler/v2.5.2_E9_…/` | E7 + C6 U2'nin yanına (04.12) |
+| v2.5.3 deneyi | `deney/v2.5.3-deney_E9-C6-GND-ped-tam-baglanti_2026-12-04/` | Kör testte E9/E8'i geçemedi, taşınmadı |
+| **v2.5.4 (E10)** | `yedekler/v2.5.4_E10_…/` | E7 + vida delikleri + easter egg (04.12) |
+| **v2.5.5 (E11)** | `yedekler/v2.5.5_E11_…/` | E9 + vida delikleri + easter egg (04.12) |
+| **v2.6.1 (E12)** | `yedekler/v2.6.1_E12_…/` | E8 + vida delikleri + easter egg (04.12) |
 | çalışma | `v2-CALISMA-KLASORU_eski-hal_2026-12-02-1324/` | KiCad'in çalışma klasörü (.history burada). **İçerik eski** (02.12 13:24) |
 | ara anlar | `yedekler/ara-anlar_v2.*/` | Tek dosyalık ara kayıtlar |
 
