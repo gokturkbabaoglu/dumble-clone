@@ -4,6 +4,9 @@ GUNCEL: EN GUNCEL KARTLAR VE GUCLU ADAYLAR (kopya, 2026-12-04)
 Bunlar KOPYADIR. Asillari yerinde duruyor (her klasordeki SURUM_NOTU.txt "ESKI ADI" satiri asilin eski yerini, kart-tasarimlari/00_HANGISI_NE.md yeni yerini gosterir).
 Burada rahatca acip deneme yapabilirsin; asillar bozulmaz.
 
+0_v2.5.6_E13_E11-kenar-duzeltmesi (yeni, 04.12, PR ile; asli bu klasor)
+   E11 + alt ve sag kenar +1 mm (pot alti izler kenara 1,2 mm) + jak kenar istisnasi GND kaplamaya uygulanmiyor. Parca/iz/sema ayni, 179x99 mm. DRC 0/0.
+   Test ve gerekce: kart-tasarimlari/degerlendirme/2026-12-04_bagimsiz-test/. Plakete (10x20) sigmasi kontrol edilmeli.
 1_v2.5.5_E11_E9-vida-delikleri-easter-egg -> asil: kart-tasarimlari/yedekler/v2.5.5_E11_E9-vida-delikleri-easter-egg_2026-12-04/
    (04.12) E9 (= E7 + C6 U2 yaninda; iki bagimsiz kor incelemede onerilen kart, URETIM ADAYI) + kullanicinin vida delikleri (MH2 109,1/32,9, MH4 38,1/74,7) + B.Cu easter egg (kirik gitar + 'hope this outlives / ur guitar'). DRC 0/0. FLASTA.
 2_v2.6.1_E12_E8-vida-delikleri-easter-egg -> asil: kart-tasarimlari/yedekler/v2.6.1_E12_E8-vida-delikleri-easter-egg_2026-12-04/
