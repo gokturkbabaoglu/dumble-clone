@@ -1,6 +1,26 @@
-# Yapılacaklar — kullanıcı kararları (2026-11-28, son güncelleme 2026-12-03)
+# Yapılacaklar — kullanıcı kararları (2026-11-28, son güncelleme 2026-12-08)
 
-## EN GÜNCEL (2026-12-03 akşam)
+## EN GÜNCEL (2026-12-08)
+**Tam açıklama (tek belge):** `DURUM_2026-12-08_URETIM_ONCESI.md`.
+**Üretim adayı: E11 = v2.5.5** (`../guncel/1_v2.5.5_E11_…`; E9 + vida delikleri + easter egg; DRC 0/0; lazer dosyaları hazır, flaşta, 178 × 98,2 mm).
+**Osman'ın E13'ü (v2.5.6)** PR #15 ile ayrı dala birleşti: `osman/v2.5.6_E13-kenar-duzeltmesi` (main'e bağlı değil). Raporlar o dalda: `degerlendirme/2026-12-04_bagimsiz-test/`. Kullanıcı benimseyene kadar "en güncel" = E11.
+
+Basmadan önce:
+- [ ] **E11 kenar sorunu (08.12'de ölçüldü, Osman'ın bulgusu doğru):** pot sırası altındaki C10 ağı (x 37–91) ve RV2 çıkışı (x 129–158) alt kenara ~0,25 mm; J2.S izi 0,75 mm. GND kaplama sol/sağ/alt kenara 0,25 mm: `.kicad_dru` "On panel jak cevresi kenar" istisnası (`A.intersectsCourtyard('J1')`) bütün kaplamaya uygulanıyor; düzeltme `&& A.Type != 'Zone'`. **Karar (kullanıcı):**
+  1. E13'ü benimse (179 × 99, plakette ~0,5 mm pay; lazer dosyası yok),
+  2. E11 boyunda kal: pot altı iki izi o bölümde incelt/kaydır + dru düzelt, lazeri yeniden üret (Claude'un önerisi),
+  3. E11'i olduğu gibi bas, dış hattı çizginin dışından kesip eğele.
+  - 08.12: E13'ün lazer çıktıları üretildi (aynı araçlar, `deney/v2.5.6_E13_lazer_2026-12-08/`, git dışı) ve flaşa `E13_v2.5.6_E11-tabanli-kenar-duzeltmesi_Osman/` olarak kondu (sha256 doğrulandı). E13 179,00 × 99,20 mm: 100 mm kenarda her yanda yalnız ~0,4 mm pay.
+- [ ] **R28 / kulaklık jakı (J2) — KARAR 08.12: şimdilik olduğu gibi kalsın** (yalnız kulaklık takılacak; bir sonraki revizyonda düzeltilecek): J2 gövdesi (S) GND'de değil, R28 (10 Ω) / R29 (330 Ω) orta noktasında. Normal kulaklıkta sorun yok (≈ −33 dB). Kendi toprağı amfi GND'sine başka yoldan da bağlı bir cihaz (ses kartı, şarjdaki laptop, ortak topraklı pedal) takılırsa gövde GND'ye kısalır: R28 tam çıkışı görür, 3,3² / 10 ≈ **1,1 W** → 1/4 W direnç yanar; karşı cihaz da zayıflatılmamış tam seviye alır. Seçenekler: (a) J2'yi "yalnız kulaklık" diye etiketle, (b) **R28'i 2 W direnç yap** (Claude'un önerisi; bakır değişmez, kartta yer ölçülecek), (c) klasik L-pad: S = GND, seri direnç çıkış–uç, şönt uç–GND (şema değişir, kullanıcı kararı).
+
+Takarken (E11 ya da E13):
+- [ ] Q1 BF245B: ayak izi G-S-D, NXP D-S-G, kartta yön işareti yok → gate'i diyot kademesiyle bul.
+- [ ] F1 gecikmeli (T) 1 A.
+- [ ] U2.5–U2.3 arasına alttan 100 nF seramik.
+- [ ] TDA2003 soğutucusu ≤ ~28 °C/W; U2 çevresi dar, gerçek parçayla prova.
+- [ ] İsteğe bağlı: C23 470 µ → 1000 µ (bas kesimi 158 → 76 Hz). J1 T/TN bacaklarını lehimlemeden önce ölç.
+
+## ÖNCEKİ DURUM (2026-12-03 akşam; E9/E11 ile aşıldı)
 **Rehber:** `00_HANGISI_NE.md` (bütün sürümler, yeni adlar). **Dönüm noktaları:** `DONUM_NOKTALARI.md`.
 
 Durum: elle çizilen kart bitti. Elde iki aday var:
