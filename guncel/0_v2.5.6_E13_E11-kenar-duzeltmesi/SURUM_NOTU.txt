@@ -1,0 +1,10 @@
+SURUM: E11 + kenar duzeltmesi (taslak, 04.12.2026; numara verilmedi)
+TABAN: v2.5.5 = E11
+DEGISIKLIK:
+1) Kart alt kenari (on panel) 126,05 -> 127,05 mm: pot sirasi altindaki RV2 ve C10 izleri kenara 0,2 yerine 1,2 mm. Izler 2,0 mm kaldi.
+2) Kart sag kenari 211,25 -> 212,25 mm: LED D2'nin GND adasini ana kaplamaya baglayan serit (P5 yaninda) 1 mm kenar boslugunda da 1,5 mm kalsin diye.
+3) .kicad_dru: "On panel jak cevresi kenar" (0,2 mm) istisnasi artik kaplamaya uygulanmiyor (A.Type != 'Zone'). Eskiden kaplama J1'e degdigi icin butun GND kaplamasi kenara 0,2 mm'ye kadar doluyordu.
+4) GND kaplama dis hatti yeni kenarlara uzatildi, yeniden dolduruldu.
+Parca, iz, sema degismedi. Kart 178 x 98 -> 179 x 99 mm.
+DRC (kendi kurallari, sema esligi): 0 ihlal, 0 acik. Istisnasiz siki kurallar: yalniz U2 bacak araligi 0,76, J2.RN bosta bacak 0,29, easter egg adalari 0,6 kaldi; kenar ihlali yok.
+DIKKAT: potlar ve LED artik kart kenarindan 1 mm iceride; on panele/kutuya oturusu prova edilmeli.
