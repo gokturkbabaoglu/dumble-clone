@@ -1,0 +1,45 @@
+KART BOYUTLARI VE OLCULER (2026-12-04)
+=====================================
+
+KART DIS OLCUSU (E11, E12, E10 ucu de ayni)
+  Genislik : 178,00 mm
+  Yukseklik:  98,20 mm
+  Lazer programinda dosya bu boyutta gorunmeli. Degilse kilidi (oran) acik
+  birakmadan genisligi 178 mm yap, yukseklik 98,2 mm'ye kendiliginden gelmeli.
+
+  Plaket: 100 x 200 mm plakete sigar. Ama 100 mm kenarda her iki yanda sadece
+  ~0,9 mm pay kalir. Karti plakete tam ortalayarak koy.
+
+DOSYALAR
+  svg/*.svg            178,00 x 98,20 mm (dosyanin icinde mm olarak yazili)
+  izolasyon/*.svg      178,00 x 98,20 mm
+  png-1000dpi/*.png    7008 x 3867 piksel, 1000 dpi
+                       -> 7008 / 1000 x 25,4 = 178,0 mm
+                       -> 3867 / 1000 x 25,4 =  98,2 mm
+                       Program dpi bilgisini okumazsa: dpi = 1000 gir
+                       ya da boyutu elle 178 x 98,2 mm yap.
+
+IZOLASYON (Line modu)
+  10 halka, 0,1 mm arayla, toplam ~1 mm bosluk
+  Toplam cizgi: E11 38,7 m - E12 38,3 m - E10 38,7 m
+  3000 mm/dk hizda yaklasik 13 dk (hiz artarsa orantili kisalir)
+
+TARAMA (Fill modu, negatif)
+  Yakilan alan ~40 cm2 (kartin ~%23'u)
+  0,08 mm satir araligi, 3000 mm/dk, iki yonlu: ~75 dk (onizleme aracinin tahmini)
+
+OLCU KONTROLU
+  Lazerden sonra kumpasla dis hatti olc: 178,0 x 98,2 mm cikmali.
+  Kucuk sapma varsa (orn. 177 mm) programdaki olcek ayari kaymistir.
+
+DELIKLER (matkap uclari)            E11 / E10      E12
+  0,8 mm                               132          132
+  1,0 mm                                 2            2
+  1,1 mm                                 5            5
+  1,15 mm (1,2 ucu kullanilabilir)       5           11
+  1,2 mm                                 4            4
+  1,3 mm                                18           18
+  1,6 mm                                 7            7
+  2,3 mm                                 3            3
+  3,2 mm (vida delikleri)                5            5
+  "delikli" dosyalarda her pad ortasinda 0,6 mm nokta var (matkap kilavuzu).

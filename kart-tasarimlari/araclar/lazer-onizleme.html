@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Lazer önizleme – boya yakma</title>
+<style>
+  :root { --bg:#16181c; --panel:#1f2228; --fg:#e6e6e6; --mut:#9aa0a8; --acc:#e0a040; --bad:#e05050; --ok:#50c080; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--fg); display:flex; height:100vh; }
+  aside { width:300px; padding:14px; background:var(--panel); overflow:auto; flex:none; }
+  main { flex:1; overflow:auto; position:relative; }
+  h1 { font-size:16px; margin:0 0 10px; }
+  label { display:block; margin:10px 0 2px; color:var(--mut); font-size:12px; }
+  input[type=number], select { width:100%; padding:5px; background:#111; color:var(--fg); border:1px solid #333; border-radius:4px; }
+  input[type=range] { width:100%; }
+  button { margin-top:10px; width:100%; padding:7px; background:#2c313a; color:var(--fg); border:1px solid #444; border-radius:4px; cursor:pointer; }
+  button:hover { border-color:var(--acc); }
+  button.primary { background:var(--acc); color:#111; border:none; font-weight:600; }
+  .box { margin-top:12px; padding:8px; background:#15171b; border-radius:4px; font-size:13px; }
+  .box b { color:var(--acc); }
+  .warn { color:var(--bad); } .good { color:var(--ok); }
+  #drop { position:absolute; inset:20px; border:2px dashed #444; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--mut); font-size:18px; text-align:center; flex-direction:column; gap:6px; }
+  #drop.over { border-color:var(--acc); color:var(--acc); }
+  canvas { image-rendering:pixelated; display:block; margin:20px; box-shadow:0 0 0 1px #333; }
+  .row { display:flex; gap:6px; } .row > * { flex:1; }
+  small { color:var(--mut); }
+  .legend span { display:inline-block; width:12px; height:12px; vertical-align:middle; margin-right:4px; border-radius:2px; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Lazer önizleme</h1>
+  <small>SVG'yi sağdaki alana sürükle ya da seç. Dosya bilgisayarından çıkmaz, hiçbir yere yüklenmez.</small>
+  <input type="file" id="file" accept=".svg,image/svg+xml" style="margin-top:8px;width:100%">
+
+  <div class="box" id="info">Dosya yok.</div>
+
+  <label>Satır aralığı (mm) – lazerin satırlar arası adımı</label>
+  <input type="number" id="interval" value="0.08" step="0.01" min="0.02" max="0.5">
+  <div class="row">
+    <div><label>Hız (mm/dk)</label><input type="number" id="speed" value="3000" step="100" min="100"></div>
+    <div><label>Boşta hız (mm/dk)</label><input type="number" id="travel" value="6000" step="100" min="100"></div>
+  </div>
+  <div class="row">
+    <div><label>Güç (%)</label><input type="number" id="power" value="30" step="1" min="1" max="100"></div>
+    <div><label>Taşma (mm)</label><input type="number" id="overscan" value="2" step="0.5" min="0"></div>
+  </div>
+  <label><input type="checkbox" id="bidir" checked> İki yönlü tarama</label>
+  <button class="primary" id="run">Hesapla / yeniden çiz</button>
+
+  <div class="box" id="stats">—</div>
+
+  <label>Görünüm</label>
+  <select id="view">
+    <option value="sim">Lazer sonrası kart (yanık satırlar)</option>
+    <option value="file">Dosyanın kendisi (siyah = yakılacak)</option>
+  </select>
+  <label>Yakınlaştırma: <span id="zv">1×</span></label>
+  <input type="range" id="zoom" min="1" max="12" step="0.5" value="1">
+  <button id="anim">▶ Taramayı canlandır</button>
+  <button id="gcode">G-code indir (GRBL, deneme)</button>
+  <div class="box legend">
+    <span style="background:#c8823c"></span>bakır (boya kaldı)<br>
+    <span style="background:#202020"></span>yakılan satır<br>
+    <small>Yakınlaştırınca satırlar tek tek görünür. Yollar <b>dolu alan</b> olarak taranıyorsa SVG doğru demektir; yolun ortasında tek bir çizgi görürsen dosya hâlâ "stroke"lu.</small>
+  </div>
+</aside>
+<main id="main">
+  <div id="drop">SVG dosyasını buraya bırak<br><small>(ör. flaştaki E11…/lazer/lazer-negatif-aynali-delikli.svg)</small></div>
+  <canvas id="cv" hidden></canvas>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let svgText = null, fileName = '', Wmm = 0, Hmm = 0, rows = null, bmp = null, cols = 0, nrows = 0, animTimer = null;
+
+function parseSize(svg) {
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const s = doc.documentElement;
+  const toMM = v => {
+    if (!v) return null;
+    const m = /^([\d.]+)\s*(mm|cm|in|px|pt)?$/.exec(v.trim()); if (!m) return null;
+    const n = +m[1], u = m[2] || 'px';
+    return { mm:n, cm:n*10, in:n*25.4, px:n*25.4/96, pt:n*25.4/72 }[u];
+  };
+  let w = toMM(s.getAttribute('width')), h = toMM(s.getAttribute('height'));
+  const vb = (s.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+  if ((!w || !h) && vb.length === 4) { w = vb[2]*25.4/96; h = vb[3]*25.4/96; }
+  // stroke kontrolü
+  let stroked = 0, filled = 0;
+  doc.querySelectorAll('path,line,polyline,polygon,rect,circle,ellipse').forEach(e => {
+    const st = (e.getAttribute('style') || '');
+    const stroke = e.getAttribute('stroke') || (/stroke:\s*([^;]+)/.exec(st) || [])[1];
+    const sw = parseFloat(e.getAttribute('stroke-width') || (/stroke-width:\s*([^;]+)/.exec(st) || [])[1] || '1');
+    if (stroke && stroke !== 'none' && sw > 0) stroked++; else filled++;
+  });
+  return { w, h, stroked, filled };
+}
+
+function load(text, name) {
+  svgText = text; fileName = name;
+  const p = parseSize(text);
+  Wmm = p.w; Hmm = p.h;
+  $('info').innerHTML =
+    `<b>${name}</b><br>Boyut: <b>${Wmm.toFixed(2)} × ${Hmm.toFixed(2)} mm</b><br>` +
+    (p.stroked ? `<span class="warn">⚠ ${p.stroked} öğe çizgi (stroke) olarak çizilmiş: lazer programı bunların orta hattından geçebilir.</span>`
+               : `<span class="good">✓ Hiç çizgi yok, ${p.filled} dolu şekil: program dolgu ile tarar.</span>`);
+  $('drop').hidden = true; $('cv').hidden = false;
+  run();
+}
+
+$('file').onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => load(t, f.name)); };
+const main = $('main');
+main.ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
+main.ondragleave = () => $('drop').classList.remove('over');
+main.ondrop = e => { e.preventDefault(); $('drop').classList.remove('over');
+  const f = e.dataTransfer.files[0]; if (f) f.text().then(t => load(t, f.name)); };
+
+function run() {
+  if (!svgText) return;
+  stopAnim();
+  const iv = +$('interval').value;
+  cols = Math.round(Wmm / iv); nrows = Math.round(Hmm / iv);
+  const img = new Image();
+  const blob = new Blob([svgText], { type:'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  img.onload = () => { process(img); URL.revokeObjectURL(url); };
+  img.onerror = () => { $('stats').innerHTML = '<span class="warn">SVG okunamadı.</span>'; };
+  img.src = url;
+}
+
+function process(img) {
+    const c = new OffscreenCanvas(cols, nrows), x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, cols, nrows);
+    x.drawImage(img, 0, 0, cols, nrows);
+    const d = x.getImageData(0, 0, cols, nrows).data;
+    bmp = new Uint8Array(cols * nrows);
+    for (let i = 0; i < cols * nrows; i++) bmp[i] = d[i*4] < 128 ? 1 : 0;
+    // satır başına yanık parçalar
+    rows = [];
+    for (let r = 0; r < nrows; r++) {
+      const segs = []; let s = -1;
+      for (let c2 = 0; c2 <= cols; c2++) {
+        const on = c2 < cols && bmp[r*cols + c2];
+        if (on && s < 0) s = c2; else if (!on && s >= 0) { segs.push([s, c2]); s = -1; }
+      }
+      rows.push(segs);
+    }
+    stats(); draw();
+}
+
+function stats() {
+  const iv = +$('interval').value, v = +$('speed').value / 60, vt = +$('travel').value / 60, os = +$('overscan').value;
+  const bidir = $('bidir').checked;
+  let burn = 0, move = 0, used = 0, segs = 0, burnedPx = 0, lastX = 0, dir = 1;
+  for (let r = 0; r < nrows; r++) {
+    const S = rows[r]; if (!S.length) continue;
+    used++; segs += S.length;
+    const a = S[0][0] * iv - os, b = S[S.length - 1][1] * iv + os;
+    const start = (!bidir || dir > 0) ? a : b;
+    move += (Math.abs(start - lastX) + iv) / vt;
+    burn += (b - a) / v; // taşma dahil satır boyu sabit hızla
+    for (const [s, e] of S) burnedPx += e - s;
+    lastX = (!bidir || dir > 0) ? b : a;
+    if (bidir) dir = -dir;
+  }
+  const t = burn + move, area = burnedPx * iv * iv, tot = Wmm * Hmm;
+  const mm = s => `${Math.floor(s/60)} dk ${Math.round(s%60)} sn`;
+  $('stats').innerHTML =
+    `Izgara: ${cols} × ${nrows} nokta (${(25.4/iv).toFixed(0)} dpi)<br>` +
+    `Yakılan satır: <b>${used}</b> / ${nrows}<br>` +
+    `Yakılan alan: <b>${(area/100).toFixed(1)} cm²</b> (%${(100*area/tot).toFixed(1)})<br>` +
+    `Tahmini süre: <b>${mm(t)}</b><br><small>(ivmelenme hariç; gerçekte biraz daha uzun sürer)</small>`;
+}
+
+function draw(upto = nrows) {
+  const z = +$('zoom').value; $('zv').textContent = z + '×';
+  const cv = $('cv'), x = cv.getContext('2d');
+  cv.width = cols; cv.height = nrows;
+  // ekranda 1 mm ≈ 4 px × zoom
+  const pxmm = 4 * z; cv.style.width = (Wmm * pxmm) + 'px'; cv.style.height = (Hmm * pxmm) + 'px';
+  const im = x.createImageData(cols, nrows), d = im.data;
+  const sim = $('view').value === 'sim';
+  for (let r = 0; r < nrows; r++) for (let c2 = 0; c2 < cols; c2++) {
+    const i = r*cols + c2, o = i*4, on = bmp[i];
+    let col;
+    if (!sim) col = on ? [0,0,0] : [255,255,255];
+    else if (on && r < upto) col = (r & 1) ? [40,40,40] : [24,24,24];  // satırları seçilebilir yap
+    else col = [200,130,60];                                           // boyalı / bakır
+    d[o] = col[0]; d[o+1] = col[1]; d[o+2] = col[2]; d[o+3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  if (sim && upto < nrows) { x.fillStyle = 'rgba(255,60,60,.9)'; x.fillRect(0, upto, cols, Math.max(1, nrows/400)); }
+}
+
+function stopAnim() { if (animTimer) { cancelAnimationFrame(animTimer); animTimer = null; $('anim').textContent = '▶ Taramayı canlandır'; } }
+$('anim').onclick = () => {
+  if (!rows) return;
+  if (animTimer) return stopAnim();
+  $('view').value = 'sim'; let r = 0; const step = Math.max(1, Math.round(nrows / 300));
+  $('anim').textContent = '■ Durdur';
+  const tick = () => { r += step; draw(r); if (r < nrows) animTimer = requestAnimationFrame(tick); else stopAnim(); };
+  tick();
+};
+
+$('run').onclick = run;
+['interval','speed','travel','overscan','bidir','power'].forEach(id => $(id).onchange = () => id === 'interval' ? run() : rows && stats());
+$('view').onchange = () => rows && draw();
+$('zoom').oninput = () => rows && draw();
+
+// GRBL G-code: M4 (dinamik güç), satır satır, Y yukarı. Kartın sol-alt köşesi = (0,0).
+$('gcode').onclick = () => {
+  if (!rows) return;
+  const iv = +$('interval').value, F = +$('speed').value, FT = +$('travel').value, os = +$('overscan').value;
+  const S = Math.round(+$('power').value * 10); // GRBL $30=1000 varsayımı
+  const bidir = $('bidir').checked, f = n => n.toFixed(3);
+  const out = [`; ${fileName}  ${Wmm.toFixed(2)}x${Hmm.toFixed(2)} mm  aralik ${iv} mm  F${F}  guc %${$('power').value} (S${S}/1000)`,
+    '; Sol-alt kose = (0,0). Calistirmadan once lazeri kartin sol-alt kosesine getir ve orijini sifirla.',
+    'G21', 'G90', 'M5', `G0 F${FT}`, 'M4 S0'];
+  let dir = 1;
+  for (let r = 0; r < nrows; r++) {
+    const segs = rows[r]; if (!segs.length) continue;
+    const y = f(Hmm - (r + 0.5) * iv);
+    const list = (!bidir || dir > 0) ? segs : segs.slice().reverse().map(([a,b]) => [b,a]);
+    const sgn = (!bidir || dir > 0) ? 1 : -1;
+    const x0 = list[0][0] * iv - sgn * os;
+    out.push(`G0 X${f(x0)} Y${y} S0`);
+    out.push(`G1 X${f(list[0][0]*iv)} F${F} S0`);
+    let first = true;
+    for (const [a, b] of list) {
+      if (!first) out.push(`G1 X${f(a*iv)} S0`);
+      out.push(`G1 X${f(b*iv)} S${S}`);
+      first = false;
+    }
+    out.push(`G1 X${f(list[list.length-1][1]*iv + sgn*os)} S0`);
+    if (bidir) dir = -dir;
+  }
+  out.push('M5 S0', 'G0 X0 Y0', '; son');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out.join('\n')], { type:'text/plain' }));
+  a.download = fileName.replace(/\.svg$/i, '') + '.gcode'; a.click();
+};
+</script>
+</body>
+</html>

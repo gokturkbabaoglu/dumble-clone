@@ -1,0 +1,25 @@
+LAZER / BASKI CIKTILARI (2026-12-04)  -  kart 178,00 x 98,20 mm, hepsi 1:1
+Uretim: kart-tasarimlari/araclar/lazer_svg.py (KiCad dosyasindan, B.Cu)
+
+ADLAR
+  negatif = bakir OLMAYAN yer siyah  -> boya yakma (siyah = lazer yakar)
+  pozitif = bakir siyah              -> toner transfer / kontrol
+  aynali  = bakir yuzunden bakis     -> LAZER ICIN BU (kart bakir yuzu yukarida)
+  aynasiz = parca yuzunden bakis (KiCad'deki gibi) -> toner transferde genelde bu
+  delikli = pad ortalarinda 0,6 mm nokta: bakir orada da asinir, matkap kaymaz
+
+KLASORLER
+  svg/          dolu sekiller, hic cizgi (stroke) yok -> programda DOLGU / Fill modunda yak
+  png-1000dpi/  ayni gorseller, 1 bit, 1000 dpi bilgisi icinde (7008 x 3867 px)
+                programda boyut 178 x 98,2 mm gorunmeli, degilse elle ayarla
+  izolasyon/    bakir kenarindan disa 0,1 mm arayla 10 halka (~1 mm bosluk acar)
+                -> programda CIZGI / Line modunda yak. Tarama yok, cok daha kisa surer
+                (~38 m cizgi). Genis bos alanlar boyali kalir = bos bakir adacik (zararsiz).
+  tarama/       (2026-12-07) program dolu sekli yalniz KENARINDAN ciziyorsa BUNU kullan:
+                yakilacak alan 0,1 mm arayla yatay cizgilerle doldurulmus + bakir cevresinde
+                1 kontur. Hangi modda olursa olsun (Line/cizgi) alanin tamami yanar.
+                Cizgiler bakir kenarindan 0,05 mm iceride durur, bakir incelmez.
+
+ONERI: tarama/negatif-aynali-delikli-tarama.svg (Line, her programda calisir)
+   ya da svg/negatif-aynali-delikli.svg (Fill)  ya da  izolasyon/izolasyon-aynali.svg (Line)
+Once kucuk bir parcada guc/hiz denemesi yap. Onizleme: flasin kokundeki lazer-onizleme.html
