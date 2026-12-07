@@ -6,6 +6,7 @@
 
 ## Durum (4 Aralık 2026)
 
+- **Son durum (8 Aralık 2026):** [`kart-tasarimlari/DURUM_2026-12-08_URETIM_ONCESI.md`](kart-tasarimlari/DURUM_2026-12-08_URETIM_ONCESI.md) (üretim adayı E11, kenar kararı, R28, montaj kontrolleri, lazer dosyaları). Depo haritası: [`depo-haritasi/`](depo-haritasi/README.md).
 - **Kart elle çizildi ve bağımsız incelemelerden geçti.** En güncel üç kart flaşta; üçü de DRC 0 ihlal / 0 bağlantısız. Üçünde de kullanıcının elle taşıdığı vida delikleri ve alt bakırda bir easter egg var: kırık saplı Les Paul silueti ve GND'ye oyulmuş "hope this outlives / ur guitar" yazısı ([`bakir-gorseli/`](bakir-gorseli/)).
   - **E11 = v2.5.5 (üretim adayı):** [`guncel/1_v2.5.5_E11_E9-vida-delikleri-easter-egg/`](guncel/1_v2.5.5_E11_E9-vida-delikleri-easter-egg/). Tabanı E9 = v2.5.2: E7 + C6 (100 nF) TDA2003'ün yanında. İki bağımsız kör incelemede de önerilen kart (86 puan; E8 81, E7 79).
   - **E12 = v2.6.1:** [`guncel/2_v2.6.1_E12_E8-vida-delikleri-easter-egg/`](guncel/2_v2.6.1_E12_E8-vida-delikleri-easter-egg/). Tabanı E8 = v2.6.0 ortak model: C6 TDA2003'ün yanında, 3 kısa düz GND teli (W1–W3), kenar kuralı düzeltmesi.
