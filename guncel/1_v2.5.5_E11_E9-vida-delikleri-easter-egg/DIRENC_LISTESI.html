@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E11 direnç listesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14161a);--ink:light-dark(#15171c,#eceae6);--mute:light-dark(#5d6168,#a4a7ad);
+--line:light-dark(#dfe1e5,#2d3138);--card:light-dark(#f6f6f4,#1c1f24);
+--cu:#c8733a;--ok:#2f8f4e;--bad:#c92a2a;--hl:#e8590c;--body:light-dark(#e9d9b8,#cdb98f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+header{padding:20px max(3vw,14px) 10px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0;font-weight:750;font-stretch:85%}
+.sub{color:var(--mute);margin:4px 0 0;font-size:15px}
+.prog{display:flex;align-items:center;gap:10px;font-weight:650;font-variant-numeric:tabular-nums}
+.bar{width:160px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+main{padding:0 max(3vw,14px) 40px;max-width:1100px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{border-left:4px solid var(--cu);background:var(--card);padding:8px 12px;border-radius:0 8px 8px 0;margin:0 0 12px;font-size:15px}
+.miss{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.miss b{color:var(--bad)}.miss.ok b{color:var(--ok)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.done td{background:light-dark(rgba(47,143,78,.07),rgba(47,143,78,.12))}
+tr.part td{background:light-dark(rgba(232,89,12,.06),rgba(232,89,12,.10))}
+.v{font-size:22px;font-weight:750;font-stretch:85%;white-space:nowrap}
+.refs{font-size:13px;color:var(--mute)}
+.refs em{color:var(--cu);font-style:normal;font-weight:650}
+.need{font-size:20px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.bands{display:flex;flex-direction:column;gap:3px}
+.band{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.band svg{flex:none}
+.step{display:inline-flex;align-items:center;gap:4px}
+.step button{min-width:40px;padding:0;font-size:20px;font-weight:700}
+.step output{min-width:34px;text-align:center;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.st{font-weight:700;white-space:nowrap}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}
+h2{font-size:20px;margin:26px 0 6px;font-stretch:85%}
+@media(max-width:760px){
+ thead{display:none}table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:6px 0}td{border:0;padding:3px 8px}
+ .need::before{content:"Gereken: ";font-size:14px;color:var(--mute);font-weight:500}.need{text-align:left}
+}
+@media print{.tools,.step button{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <h1>E11 direnç listesi</h1>
+  <p class="sub">Kart E11 = v2.5.5 (üretim adayı), takılacak haliyle · elindeki adedi gir, eksikler üstte toplanır</p>
+ </div>
+ <div class="prog"><span id="pt">0 / 0</span><div class="bar"><i id="pb"></i></div></div>
+</header>
+<main>
+ <p class="note"><b>R5 düzeltildi:</b> kartta R5 yerine tek 33k değil, <b>22k + 10k seri</b> takılır (ters U şeklinde, R5'in iki deliğine). Bu yüzden 22k ×2 ve 10k ×4 gerekiyor; tek 33k R18'e gider. Turuncu referanslar bu seri çiftlerin parçaları.</p>
+ <div class="tools">
+  <button id="fAll" aria-pressed="true">Hepsi</button>
+  <button id="fMiss" aria-pressed="false">Yalnız eksikler</button>
+  <button id="reset">Sıfırla</button>
+ </div>
+ <div class="miss" id="miss"></div>
+ <table>
+  <thead><tr><th>Değer</th><th>Renk kodu (4 bant / 5 bant)</th><th>Gereken</th><th>Elimde</th><th>Durum</th></tr></thead>
+  <tbody id="tb"></tbody>
+ </table>
+ <h2>Köprüler</h2>
+ <table><tbody id="tb2"></tbody></table>
+</main>
+<script>
+// E11 kartı (guncel/1_v2.5.5_E11...) + README "takılacak haliyle" düzeltmeleri
+const R=[
+ [1,'1 Ω',['R27']],[2.2,'2,2 Ω',['R26']],[10,'10 Ω',['R9','R28']],[100,'100 Ω',['R1']],
+ [220,'220 Ω',['R25']],[330,'330 Ω',['R29']],[1e3,'1k',['R2']],[1.2e3,'1,2k',['R8']],
+ [2.2e3,'2,2k',['R3','R31*']],[4.7e3,'4,7k',['R17']],[6.8e3,'6,8k',['R4','R16']],
+ [1e4,'10k',['R12','R24','R30*','R5b*']],[1.5e4,'15k',['R7']],[2.2e4,'22k',['R22*','R5a*']],
+ [3.3e4,'33k',['R18']],[4.7e4,'47k',['R23']],[9.1e4,'91k',['R19']],[1e5,'100k',['R10','R11','R13']],
+ [1.2e5,'120k',['R15','R20*']],[1.5e5,'150k',['R14']],[4.7e5,'470k',['R21']],[1e6,'1M',['R6']]];
+const SER={R31:'R22 + R31 = 22k + 2,2k',R22:'R22 + R31 = 22k + 2,2k',R30:'R20 + R30 = 120k + 10k',R20:'R20 + R30 = 120k + 10k',R5a:'R5 = 22k + 10k seri',R5b:'R5 = 22k + 10k seri'};
+const K=[['R32','0 Ω köprü (tel ya da 0 Ω direnç)'],['R33','0,8 mm tel köprü']];
+const COL=['#000','#7b4a12','#d62828','#f77f00','#f6c90e','#2b9348','#1d4ed8','#7b2cbf','#8d8d8d','#fff'];
+const CN=['siyah','kahve','kırmızı','turuncu','sarı','yeşil','mavi','mor','gri','beyaz'];
+const GOLD='#c9a227',SILV='#c0c0c0';
+function code(v,n){let e=Math.floor(Math.log10(v)+1e-9)-(n-1);let m=Math.round(v/10**e);if(String(m).length>n){m=Math.round(m/10);e++}
+ const d=String(m).padStart(n,'0').split('').map(Number);
+ const mc=e===-1?[GOLD,'altın']:e===-2?[SILV,'gümüş']:[COL[e],CN[e]];
+ const tol=n===2?[GOLD,'altın']:[COL[1],'kahve'];
+ return [...d.map(i=>[COL[i],CN[i]]),mc,tol]}
+function svg(b){const w=14+b.length*12+10;let s=`<svg width="${w}" height="20" viewBox="0 0 ${w} 20" aria-hidden="true"><line x1="0" y1="10" x2="${w}" y2="10" stroke="#999" stroke-width="2"/><rect x="5" y="2" width="${w-10}" height="16" rx="6" fill="var(--body)"/>`;
+ b.forEach((c,i)=>{const x=i===b.length-1?w-16:12+i*11;s+=`<rect x="${x}" y="2" width="6" height="16" fill="${c[0]}" stroke="rgba(0,0,0,.25)" stroke-width=".5"/>`});return s+'</svg>'}
+const KEY='e11_direnc_elimde_v1';let st=JSON.parse(localStorage.getItem(KEY)||'{}');let onlyMiss=false;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const $=id=>document.getElementById(id);
+function render(){let ok=0,miss=[];
+ $('tb').innerHTML=R.map(([v,lbl,refs],i)=>{const need=refs.length,have=st[lbl]||0;const done=have>=need;if(done)ok++;else miss.push(`${lbl} ×${need-have}`);
+  if(onlyMiss&&done)return'';
+  const rs=refs.map(r=>r.endsWith('*')?`<em title="${SER[r.slice(0,-1)]}">${r.slice(0,-1)}</em>`:r).join(', ');
+  const b4=code(v,2),b5=code(v,3);
+  return `<tr class="${done?'done':have?'part':''}"><td><div class="v">${lbl}</div><div class="refs">${rs}</div></td>
+  <td><div class="bands"><div class="band">${svg(b4)}${b4.map(c=>c[1]).join('-')}</div><div class="band">${svg(b5)}${b5.map(c=>c[1]).join('-')}</div></div></td>
+  <td class="need">${need}</td>
+  <td><span class="step"><button data-k="${lbl}" data-d="-1" aria-label="${lbl} azalt">−</button><output>${have}</output><button data-k="${lbl}" data-d="1" aria-label="${lbl} artır">+</button><button data-k="${lbl}" data-set="${need}" style="font-size:14px;min-width:64px">yeter</button></span></td>
+  <td class="st ${done?'ok':'bad'}">${done?'✓ tamam':have?`${need-have} eksik`:'yok'}</td></tr>`}).join('');
+ $('tb2').innerHTML=K.map(([r,t])=>{const d=!!st['k_'+r];if(onlyMiss&&d)return'';if(!d)miss.push(r);return `<tr class="${d?'done':''}"><td style="width:90px"><div class="v">${r}</div></td><td>${t}</td><td><button data-kk="${r}" aria-pressed="${d}">${d?'✓ hazır':'hazır işaretle'}</button></td></tr>`}).join('');
+ const tot=R.length+K.length,okAll=ok+K.filter(([r])=>st['k_'+r]).length;
+ $('pt').textContent=`${okAll} / ${tot} kalem`;$('pb').style.width=(okAll/tot*100)+'%';
+ const m=$('miss');m.className='miss'+(miss.length?'':' ok');
+ m.innerHTML=miss.length?`<b>Alınacak / eksik:</b> ${miss.join(' · ')}`:'<b>✓ Bütün dirençler ve köprüler tamam.</b>';
+ const total=R.reduce((a,r)=>a+r[2].length,0);m.innerHTML+=`<div class="refs" style="margin-top:4px">Toplam ${total} direnç, ${R.length} farklı değer.</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){const k=b.dataset.k;if(b.dataset.set)st[k]=+b.dataset.set;else st[k]=Math.max(0,(st[k]||0)+ +b.dataset.d);save();render()}
+ else if(b.dataset.kk){const k='k_'+b.dataset.kk;st[k]=!st[k];save();render()}
+ else if(b.id==='fAll'||b.id==='fMiss'){onlyMiss=b.id==='fMiss';$('fAll').setAttribute('aria-pressed',!onlyMiss);$('fMiss').setAttribute('aria-pressed',onlyMiss);render()}
+ else if(b.id==='reset'&&confirm('Bütün işaretler silinsin mi?')){st={};save();render()}});
+render();
+</script>
+</body>
+</html>

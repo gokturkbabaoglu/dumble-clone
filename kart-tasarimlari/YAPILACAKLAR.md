@@ -1,5 +1,15 @@
 # Yapılacaklar — kullanıcı kararları (2026-11-28, son güncelleme 2026-12-08)
 
+## BASILAN E11'DE ÇIKAN SORUNLAR (kullanıcı, 2026-12-10) — sonraki revizyonda düzelt
+Kullanıcı bütün parçaların ölçülerini 9 Kasım'da vermişti (bulut oturumu, kaydı bu bilgisayarda yok); ölçüler kartlara geçmemiş. Hata Claude'da.
+- [ ] **F1 sigorta yuvası ayak izi yanlış.** Kartta 10 mm bacak aralığı / 23×9 gövde / 1,3 delik (v2 `params.py`, 09.11, kaynak yazılmamış). Gerçek yuvaya uymuyor.
+  Geçici çözüm (kullanıcı): **F1 ile D1 yer değiştirir.** Seri hat TB1+ → F1 → anahtar (P4/P5) → D1 → +12 V; değişince TB1+ → diyot → anahtar → sigorta → +12 V, koruma aynen çalışır.
+  Sigorta → D1 delikleri (15,24 mm, 1,6 mm delik), yön fark etmez. Diyot → F1 delikleri (10 mm): **anot (bantsız) TB1 tarafındaki üst deliğe (F1.1, y 63,8), katot (bantlı) alttaki deliğe (F1.2, y 73,8, anahtara giden)**. 1N5822 gövdesi uzun: gerekirse dik tak. Ters takılırsa amfi hiç akım almaz (zarar yok, ses yok).
+- [ ] **J1 giriş jakı ayak izi yanlış** (basılı kartta oturmuyor; muhtemelen bacaklar sağ/sol kaçık). Şimdilik panel tipi jak + kablo.
+- [ ] **J2 kulaklık jakı:** bacaklar 1,6 mm deliklere geniş. **R ile RN pedleri arası 0,29 mm** (kural 0,8). RN hiçbir yere bağlı değil → birleşirse sorun yok; RN bacağı lehimlenmeyebilir/kesilebilir. Lehimlemeden önce RN deliğine giren bacağın S ve TN ile sürekliliği OLMADIĞINI ölç (J2 bacakları gerçek parçada hiç ölçülmedi).
+- [ ] **Önceki deneme kartı:** delerken Claude bir kondansatörün yerini yanlış işaretledi ve "olur" dedi; kart öyle kaldı, bir direnç kondansatörün altından geçiyor. Hangi C ve R olduğu kullanıcıya sorulacak; yeni kartta ikisinin ayrı durduğu kontrol edilecek.
+- [ ] **Parça ölçülerini yeniden al ve depoya yaz** (ör. `kart-tasarimlari/PARCA_OLCULERI.md`): en az F1 yuvası, J1, J2. Üretimden önce her özel ayak izinin kaynağı listelenecek (kullanıcı ölçümü / datasheet / TAHMİN); tahmin olan her ölçü kullanıcıya onaylatılacak.
+
 ## EN GÜNCEL (2026-12-08)
 **Tam açıklama (tek belge):** `DURUM_2026-12-08_URETIM_ONCESI.md`.
 **Üretim adayı: E11 = v2.5.5** (`../guncel/1_v2.5.5_E11_…`; E9 + vida delikleri + easter egg; DRC 0/0; lazer dosyaları hazır, flaşta, 178 × 98,2 mm).

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amfi kartı lehim haritası</title>
+<meta name="claude:search" content="Lehim haritası: tek yüzlü bir gitar amfisi kartının parça tarafı ve bakır tarafı çizimi, her parçanın üstünde değeri ve adı yazıyor. Lehimleme sırasına göre gruplanmış bir kontrol listesiyle parça işaretlenir, aynı değerdeki parçalar kartta vurgulanır. Direnç renk kodları, kondansatör kodları ve kutup uyarıları var. Montaj resmi, serigrafi yerine geçen yerleşim planı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atölye tezgâhı, kısa ve net; lehim yaparken tek bakışta okunur
+   IDEA: fabrikanın montaj resmi (assembly drawing) — serigrafinin kâğıttaki karşılığı
+   PICTURE: kartın kendisi, gerçek ölçüde çizilmiş; her parçada değer büyük, adı küçük
+   COLOUR and TYPE: beyaz kâğıt, mürekkep siyahı, bakır turuncusu vurgu; parça türü renkleri soluk; Archivo (dar kesim etiketler)
+   LAYOUT: solda büyük kart, sağda lehim sırası listesi; dar ekranda alt alta */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14161a);--ink:light-dark(#15171c,#eceae6);--mute:light-dark(#5d6168,#a4a7ad);
+--line:light-dark(#dfe1e5,#2d3138);--card:light-dark(#f6f6f4,#1c1f24);
+--cu:#c8733a;--cuDim:light-dark(rgba(200,115,58,.16),rgba(200,115,58,.22));
+--fr4:light-dark(#fbf8ef,#22231f);--pad:light-dark(#b9bcc2,#6a6f78);--hole:light-dark(#ffffff,#14161a);
+--ok:#2f8f4e;--hl:#e8590c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(3vw,14px) 8px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0;font-weight:750;font-stretch:85%;text-wrap:balance}
+.sub{color:var(--mute);margin:4px 0 0;font-size:15px}
+.prog{display:flex;align-items:center;gap:10px;font-weight:650;font-variant-numeric:tabular-nums}
+.bar{width:160px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+main{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:0 22px;padding:0 max(3vw,14px) 40px;align-items:start}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:8px}
+@media(max-width:1100px){.stage{position:static}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}
+button,.seg label{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,.seg input:focus-visible+span,.chip:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg label{border:0;border-radius:0;display:flex;align-items:center;padding:0}
+.seg input{position:absolute;opacity:0}.seg span{padding:0 14px;line-height:40px}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.hint{color:var(--mute);font-size:14px}
+.fig{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;touch-action:none;aspect-ratio:182/103}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.fig svg.drag{cursor:grabbing}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:7px;font-size:14px;line-height:1.35;max-width:260px;display:none;z-index:2}
+#tip b{font-size:17px}
+.info{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);min-height:64px}
+.info h3{margin:0 0 2px;font-size:20px}.info p{margin:2px 0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{width:14px;height:10px;border-radius:2px;display:inline-block}
+aside h2{font-size:22px;margin:14px 0 6px;line-height:1.1}
+.step{border-top:1px solid var(--line);padding:10px 0 8px}
+.step h4{margin:0;font-size:16px;display:flex;gap:8px;align-items:baseline}.step h4 small{color:var(--mute);font-weight:400;font-size:14px}
+.step .why{font-size:14px;color:var(--mute);margin:2px 0 6px}
+.grp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 10px;padding:7px 8px;border-radius:8px;cursor:pointer;align-items:start}
+.grp:hover{background:var(--card)}.grp.on{background:light-dark(#fff1e6,#3a2416);box-shadow:inset 3px 0 0 var(--hl)}
+.v{font-weight:750;font-size:18px;line-height:1.15;white-space:nowrap}
+.code{font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
+.bands{display:flex;gap:2px;margin-top:4px;align-items:center}.bands i{width:9px;height:16px;border-radius:2px;border:1px solid light-dark(rgba(0,0,0,.35),rgba(255,255,255,.4))}
+.bands em{font-style:normal;font-size:11px;color:var(--mute);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:32px;min-width:44px;padding:0 9px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip.done{background:var(--ok);border-color:var(--ok);color:#fff;text-decoration:line-through}
+.notes{padding:6px max(3vw,14px) 48px;max-width:1240px}
+.notes h2{font-size:26px;margin:18px 0 8px}
+.ncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.note{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.note h3{margin:0 0 4px;font-size:17px}.note p{margin:4px 0;font-size:15px}
+.note.warn{border-color:var(--hl);box-shadow:inset 4px 0 0 var(--hl)}
+.dec{margin:10px 0 4px;padding:12px;border-radius:10px;border:1.5px solid var(--hl);background:light-dark(#fff8f2,#24190f)}
+.dec h2{margin:0 0 4px;font-size:19px}
+.dec input{font:inherit;font-size:20px;font-weight:700;width:100%;min-height:46px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);letter-spacing:.04em}
+.dec input:focus-visible{outline:3px solid var(--hl);outline-offset:1px}
+.dec .ex{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.dec .ex button{min-height:30px;font-size:13px;padding:0 8px;border-radius:14px}
+.res{margin-top:8px;font-size:15px}
+.res .hit{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;min-height:0;line-height:1.35;border-radius:8px;background:var(--bg)}
+.res .hit b{font-size:19px}.res .hit.on{box-shadow:inset 3px 0 0 var(--hl);background:light-dark(#fff1e6,#3a2416)}
+.res .how{color:var(--mute);font-size:13.5px;margin:2px 0}
+.res .bad{color:var(--hl);font-weight:650}
+.kod{font-weight:800;font-size:14.5px;color:var(--ink);background:light-dark(#fff1e6,#3a2416);border-radius:4px;padding:0 5px;margin-right:4px}
+.alt{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.alt span{font-size:12.5px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--mute);white-space:nowrap}
+.ktab{overflow-x:auto;margin-bottom:6px}
+.ktab table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.ktab th,.ktab td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.ktab th{font-size:13px;color:var(--mute);font-weight:600}
+.ktab td.v{font-weight:800;font-size:17px;white-space:nowrap}
+.ktab td.k{font-weight:800;font-size:19px;color:var(--hl);white-space:nowrap}
+.ktab tr{cursor:pointer}.ktab tr:hover td{background:var(--card)}
+.legendk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px 16px;font-size:14.5px;margin:8px 0 4px}
+.legendk div{border-left:3px solid var(--hl);padding-left:8px}
+footer{color:var(--mute);font-size:13px;padding:0 max(3vw,14px) 30px}
+/* SVG */
+.p .body{stroke-width:.25;vector-effect:non-scaling-stroke}
+.p .tint{opacity:.55}
+.p text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--fr4);stroke-width:.45;stroke-linejoin:round}
+.p .val{font-weight:800;font-stretch:72%;fill:var(--ink)}
+.p .ref{font-weight:500;fill:var(--mute)}
+.p .mark{font-weight:800;fill:var(--hl);font-stretch:80%}
+.pad{fill:var(--pad)}.hole{fill:var(--hole)}
+svg.dim .p:not(.hl){opacity:.22}
+.p.hl .body{stroke:var(--hl)!important;stroke-width:.6}
+.p.done .tint{fill:var(--ok)!important;opacity:.35}
+.p.done .val{fill:var(--ok)}
+.p{cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.p.hl .tint{animation:pulse 1.2s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.95}}
+@media print{.tools,.hint,aside .chip{display:none}main{display:block}.stage{position:static}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Amfi kartı lehim haritası (E11)</h1>
+<p class="sub">Kartta serigrafi yok: değerler ve parça adları bu çizimde. Bir değere tıkla, kartta yanıp sönsün; lehimlediğin parçanın adına bas, yeşile dönsün.</p></div>
+<div class="prog"><span id="cnt">0 / 0</span><div class="bar"><i id="pbar"></i></div></div>
+</header>
+<main>
+<section class="stage">
+<div class="tools">
+<div class="seg" role="radiogroup" aria-label="Görünüm">
+<label><input type="radio" name="side" value="top" checked><span>Parça tarafı</span></label>
+<label><input type="radio" name="side" value="cu"><span>Bakır tarafı (aynalı)</span></label>
+</div>
+<button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button><button id="zfit">Sığdır</button>
+<button id="clr">Vurguyu kaldır</button>
+<span class="hint">Tekerlek / iki parmak: yakınlaştır, sürükle: kaydır</span>
+</div>
+<div class="fig" id="fig"><svg id="pcb" xmlns="http://www.w3.org/2000/svg"></svg><div id="tip"></div></div>
+<div class="info" id="info"><p class="hint">Karttaki bir parçaya ya da listedeki bir değere tıkla.</p></div>
+<div class="legend" id="legend"></div>
+</section>
+<aside><div class="dec"><h2>Kapasitörün üstünde ne yazıyor?</h2>
+<p class="hint" style="margin:0 0 6px">Gördüğün yazıyı olduğu gibi yaz; hangi değer olduğunu ve karttaki yerini göstereyim.</p>
+<input id="kod" autocomplete="off" spellcheck="false" placeholder="ör. 104J, 2A473K, 3n3, .047, 2200µF 25V" aria-label="Kapasitör üzerindeki yazı">
+<div class="ex" id="ex"></div><div class="res" id="res" aria-live="polite"></div></div>
+<h2>Lehim sırası</h2><p class="hint" style="margin:0 0 6px">Alçaktan yükseğe: kart ters çevrildiğinde parçalar düşmesin. Adına basınca lehimlendi olarak işaretlenir (bu tarayıcıda saklanır).</p><div id="steps"></div>
+<button id="reset" style="margin-top:12px">İşaretleri sıfırla</button></aside>
+</main>
+<section class="notes" id="kodlar">
+<h2>Kapasitör kod tablosu</h2>
+<p class="hint" style="margin:0 0 6px">Aynı kondansatör üreticiye göre farklı yazılır. Satıra tıkla, kartta yansın.</p>
+<div class="legendk">
+<div><b>3 rakam (104, 473, 221):</b> ilk iki rakam sayı, üçüncü kaç sıfır eklenecek. Sonuç pF. 473 → 47 000 pF = 47 nF.</div>
+<div><b>Harf ondalık virgülü (3n3, 4µ7, n47, µ1):</b> harfin yeri virgül, harf birim. 3n3 = 3,3 nF · n47 = 0,47 nF = 470 pF · µ1 = 0,1 µF.</div>
+<div><b>Birimsiz ondalık (.1, 0.047, ,022):</b> film kondansatörde µF demek. .047 = 0,047 µF = 47 nF.</div>
+<div><b>Yok say:</b> sondaki J / K / M (tolerans: %5 / %10 / %20), baştaki 2A / 1H / 2E / 2J (voltaj: 100 / 50 / 250 / 630 V), 63V, 100V, /100, MKT, MKS. 2A104J = 104.</div>
+<div><b>Birimler:</b> 1 µF = 1000 nF · 1 nF = 1000 pF. MFD = µF (eski elkolarda). u = µ.</div>
+<div><b>Elko:</b> değer ve voltaj açık yazar (2200µF 25V). Voltajı 16 V ya da üstü olsun; 25 V en rahatı.</div>
+</div>
+<div class="ktab" id="ktab"></div>
+</section>
+<section class="notes">
+<h2>Takmadan önce bak</h2>
+<div class="ncols" id="notes"></div>
+</section>
+<footer id="foot"></footer>
+<script>
+const D=/*DATA*/null;
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={
+kopru:{n:'Tel köprü (0 Ω)',c:'#8d99a6'},direnc:{n:'Direnç',c:'#d9a441'},diyot:{n:'Diyot',c:'#6b6f76'},
+entegre:{n:'Entegre (soket)',c:'#4a5160'},seramik:{n:'Seramik kondansatör',c:'#e0a03a'},film:{n:'Film kondansatör',c:'#3f7fc4'},
+trimpot:{n:'Trimpot',c:'#3d8fa0'},transistor:{n:'JFET',c:'#4a5160'},elko:{n:'Elektrolitik kondansatör',c:'#7a56b8'},
+sigorta:{n:'Sigorta yuvası',c:'#b04a4a'},klemens:{n:'Klemens',c:'#2f8f4e'},guc:{n:'Güç entegresi',c:'#4a5160'},
+pot:{n:'Potansiyometre',c:'#a0703d'},jak:{n:'Jak',c:'#566070'},led:{n:'LED',c:'#d23c3c'},tel:{n:'Kablo noktası',c:'#c8733a'},vida:{n:'Vida deliği',c:'#9aa0a8'}};
+const STEPS=[
+{t:'Tel köprüler',c:['kopru'],w:'R32 ve R33 kartın üstünden giden atlamalar. R33 hoparlör yolunda: 0,8 mm kalın tel kullan.'},
+{t:'Dirençler',c:['direnc'],w:'Hepsi 1/4 W. Renk kodu emin değilse multimetreyle ölç.'},
+{t:'Diyot',c:['diyot'],w:'Gövdedeki bant (katot) çizimdeki K tarafına. Isınır: karttan 2–3 mm yukarıda lehimle.'},
+{t:'Entegre soketi',c:['entegre'],w:'Önce soketi lehimle, LM386\'yı en sonda tak. Çentik çizimdeki 1 numaralı bacak tarafına.'},
+{t:'Seramik kondansatörler',c:['seramik'],w:'Kutupsuz, yön önemli değil. Turuncu/sarı küçük disk. Kodu emin değilsen yukarıdaki kutuya yaz.'},
+{t:'Film kondansatörler',c:['film'],w:'Kutupsuz. Kutu (MKT) ya da yeşil yassı (mylar). Kalın turuncu yazı ana kod; altındakiler aynı değerin başka yazılışları.'},
+{t:'Trimpot ve JFET',c:['trimpot','transistor'],w:'Q1\'i takmadan önce bacaklarını ölç (aşağıdaki not).'},
+{t:'Elektrolitik kondansatörler',c:['elko'],w:'Kutuplu. Uzun bacak +, gövdedeki şeritli taraf −. Çizimde + işaretli ped.'},
+{t:'Sigorta yuvası ve klemensler',c:['sigorta','klemens'],w:'Klemenslerin kablo ağzı kart kenarına baksın. Sigorta T (gecikmeli) 1 A.'},
+{t:'Güç entegresi',c:['guc'],w:'TDA2003: önce soğutucuyla prova et. Bakır tarafa U2.5 ile U2.3 arasına ek 100 nF.'},
+{t:'Ön panel: potlar, jaklar, LED',c:['pot','jak','led'],w:'Kart kenarına dizili. Ön paneli takıp hizaladıktan sonra lehimle.'},
+{t:'Kablolar',c:['tel'],w:'P1–P3 SW1 anahtarına (B, orta, A), P4–P5 güç anahtarına.'}];
+/* Değer -> ana kod + başka yazılışlar (yalnız kutupsuzlar; elkolar aşağıda üretiliyor) */
+const CAPV={
+'100n':{k:'104',a:['104J','104K','2A104J','0.1','.1','0,1','µ1','u1','100n','100nF','0.1/100']},
+'47n':{k:'473',a:['473J','473K','2A473J','.047','0.047','47n','47nJ','u047']},
+'22n':{k:'223',a:['223J','223K','2A223J','.022','0.022','22n','22nJ']},
+'3.3n':{k:'332',a:['332J','332K','2A332J','3n3','3.3n','.0033','3300','3300p']},
+'470p':{k:'471',a:['471K','471J','470','n47','470p','470pF']},
+'220p':{k:'221',a:['221K','221J','220','n22','220p','220pF']},
+'33p':{k:'33',a:['330','33J','33K','33p','33pF']}};
+const elkoAlt=v=>{const n=v.replace('µ','');const o=[n+'µF',n+'uF',n+' MFD'];if(n.includes('.'))o.push(n.replace('.','µ'));if(n==='1')o.push('1µ0','1u0');return o};
+const elkoD=p=>{const m=/_D([\d.]+)mm/.exec(p.lib);return m?String(+m[1]).replace('.',','):''};
+const isCap=p=>['film','seramik','elko'].includes(p.cat);
+const capF=v=>{const m=/^([\d.]+)\s*([pnuµ])/.exec(v);return m?+m[1]*{p:1e-12,n:1e-9,u:1e-6,'µ':1e-6}[m[2]]:null};
+const fmtF=f=>{const u=f>=1e-6*.999?['µF',1e-6]:f>=1e-9*.999?['nF',1e-9]:['pF',1e-12];return String(+(f/u[1]).toPrecision(3)).replace('.',',')+' '+u[0]};
+const COL=['#000','#7b4a12','#d22','#f07d00','#f5d000','#2a9d3a','#2563eb','#8b3fc7','#8a8a8a','#fff'];
+const parseR=v=>{const m=/^([\d.]+)\s*([kKM]?)/.exec(v);if(!m)return null;return +m[1]*({k:1e3,K:1e3,M:1e6}[m[2]]||1)};
+function bands(v,n){let x=parseR(v);if(!x)return'';const sig=n===4?2:3;let e=Math.floor(Math.log10(x))-(sig-1);let m=Math.round(x/10**e);if(m>=10**sig){m/=10;e++}
+const d=String(m).padStart(sig,'0').split('').map(Number);const mul=e===-1?'#c9a227':e===-2?'#c0c0c0':COL[e];
+return [...d.map(i=>COL[i]),mul,n===4?'#c9a227':'#7b4a12']}
+const bandHTML=(v,n)=>{const b=bands(v,n);return b?`<div class="bands">${b.map((c,i)=>`<i style="background:${c};${i===b.length-1?'margin-left:5px':''}"></i>`).join('')}<em>${n} bant</em></div>`:''};
+const fmtV=(p)=>{let v=p.val;if(p.cat==='direnc')v=v.replace('.',',')+(/[kM]$/.test(v)?'':' ')+'Ω';else if(['film','seramik','elko'].includes(p.cat))v=v.replace('.',',')+'F';return v.replace(/(\d)([kM])Ω/,'$1 $2Ω')};
+const P=D.parts.filter(p=>p.cat!=='vida');const byRef=Object.fromEntries(D.parts.map(p=>[p.ref,p]));
+const nat=(a,b)=>a.localeCompare(b,'tr',{numeric:true});
+let KEY='lehim-e11-v1',done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+/* --- kutup ve bacak işaretleri --- */
+function marks(p){const o=[];const pd=p.pads;const at=(n)=>pd.find(q=>q.n===n);
+const lab=(q,t,dx=0,dy=0)=>q&&o.push({x:q.x+dx,y:q.y+dy,t});
+const off=(q,s=2.9)=>{const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy)||1;return[dx/l*s,dy/l*s]};
+if(p.cat==='elko'){const q=at('1');const[a,b]=pd.length>1?(()=>{const o2=pd[1];const dx=q.x-o2.x,dy=q.y-o2.y,l=Math.hypot(dx,dy);return[dx/l*2.9,dy/l*2.9]})():[0,-3];lab(q,'+',a,b)}
+if(p.cat==='diyot'||p.cat==='led'){const q=at('1'),r=pd[1];const dx=q.x-r.x,dy=q.y-r.y,l=Math.hypot(dx,dy);lab(q,'K',dx/l*3.2,dy/l*3.2)}
+if(p.cat==='transistor'){const a=pd[0],b=pd[pd.length-1],ux=b.x-a.x,uy=b.y-a.y,l=Math.hypot(ux,uy);pd.forEach(q=>{const t=(q.net.match(/-(G|S|D)\)$/)||[])[1]||q.n;lab(q,t,uy/l*2.6,-ux/l*2.6-.3)})}
+if(p.cat==='entegre')pd.forEach(q=>lab(q,q.n,0,0));
+if(p.cat==='guc')pd.forEach(q=>lab(q,q.n,0,0));
+if(p.cat==='jak'&&p.ref==='J1')pd.forEach(q=>lab(q,q.n,0,-3));
+return o}
+/* --- SVG çizimi --- */
+const svg=$('#pcb');const[vx,vy,vw,vh]=D.view;const M=3;const cx=vx+vw/2;
+let side='top',vb=[vx-M,vy-M,vw+2*M,vh+2*M];const fit=vb.slice();
+function partSVG(p,mir){const c=CAT[p.cat]||CAT.vida;const closed=p.fab.filter(f=>/Z$/.test(f[0]));
+let tint=closed.length?closed.map(f=>`<path class="tint" d="${f[0]}" fill="${c.c}"/>`).join(''):`<rect class="tint" x="${p.bb[0]+.4}" y="${p.bb[1]+.4}" width="${Math.max(p.bb[2]-.8,.5)}" height="${Math.max(p.bb[3]-.8,.5)}" rx="1" fill="${c.c}"/>`;
+const body=p.fab.map(f=>`<path class="body" d="${f[0]}" fill="none" stroke="${c.c}"/>`).join('');
+const pads=p.pads.map(q=>`<path class="pad" d="${q.d}"/>${q.dr?`<circle class="hole" cx="${q.x}" cy="${q.y}" r="${q.dr/2}"/>`:''}`).join('');
+return `<g transform="${mir}">${mir&&side==='cu'?'':tint}${body}${pads}</g>`}
+function labelSVG(p){const X=x=>side==='cu'?2*cx-x:x;let[bx,by,bw,bh]=p.bb;let lx=X(bx+bw/2),ly=by+bh/2;
+const vert=bh>bw*1.4;const small=Math.min(bw,bh)<4.5;let vs=p.cat==='tel'||p.cat==='vida'?1.6:Math.min(2.6,Math.max(1.5,(vert?bw:bh)*.42));if(['pot','jak','klemens','sigorta','elko','guc'].includes(p.cat))vs=Math.min(3.4,vs+.6);
+let rs=vs*.62,ry=vs*.15+rs*1.15;const val=p.cat==='tel'?p.val:fmtV(p);const rot=vert?`rotate(-90 ${lx} ${ly})`:'';
+if(['direnc','kopru','film','seramik'].includes(p.cat)){const sh=vert?bw:bh;vs=Math.min(2.5,Math.max(1.7,(sh-1)*.85));rs=1.35;ry=sh/2+rs*.95}
+if(p.cat==='transistor'){const[a,b]=[p.pads[0],p.pads[p.pads.length-1]];const ux=b.x-a.x,uy=b.y-a.y,l=Math.hypot(ux,uy);lx=X(p.pads[1].x-uy/l*4.2);ly=p.pads[1].y+ux/l*4.2}
+let t=`<g transform="${rot}"><text class="val" x="${lx}" y="${ly+vs*.35}" font-size="${vs}" text-anchor="middle">${esc(val)}</text><text class="ref" x="${lx}" y="${ly+vs*.35+ry-vs*.2}" font-size="${rs}" text-anchor="middle">${esc(p.ref)}${CAPV[p.val]?' · '+esc(CAPV[p.val].k):''}</text></g>`;
+if(p.cat==='vida')t=`<text class="ref" x="${lx}" y="${ly+3.6}" font-size="1.4" text-anchor="middle">${p.ref}</text>`;
+t+=marks(p).map(m=>`<text class="mark" x="${X(m.x)}" y="${m.y+.6}" font-size="${p.cat==='entegre'||p.cat==='guc'?1.5:2.3}" text-anchor="middle"${p.cat==='entegre'||p.cat==='guc'?' style="fill:var(--ink);stroke:var(--pad)"':''}>${esc(m.t)}</text>`).join('');return t}
+function draw(){const mir=side==='cu'?`translate(${2*cx} 0) scale(-1 1)`:'';const top=side==='top';
+const tr=Object.entries(D.tracks).map(([w,d])=>`<path d="${d}" fill="none" stroke="${top?'var(--cuDim)':'var(--cu)'}" stroke-width="${w}" stroke-linecap="round"/>`).join('');
+let s=`<rect x="${vb[0]-500}" y="${vb[1]-500}" width="2000" height="2000" fill="var(--card)"/>
+<g transform="${mir}"><path d="${D.edge}" fill="var(--fr4)" stroke="var(--ink)" stroke-width=".35"/>
+<path d="${D.copper}" fill="${top?'var(--cuDim)':'var(--cu)'}" fill-rule="evenodd"${top?'':' opacity=".85"'}/>${tr}</g>`;
+s+=D.parts.map(p=>`<g class="p ${p.cat}${done[p.ref]?' done':''}" data-ref="${p.ref}">${partSVG(p,mir)}${labelSVG(p)}</g>`).join('');
+svg.innerHTML=s;setVB();applyHL()}
+const setVB=()=>svg.setAttribute('viewBox',vb.join(' '));
+/* --- yakınlaştır / kaydır --- */
+function zoom(f,px=.5,py=.5){const nw=Math.min(fit[2]*1.2,Math.max(12,vb[2]*f)),k=nw/vb[2];vb=[vb[0]+(vb[2]-nw)*px,vb[1]+(vb[3]-vb[3]*k)*py,nw,vb[3]*k];setVB()}
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY>0?1.15:1/1.15,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false});
+const ptr=new Map();let moved=0,pinch0=0;
+svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(ptr.size===2){const[a,b]=[...ptr.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}svg.classList.add('drag')});
+svg.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o){hover(e);return}const r=svg.getBoundingClientRect();
+if(ptr.size===2){o.x=e.clientX;o.y=e.clientY;const[a,b]=[...ptr.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0){zoom(pinch0/d,((a.x+b.x)/2-r.left)/r.width,((a.y+b.y)/2-r.top)/r.height);moved+=5}pinch0=d;return}
+const dx=e.clientX-o.x,dy=e.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);const s=vb[2]/r.width;vb[0]-=dx*s;vb[1]-=dy*s;o.x=e.clientX;o.y=e.clientY;setVB()});
+const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch0=0;if(!ptr.size)svg.classList.remove('drag')};
+svg.addEventListener('pointerup',e=>{up(e);if(moved<6){const g=document.elementFromPoint(e.clientX,e.clientY)?.closest('.p');if(g)select(g.dataset.ref,true)}});
+svg.addEventListener('pointercancel',up);
+$('#zin').onclick=()=>zoom(1/1.4);$('#zout').onclick=()=>zoom(1.4);$('#zfit').onclick=()=>{vb=fit.slice();setVB()};
+/* --- ipucu --- */
+const tip=$('#tip');
+function hover(e){const g=e.target.closest&&e.target.closest('.p');if(!g){tip.style.display='none';return}const p=byRef[g.dataset.ref];const r=$('#fig').getBoundingClientRect();
+tip.innerHTML=`<b>${esc(fmtV(p))}</b> ${esc(p.ref)}<br>${esc((CAT[p.cat]||{}).n||'')}${done[p.ref]?' · lehimlendi':''}`;tip.style.display='block';
+const x=e.clientX-r.left+14,y=e.clientY-r.top+14;tip.style.left=Math.min(x,r.width-tip.offsetWidth-6)+'px';tip.style.top=Math.min(y,r.height-tip.offsetHeight-6)+'px'}
+svg.addEventListener('pointerleave',()=>tip.style.display='none');
+/* --- gruplar ve liste --- */
+const gkey=p=>p.cat+'|'+p.val;const groups={};P.forEach(p=>(groups[gkey(p)]??=[]).push(p));
+let hlKey=null;
+const isHL=k=>Array.isArray(hlKey)?hlKey.includes(k):hlKey===k;
+function applyHL(){svg.classList.toggle('dim',!!hlKey&&(!Array.isArray(hlKey)||hlKey.length>0));svg.querySelectorAll('.p').forEach(g=>{const p=byRef[g.dataset.ref];g.classList.toggle('hl',!!hlKey&&isHL(gkey(p)))});
+document.querySelectorAll('.grp').forEach(r=>r.classList.toggle('on',!!hlKey&&isHL(r.dataset.k)));document.querySelectorAll('.res .hit').forEach(r=>r.classList.toggle('on',!!hlKey&&isHL(r.dataset.k)))}
+function extra(p){const o=[];
+if(p.cat==='direnc')o.push(bandHTML(p.val,4),bandHTML(p.val,5));
+if(CAPV[p.val]){const c=CAPV[p.val];o.push(`<div class="code"><span class="kod">${esc(c.k)}</span>ya da:</div><div class="alt">${c.a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`)}
+if(p.cat==='elko')o.push(`<div class="code">Silindir, ⌀${elkoD(p)} mm yer · 16 V+ (25 V iyi)</div><div class="alt">${elkoAlt(p.val).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`);
+if(p.cat==='pot')o.push(`<div class="code">${esc(p.val==='B2.2K'?'B2K2 (2,2 kΩ lineer)':p.val.replace('B','')+'Ω lineer (B)')}</div>`);
+if(p.cat==='trimpot')o.push('<div class="code">3296W, üstünde 103</div>');
+if(p.cat==='sigorta')o.push('<div class="code">T (gecikmeli) 1 A, 5×20 mm</div>');
+return o.join('')}
+const vlabel=p=>p.cat==='tel'?'Kablo':p.cat==='pot'?p.val.split(' ').pop():p.cat==='jak'||p.cat==='klemens'?p.val:fmtV(p);
+function steps(){$('#steps').innerHTML=STEPS.map((s,i)=>{const ks=Object.keys(groups).filter(k=>s.c.includes(k.split('|')[0])).sort((a,b)=>{const pa=groups[a][0],pb=groups[b][0];return s.c.indexOf(pa.cat)-s.c.indexOf(pb.cat)||(parseR(pa.val)||0)-(parseR(pb.val)||0)});
+const n=ks.reduce((a,k)=>a+groups[k].length,0);
+return `<div class="step"><h4>${i+1}. ${s.t} <small>${n} parça</small></h4><p class="why">${esc(s.w)}</p>${ks.map(k=>{const g=groups[k].slice().sort((a,b)=>nat(a.ref,b.ref));const p=g[0];
+return `<div class="grp" data-k="${esc(k)}"><div><div class="v">${esc(vlabel(p))}</div>${extra(p)}</div><div class="chips">${g.map(q=>`<button class="chip${done[q.ref]?' done':''}" data-ref="${q.ref}" aria-pressed="${!!done[q.ref]}" title="${esc(q.cat==='tel'?q.val:'')}">${q.ref}</button>`).join('')}</div></div>`}).join('')}</div>`}).join('')}
+function count(){const n=P.filter(p=>done[p.ref]).length;$('#cnt').textContent=`${n} / ${P.length}`;$('#pbar').style.width=(100*n/P.length)+'%'}
+function toggle(ref){done[ref]=!done[ref];if(!done[ref])delete done[ref];save();
+document.querySelectorAll(`.chip[data-ref="${ref}"]`).forEach(c=>{c.classList.toggle('done',!!done[ref]);c.setAttribute('aria-pressed',!!done[ref])});
+svg.querySelector(`.p[data-ref="${ref}"]`)?.classList.toggle('done',!!done[ref]);count();if(curRef===ref)showInfo(ref)}
+let curRef=null;
+function showInfo(ref){curRef=ref;const p=byRef[ref];const g=groups[gkey(p)]||[p];
+const pads=p.pads.length<=8?p.pads.map(q=>`${esc(q.n)}: ${esc(q.net.replace(/^\//,'').replace(/^Net-\((.*)\)$/,'$1'))}`).join(' · '):'';
+$('#info').innerHTML=`<h3>${esc(p.ref)} · ${esc(p.cat==='tel'?p.val:fmtV(p))}</h3><p>${esc((CAT[p.cat]||{}).n||'')}${g.length>1?` · aynı değerden ${g.length} adet: ${g.map(q=>q.ref).sort(nat).join(', ')}`:''}</p>${pads?`<p class="hint">Pedler (ağ) ${pads}</p>`:''}${p.cat!=='vida'?`<button id="tg" style="margin-top:6px">${done[ref]?'İşareti kaldır':'Lehimlendi olarak işaretle'}</button>`:''}`;
+const b=$('#tg');if(b)b.onclick=()=>toggle(ref)}
+function select(ref,fromBoard){const p=byRef[ref];if(p.cat==='vida'){showInfo(ref);return}const k=gkey(p);hlKey=fromBoard&&hlKey===k&&curRef===ref?null:k;applyHL();showInfo(ref);
+if(fromBoard&&hlKey&&innerWidth>1100){document.querySelector(`.grp[data-k="${CSS.escape(k)}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+$('#steps').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){toggle(c.dataset.ref);return}const r=e.target.closest('.grp');if(r){hlKey=hlKey===r.dataset.k?null:r.dataset.k;applyHL();if(hlKey)showInfo(groups[hlKey][0].ref)}});
+$('#clr').onclick=()=>{hlKey=null;applyHL()};
+$('#reset').onclick=()=>{const b=$('#reset');if(b.dataset.ok){done={};save();steps();draw();count();b.textContent='İşaretleri sıfırla';delete b.dataset.ok}else{b.dataset.ok=1;b.textContent='Emin misin? Tekrar bas'}};
+document.querySelectorAll('input[name=side]').forEach(i=>i.onchange=()=>{side=i.value;draw()});
+$('#legend').innerHTML=[...new Set(P.map(p=>p.cat))].map(c=>`<span><i style="background:${CAT[c].c}"></i>${CAT[c].n}</span>`).join('')+'<span><i style="background:var(--hl)"></i>Kutup / bacak işareti</span>';
+/* --- kapasitör kodu çözücü --- */
+const CAPG=Object.keys(groups).map(k=>groups[k][0]).filter(isCap).map(p=>({k:gkey(p),p,f:capF(p.val)}));
+function cands(tok){const o=[];let m;
+if((m=/^(\d*)([PNU])(\d*)$/.exec(tok))&&(m[1]||m[3])){const f=parseFloat((m[1]||'0')+'.'+(m[3]||'0'))*{P:1e-12,N:1e-9,U:1e-6}[m[2]];
+o.push({f,t:'any',how:m[1]&&m[3]?`Harf virgül yerine: ${m[1]}${m[2].toLowerCase()}${m[3]} = ${m[1]},${m[3]} ${m[2]==='U'?'µ':m[2].toLowerCase()}F.`:!m[1]?`Baştaki harf "0," demek: ${m[2].toLowerCase()}${m[3]} = 0,${m[3]} ${m[2]==='U'?'µ':m[2].toLowerCase()}F.`:`Harf birim: ${m[1]} ${m[2]==='U'?'µ':m[2].toLowerCase()}F.`});return o}
+if((m=/^(\d*\.\d+|\d+\.)([PNU])$/.exec(tok))){const u=m[2]==='U'?'µ':m[2].toLowerCase();o.push({f:parseFloat(m[1])*{P:1e-12,N:1e-9,U:1e-6}[m[2]],t:'any',how:`${m[1].replace('.',',')} ${u}F.`});return o}
+if(/^(\d*\.\d+|\d+\.\d*)$/.test(tok)){const x=parseFloat(tok);o.push({f:x*1e-6,t:'any',how:`Birimsiz ondalık sayı µF demek: ${tok.replace('.',',')} µF.`});return o}
+if(/^\d{3}$/.test(tok)){const d3=+tok[2];const mul=d3===9?.1:d3===8?.01:10**d3;o.push({f:+tok.slice(0,2)*mul*1e-12,t:'kucuk',how:`3 rakamlı kod: ${tok.slice(0,2)} ve ${d3===0?'hiç sıfır yok':d3+' sıfır'} → ${+tok.slice(0,2)*mul} pF.`});
+if(d3===0)o.push({f:+tok*1e-12,t:'kucuk',how:`Bazı seramiklerde düz pF yazılır: ${tok} pF.`});
+o.push({f:+tok*1e-6,t:'elko',how:`Elkoysa düz µF: ${tok} µF.`});return o}
+if(/^\d{1,2}$/.test(tok)){o.push({f:+tok*1e-12,t:'kucuk',how:`Küçük seramikte düz pF: ${tok} pF.`});o.push({f:+tok*1e-6,t:'elko',how:`Elkoysa düz µF: ${tok} µF.`});return o}
+if(/^\d{4,}$/.test(tok)){o.push({f:+tok*1e-12,t:'kucuk',how:`Düz pF: ${tok} pF.`});o.push({f:+tok*1e-6,t:'elko',how:`Elkoysa düz µF: ${tok} µF.`});return o}
+return o}
+function decode(raw){let s=raw.toUpperCase().replace(/[µΜμ]/g,'U').replace(/,/g,'.').trim();if(!s)return null;
+const strip=[];
+s=s.replace(/(\d+(\.\d+)?)\s*(VDC|VAC|V)\b/g,(a)=>{strip.push(a.trim()+' (voltaj)');return ' '});
+s=s.replace(/\/\s*\d+/g,(a)=>{strip.push(a.trim()+' (voltaj)');return ' '});
+s=s.replace(/\b(MKT|MKS\d?|MKP|MPE|CBB\d*|PET|PP|X7R|NPO|NP0|C0G|Y5V|Z5U)\b/g,(a)=>{strip.push(a+' (tür adı)');return ' '});
+s=s.replace(/MMFD|UUF/g,'P').replace(/MFD|MF|UF/g,'U').replace(/NF/g,'N').replace(/PF/g,'P');
+for(let tok of s.split(/[\s\-]+/).filter(Boolean)){
+let m=/^([0-3][A-Z])(\d{3}.*)$/.exec(tok);if(m){strip.push(m[1]+' (voltaj kodu)');tok=m[2]}
+m=/^(.*[\dNUP])([JKMGZ])(\d*)$/.exec(tok);if(m&&/\d/.test(m[1])){strip.push(m[2]+' (tolerans)'+(m[3]?', '+m[3]+' (voltaj)':''));tok=m[1]}
+const c=cands(tok);if(c.length)return{c,strip,tok}}
+return{c:[],strip,tok:s}}
+const CATNAME={elko:'Elektrolitik (silindir, kutuplu)',film:'Film (kutu ya da yeşil yassı)',seramik:'Seramik (küçük disk)'};
+function runDec(){const r=decode($('#kod').value);const out=$('#res');if(!r){out.innerHTML='';hlKey=null;applyHL();return}
+const hits=[],seen=new Set();
+r.c.forEach(c=>CAPG.forEach(g=>{if(!g.f||Math.abs(g.f-c.f)>g.f*.002)return;if(c.t==='elko'&&g.p.cat!=='elko')return;if(c.t==='kucuk'&&g.p.cat==='elko')return;if(seen.has(g.k))return;seen.add(g.k);hits.push({g,c})}));
+let h='';
+if(hits.length){h+=hits.map(({g,c})=>{const refs=groups[g.k].map(q=>q.ref).sort(nat);return `<button class="hit" data-k="${esc(g.k)}"><b>${esc(fmtV(g.p))}</b> · ${esc(CATNAME[g.p.cat])}<br>Kartta: <b style="font-size:16px">${refs.join(', ')}</b><div class="how">${esc(c.how)}</div></button>`}).join('');
+if(hits.length>1)h+='<p class="how">Birden çok olasılık var: gövdeye bak. Silindirse elko, küçük diskse seramik.</p>';
+hlKey=hits.map(x=>x.g.k)}
+else if(r.c.length){h+=`<p class="bad">Bu kartta böyle bir değer yok.</p>${r.c.filter(c=>c.t!=='elko').map(c=>`<p class="how">${esc(c.how)} (${esc(fmtF(c.f))})</p>`).join('')}<p class="how">Başka bir kart için ya da yanlış okunmuş olabilir. Lupla tekrar bak; silik rakamlarda 1 ile 7, 3 ile 8 karışır.</p>`;hlKey=null}
+else{h+='<p class="bad">Okuyamadım.</p><p class="how">Sadece değer kısmını yaz: 104, 3n3, .047, 2200µ gibi.</p>';hlKey=null}
+if(r.strip.length)h+=`<p class="how">Yok saydığım kısım: ${esc(r.strip.join(' · '))}</p>`;
+out.innerHTML=h;applyHL()}
+$('#kod').addEventListener('input',runDec);
+$('#res').addEventListener('click',e=>{const b=e.target.closest('.hit');if(!b)return;hlKey=b.dataset.k;applyHL();showInfo(groups[b.dataset.k][0].ref)});
+$('#ex').innerHTML=['104J','2A473K','.022','3n3','n47','221','33','4µ7','2200µF 25V'].map(x=>`<button type="button">${esc(x)}</button>`).join('');
+$('#ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#kod').value=b.textContent;runDec()}});
+/* --- kod tablosu --- */
+{const rows=CAPG.slice().sort((a,b)=>({seramik:0,film:1,elko:2}[a.p.cat]-{seramik:0,film:1,elko:2}[b.p.cat])||a.f-b.f);
+$('#ktab').innerHTML=`<table><thead><tr><th>Değer</th><th>Ana kod</th><th>Başka yazılışlar (hepsi aynı)</th><th>Görünüş</th><th>Kartta</th></tr></thead><tbody>${rows.map(({k,p})=>{const c=CAPV[p.val];
+const alt=c?c.a:elkoAlt(p.val);return `<tr data-k="${esc(k)}"><td class="v">${esc(fmtV(p))}</td><td class="k">${esc(c?c.k:p.val.replace('µ','µF'))}</td><td><div class="alt">${alt.map(x=>`<span>${esc(x)}</span>`).join('')}</div></td><td>${esc(p.cat==='elko'?`Silindir ⌀${elkoD(p)} mm, kutuplu`:CATNAME[p.cat])}</td><td>${groups[k].map(q=>q.ref).sort(nat).join(', ')}</td></tr>`}).join('')}</tbody></table>`;
+$('#ktab').addEventListener('click',e=>{const r=e.target.closest('tr[data-k]');if(!r)return;hlKey=r.dataset.k;applyHL();showInfo(groups[r.dataset.k][0].ref);$('#fig').scrollIntoView({block:'center',behavior:'smooth'})})}
+/* --- notlar --- */
+const NOTES=[
+{w:1,t:'Q1 (BF245B) bacak yönü',p:['Çizimde G, S, D yazan pedler kartın bağlantısı. Üreticiye göre bacak sırası değişir (NXP: D-S-G, Fairchild: G-S-D); S her ikisinde ortada.','Multimetre diyot kademesinde gate\'i bul: G→S ve G→D yönünde ≈0,6–0,7 V iletim. Gate bacağı G pedine (R5/R6 tarafı). Yanlışsa transistörü 180° çevir.']},
+{w:1,t:'Elektrolitik kondansatörler',p:['Çizimde + yazan ped artı. Elkonun uzun bacağı +, gövdedeki şeritli taraf −.','C22 (1 µF): + ucu TDA2003 pin 1\'de. Kart çalışınca pin 1\'i ölç; negatifse ters çevir ya da bipolar koy.']},
+{w:1,t:'Sigorta: T 1 A',p:['Hızlı (F) sigorta açılıştaki ani akımda atabilir. Gecikmeli (T) 1 A kullan.']},
+{w:0,t:'J1 giriş jakı',p:['Çizimde S (gövde), TN (kesici), T (uç). Lehimlemeden önce ölç: fiş yokken T ile TN kısa devre, fiş takılıyken fişin ucu T bacağında. Ters olursa ses gelmez, zarar vermez.','Basılı kartta J1 tam oturmuyorsa panel tipi jak ile kabloyla bağla.']},
+{w:0,t:'U1 (LM386) ve U2 (TDA2003)',p:['U1: soketteki ve entegredeki çentik 1 numaralı bacak tarafına. Bacak numaraları çizimde.','U2 bacakları: 1 giriş, 2 eksi giriş, 3 GND, 4 çıkış, 5 +12 V. Bakır tarafta 5 ile 3 arasına doğrudan 100 nF seramik ekle (listede yok).','U2 soğutucusunu lehimlemeden önce yerinde dene; termal macun sür.']},
+{w:0,t:'D1 ve LED',p:['D1 (1N5822): gümüş bant = katot = çizimde K tarafı.','D2 (LED): K = kısa bacak, gövdenin düz tarafı.']},
+{w:0,t:'Delme ve lehim',p:['U1, TR1 ve D2 pedlerinde bakır halka ince (0,4 mm): yavaş del, havyayı uzun tutma.','R28 şimdilik olduğu gibi: kulaklık jakına (J2) yalnız kulaklık tak.']},
+{w:0,t:'İsteğe bağlı',p:['Daha çok bas için C23 470 µF yerine 1000 µF (aynı ayak aralığı 3,5 mm ve 8 mm gövde sığarsa).']}];
+$('#notes').innerHTML=NOTES.map(n=>`<div class="note${n.w?' warn':''}"><h3>${n.t}</h3>${n.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`).join('');
+$('#foot').textContent=`Kaynak: guncel/1_v2.5.5_E11 (amfi_yeni.kicad_pcb), ${P.length} parça. Kartın kendisi ${D.board[2].toFixed(1)} × ${D.board[3].toFixed(1)} mm. Bakır tarafı görünümü aynalı: kartı ters çevirince gördüğün hâli.`;
+steps();draw();count();
+}
+</script>
+</body>
+</html>
